@@ -104,6 +104,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 98 | 2026-12-20 | See Prompt 98 below (predictions for three cases) | Predicted days to close and the probability of more than 30 days for three cases, checked each against the range of the data, and worked out case 1 step by step; no interpretation | scripts/15_model_cases.R, output/tables/model_cases.csv, documentation/model_cases.md, documentation/prompt_log.md |
 | 99 | 2026-12-20 | "make an interpretation of the estimates for both models" | Interpretation given in chat only, not on GitHub (owner's request in Prompt 100); the models did not change | documentation/prompt_log.md |
 | 100 | 2026-12-20 | "dont put it in the git hub just tell it to me here" | Gave the interpretation in chat and kept it out of GitHub | documentation/prompt_log.md |
+| 101 | 2026-12-20 | "delete the draft, and then condense that interpretation you just gave me into a smaller version, one thats much smaller" | Deleted the interpretation draft from the scratch folder; condensed interpretation given in chat only | documentation/prompt_log.md |
 
 ## Prompts as written
 
