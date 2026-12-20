@@ -8,7 +8,7 @@ An analysis, written in R, of how long the City of San Diego takes to close poth
 |---|---|
 | Static report (PDF) | _[link to come]_ |
 | Interactive report | _[link to come]_ |
-| Presentation recording | _[link to come]_ |
+| Presentation document | _[link to come]_ |
 
 ## Problem statements
 
@@ -69,7 +69,7 @@ The master script checks that the packages are installed and prints their versio
 | `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log |
 | `report/static/` | The static report's LaTeX source and PDF (still empty) |
 | `docs/` | The interactive report (`index.html`, still a placeholder) and its colors |
-| `presentation/` | Slides (still empty) |
+| `presentation/` | The presentation document (still empty) |
 | `CLAUDE.md` | The project rules that Claude Code follows |
 
 ## Scripts
