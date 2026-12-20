@@ -25,6 +25,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 19 | 2026-12-19 | "are you using more than one table" | Question in the project's main chat; no files changed | None |
 | 20 | 2026-12-19 | See Prompt 20 below (check before joining) | Checked how the data files link, with repeats, overlaps and expected row counts; report only, nothing joined | documentation/prompt_log.md |
 | 21 | 2026-12-19 | "yes" (approving: stack the three data files into one table, keeping every row) | Wrote and ran the stacking script: 865,037 rows expected, 865,037 after; the 41 requests found in two files are marked, not dropped | scripts/02_combine_files.R, data/processed/get_it_done_combined.rds (not on GitHub), .gitignore, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
+| 22 | 2026-12-19 | "okay lets now deal with all the unverified things" | Measured dates, counts and channels from the raw files, checked the City's server and dashboard, and updated the 8 UNVERIFIED items: 2 settled, 6 still open | scripts/03_provenance_checks.R, output/tables/provenance_checks.csv, documentation/data_provenance.md, documentation/prompt_log.md |
+| 23 | 2026-12-19 | "We cannot email the city. There is not enough time and they do not respond quickly enough." | Sent nothing to the City; each item still open now has a note on how the analysis handles it | documentation/data_provenance.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
