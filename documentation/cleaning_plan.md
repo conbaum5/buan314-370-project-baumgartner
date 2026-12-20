@@ -1,6 +1,6 @@
 # Cleaning plan
 
-**Approved and carried out on 2026-12-19** by `scripts/05_clean.R`. The owner approved every recommended option: "carry through with whatever your recommendation is".
+**Approved and carried out on 2026-12-19** by `scripts/05_clean.R`. The owner approved every recommended option ("carry through with whatever your recommendation is"), then chose option B for step 22.
 
 - **In scope** means the 66,562 rows left after steps 1 and 2 (submitted in 2025, five request types). Counts are for those rows unless they say overall.
 - Steps are in the order they ran. Each is logged in `documentation/wrangling_log.md`.
@@ -32,7 +32,7 @@
 | 19 | **Column types.** Everything is stored as text. | All filled-in dates and numbers in scope convert: 0 failures. | **A.** Set the types in the list below<br>**B.** Leave as text and convert in each later script | **A.** Converts 5 columns to dates or numbers and 6 to categories<br>**B.** Converts 0 | **A.** Done once, in one place. IDs stay as text. | Approved: A (owner, 2026-12-19) |
 | 20 | **New columns the analysis needs.** | None of these exist yet. Definitions are below. | **A.** Add all the new columns listed below<br>**B.** Add only `days_to_close` and `open_over_30` | **A.** Adds 13 columns, 0 rows<br>**B.** Adds 2 columns, 0 rows | **A.** The rest cover your month, weekday, channel and weekly results, and the marks from steps 4, 5, 11 and 15. The 0/1 columns for each type or area can be made when the models are fitted. | Approved: A (owner, 2026-12-19) |
 | 21 | **The backlog column.** Your scorecard counts on a "backlog predictor", but the project does not say how it was defined. | It can be worked out for every request, because the three files together hold everything still open at any point in 2025. It must be counted before step 1 removes earlier years. | **A.** Number of pothole, graffiti and streetlight requests open citywide on the submission date<br>**B.** The same, but only in the request's own community<br>**C.** Leave it out | **A.** Adds 1 column, filled for all rows<br>**B.** Adds 1 column; 35 rows missing (no community)<br>**C.** Adds 0 | **B.** Your question is about which areas wait longest. It uses only what was known when the request came in. | Approved: B (owner, 2026-12-19) |
-| 22 | **Which rows the prediction models use.** Your predictive problem covers closed requests only, but your project rule says models use every row of the processed data. | After step 3: 61,751 closed and 4,807 open. All 4,807 open requests are already past 30 days. | **A.** Save two files: all requests for describing, closed requests only for the models<br>**B.** One file; the models use every row, with open requests counted to Dec 18 | **A.** 66,558 rows and 61,751 rows<br>**B.** 66,558 rows | **A.** It fits both your problem statement and your rule. The catch is that the model file leaves out the slowest requests, which the report should say. | Approved: A (owner, 2026-12-19) |
+| 22 | **Which rows the prediction models use.** Your predictive problem covers closed requests only, but your project rule says models use every row of the processed data. | After step 3: 61,751 closed and 4,807 open. All 4,807 open requests are already past 30 days. | **A.** Save two files: all requests for describing, closed requests only for the models<br>**B.** One file; the models use every row, with open requests counted to Dec 18 | **A.** 66,558 rows and 61,751 rows<br>**B.** 66,558 rows | **A.** It fits both your problem statement and your rule. The catch is that the model file leaves out the slowest requests, which the report should say. | Approved: B (owner, 2026-12-19): all 66,558 requests, open ones counted to 2026-12-18 |
 
 ## Columns: keep, rename and type (steps 17 to 19)
 
@@ -86,7 +86,7 @@ Step 21 adds one more, `backlog_at_submission`: how many pothole, graffiti and s
 
 ## Row count
 
-Predicted before the script was written. The script matched every number.
+Predicted before the script was written. The script matched every number. Step 22 was first predicted with option A (61,751 closed requests); this table shows option B, which the owner chose.
 
 | Step | Rows removed | Rows left |
 |---|---|---|
@@ -95,7 +95,7 @@ Predicted before the script was written. The script matched every number.
 | 2. Five request types | 323,410 | 66,562 |
 | 3. Repeated IDs, keep the newer row | 4 | **66,558** |
 | 4 to 21. Keep, mark, rename and add columns | 0 | **66,558** |
-| 22. Model file: closed requests only | 4,807 | **61,751** |
+| 22. Rows for the models: all, open requests included | 0 | **66,558** |
 
 The cleaned file has 27 columns: 13 kept, 13 new and the backlog.
 

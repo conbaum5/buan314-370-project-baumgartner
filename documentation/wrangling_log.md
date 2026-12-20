@@ -24,4 +24,4 @@
 | 20 | 2026-12-19 | 05_clean.R | Plan step 19: Set the type of 11 columns; 0 values failed to convert | Everything was stored as text | 66,558 | 66,558 | 5 to dates or numbers, 6 to categories |
 | 21 | 2026-12-19 | 05_clean.R | Plan step 20: Added the remaining 7 of the 13 new columns | Needed for the breakdowns and the models | 66,558 | 66,558 | 7 added: `open_over_30`, `is_open`, `repair_group`, `submit_date`, `submit_month`, `submit_weekday`, `submit_week` |
 | 22 | 2026-12-19 | 05_clean.R | Plan step 21: Added the number of requests already open in the same community; 35 missing because they have no community | Backlog predictor named in the scorecard | 66,558 | 66,558 | 1 added: `backlog_at_submission` |
-| 23 | 2026-12-19 | 05_clean.R | Plan step 22: Also saved a file of closed requests only: 61,751 rows, leaving out 4,807 open ones. The main file is unchanged | The predictive problem covers closed requests | 66,558 | 66,558 | None |
+| 23 | 2026-12-19 | 05_clean.R | Plan step 22: Kept all rows for the models, including 4,807 open requests counted to December 18, 2026; 0 rows removed | The owner chose to include open requests | 66,558 | 66,558 | None |

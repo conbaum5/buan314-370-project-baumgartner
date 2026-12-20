@@ -12,7 +12,7 @@ Only the columns with notes are listed. All 23 original columns are defined in t
 
 ## Clean file: `data/processed/get_it_done_clean.rds`
 
-66,558 rows, one per request, and 27 columns. `get_it_done_clean_closed.rds` has the same columns for the 61,751 closed or referred requests only. Definitions of published columns come from the City's data dictionary.
+66,558 rows, one per request, and 27 columns. The prediction models use every row, with open requests counted to December 18, 2026. Definitions of published columns come from the City's data dictionary.
 
 | Variable | Description | Type | Units or allowed values | Source variable | Created in (script) | Notes |
 |---|---|---|---|---|---|---|

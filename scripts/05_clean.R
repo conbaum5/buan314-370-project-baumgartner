@@ -3,8 +3,7 @@
 #
 # Reads:  data/processed/get_it_done_combined.rds (the three raw files stacked
 #         by 02_combine_files.R, every value as downloaded)
-# Writes: data/processed/get_it_done_clean.rds         one row per request
-#         data/processed/get_it_done_clean_closed.rds  closed requests only (step 22)
+# Writes: data/processed/get_it_done_clean.rds (one row per request)
 #
 # Steps and decisions (approved 2026-12-19):
 #  1 A  keep requests submitted in 2025
@@ -28,7 +27,7 @@
 # 19 A  set column types
 # 20 A  add the new columns
 # 21 B  add the backlog in the request's own community
-# 22 A  also save a file of closed requests only, for the models
+# 22 B  the models use every row, open requests included (no extra file)
 #
 # Every step is compared with the count the plan predicted. If any count is
 # different, the script stops and saves nothing.
@@ -39,9 +38,8 @@ if (!file.exists("CLAUDE.md")) {
   stop("Run this script from the project folder (the one that holds CLAUDE.md).")
 }
 
-in_path     <- file.path("data", "processed", "get_it_done_combined.rds")
-out_path    <- file.path("data", "processed", "get_it_done_clean.rds")
-closed_path <- file.path("data", "processed", "get_it_done_clean_closed.rds")
+in_path  <- file.path("data", "processed", "get_it_done_combined.rds")
+out_path <- file.path("data", "processed", "get_it_done_clean.rds")
 if (!file.exists(in_path)) stop(in_path, " is missing. Run scripts/02_combine_files.R first.")
 source(file.path("scripts", "functions_city_boundary.R"), local = TRUE)
 
@@ -239,24 +237,23 @@ if (any(d$backlog_at_submission < 0, na.rm = TRUE)) stop("A backlog is below zer
 same_rows(21, c("values filled" = sum(!is.na(d$backlog_at_submission)), "missing" = sum(is.na(d$backlog_at_submission))),
           c("values filled" = 66523, "missing" = 35))
 
-# ---- 22. Closed requests only, for the models -----------------------------
-closed <- d[d$is_open == 0, ]
-same_rows(22, c("rows in the closed-only file" = nrow(closed), "open requests left out of it" = nrow(d) - nrow(closed)),
-          c("rows in the closed-only file" = 61751, "open requests left out of it" = 4807))
+# ---- 22. Rows for the models: all of them ---------------------------------
+# Open requests stay in, with days counted to December 18, 2026 (step 8)
+same_rows(22, c("rows for the models" = nrow(d), "open requests among them" = sum(d$is_open)),
+          c("rows for the models" = 66558, "open requests among them" = 4807))
 
 # ---- Final checks, then save ----------------------------------------------
-rownames(d) <- rownames(closed) <- NULL
+rownames(d) <- NULL
 accounted <- nrow(combined) - sum(removed_log) == nrow(d)
 if (!accounted || nrow(d) != 66558 || ncol(d) != 27 || anyDuplicated(d$request_id) ||
     any(c("street_address", "public_description") %in% names(d))) {
   stop("The final checks failed. Nothing was saved.")
 }
 saveRDS(d, out_path)
-saveRDS(closed, closed_path)
 
 message("\nAccounting: ", num(nrow(combined)), " raw rows",
         paste0(" - ", num(removed_log[removed_log > 0]), " (step ", names(removed_log)[removed_log > 0], ")", collapse = ""),
         " = ", num(nrow(d)), " rows")
 message("Headline: ", num(nrow(d)), " requests; median ", median(d$days_to_close), " days; ",
         num(sum(d$open_over_30)), " open over 30 days (", sprintf("%.1f%%", 100 * mean(d$open_over_30)), ")")
-message("Saved ", out_path, " (", ncol(d), " columns) and ", closed_path, " (", num(nrow(closed)), " rows).")
+message("Saved ", out_path, " (", ncol(d), " columns).")

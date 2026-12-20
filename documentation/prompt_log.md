@@ -38,6 +38,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 32 | 2026-12-19 | "What goes in these two" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 33 | 2026-12-19 | See Prompt 33 below (cleaning plan) | Proposed a 22-step cleaning plan with options, counts and a blank decision column; no step carried out | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 34 | 2026-12-19 | See Prompt 34 below (cleaning script) | Carried out the 22 approved cleaning steps: 865,037 rows to 66,558, every count as predicted | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
+| 35 | 2026-12-19 | Chose on a card: "All 66,558, open included" (question: "Should the prediction models use only closed requests, or include the open ones?") | Changed step 22 to option B: the models use all 66,558 requests, and the script no longer writes a closed-only file | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
