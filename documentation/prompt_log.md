@@ -19,6 +19,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 13 | 2026-12-19 | "yes" (confirming the undo) | Reverted the word-for-word log back to the 4-row summary version with revert commits | documentation/prompt_log.md |
 | 14 | 2026-12-19 | "Okay so all of the things from that checkpoint I sent are good now?" | Question in the project's main chat; no files changed | None |
 | 15 | 2026-12-19 | "okay undo that undo again and make it word for word" | Reverted the undo, restoring the word-for-word log, and logged prompts 12 to 15 | documentation/prompt_log.md |
+| 16 | 2026-12-19 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 17 | 2026-12-19 | See Prompt 17 below (download script) | Wrote and ran the download script (4 files into data/raw), wrote the provenance file, added the master script, kept the three data files off GitHub | scripts/01_download_data.R, scripts/00_run_all.R, documentation/data_provenance.md, .gitignore, data/raw/, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -107,4 +109,16 @@ This is a course project in exploratory data analysis. I am the analyst and deci
 - Ask before installing software, deleting any file, or creating anything on GitHub.
 - No passwords, keys or personal information in any file.
 - When a step is finished and checked, commit with a message that says what changed and why, then push. Never rewrite history.
+```
+
+### Prompt 17
+
+```text
+Context: My data source is Get It Done: Reports of non-emergency problems (closed 2025, closed 2026 and open requests), published by City of San Diego, Performance & Analytics Department. The landing page is https://data.sandiego.gov/datasets/get-it-done-311/ and the file addresses are https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_closed_2025_datasd.csv, https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_closed_2026_datasd.csv, https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_open_datasd.csv. Its data dictionary is at https://seshat.datasd.org/get_it_done_reports/get_it_done_requests_dictionary_datasd.csv.
+
+Ask: Write the first numbered script. It downloads the data file and the data dictionary into data/raw under their original names, then writes to documentation/data_provenance.md: the addresses, the date and time, each file's size and checksum, and the rows and columns of the data file. Run it.
+
+Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script.
+
+Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
 ```
