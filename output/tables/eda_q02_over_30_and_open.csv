@@ -1,0 +1,7 @@
+Group,Count,n (requests),% of n,small_group
+Closed or referred within 30 days,48608,66558,73,
+Closed or referred after more than 30 days,13143,66558,19.7,
+"Still open, 30 days or fewer",0,66558,0,
+"Still open, more than 30 days",4807,66558,7.2,
+Total: Open more than 30 days (1 = yes),17950,66558,27,
+"Total: Still open on Dec 18, 2026 (1 = yes)",4807,66558,7.2,

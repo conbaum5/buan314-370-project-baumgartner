@@ -1,0 +1,13 @@
+Sub-question,File,Table rows,Requests used,Requests left out,Why,Flagged rows (n < 30)
+1,eda_q01_days_spread.csv,6,66558,0,None left out,0
+2,eda_q02_over_30_and_open.csv,6,66558,0,None left out,0
+3,eda_q03_request_type.csv,6,66558,0,None left out,0
+4,eda_q04_community.csv,57,66523,35,no community recorded,8
+5,eda_q05_map_grid.csv,715,66556,2,no location recorded,346
+6,eda_q06_report_channel.csv,7,66543,15,"no channel recorded; left out of the channel rows only, and counted as No in the crew rows",1
+7,eda_q07_month.csv,12,66558,0,None left out,0
+8,eda_q08_community_by_type.csv,165,66523,35,no community recorded,35
+9,eda_q09_month_by_type.csv,36,66558,0,None left out,0
+10,eda_q10_channel_by_type.csv,12,66543,15,no channel recorded,2
+11,eda_q11_scope_check.csv,5,66558,0,None left out of the first row; the other rows leave out what they name,0
+12,eda_q12_community_still_open.csv,57,66523,35,no community recorded,8

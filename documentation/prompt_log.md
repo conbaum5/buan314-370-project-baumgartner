@@ -49,6 +49,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 43 | 2026-12-19 | See Prompt 43 below (checkpoint) | Checkpoint in the project's main chat; no files changed | None |
 | 44 | 2026-12-19 | See Prompt 44 below (EDA plan) | Added a plan with 12 sub-questions, each tied to words in the problem statement; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
 | 45 | 2026-12-20 | "Fill in what you expect for every row in the thing" | Filled in "What I expect" for all 12 sub-questions; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
+| 46 | 2026-12-20 | See Prompt 46 below (exploration script) | Computed one summary table for each of the 12 sub-questions, with counts and small groups flagged; no interpretation or charts | scripts/08_explore.R, output/tables/eda_q01 to eda_q12 and eda_index.csv, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -264,4 +265,16 @@ Ask: Propose 10 to 12 sub-questions that together answer the statement. Save the
 Constraints: Every sub-question must trace to words in my problem statement. Cover one-variable, two-variable and three-variable questions, and time or place if available. Run no analysis. Leave the last two columns blank.
 
 Verify: For each sub-question, name the part of the problem statement it serves.
+```
+
+### Prompt 46
+
+```text
+Context: documentation/eda_plan.md holds my approved sub-questions and my expectations.
+
+Ask: Write the exploration script. For each sub-question it computes the summary table that answers it and saves the table in output/tables under a name that matches the sub-question number. Run it and show me each table.
+
+Constraints: Numbers only; no interpretation and no charts yet. Show the count behind every mean, median and percentage. Flag any group with fewer than 30 rows. Use the variable labels from the codebook in the table headings.
+
+Verify: For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet.
 ```

@@ -1,0 +1,13 @@
+"Request type: pothole, graffiti or streetlight","How it was reported, with rare channels grouped as Other",n (requests),"Days from submission to closing (open: to Dec 18, 2026) - median",small_group
+Pothole,Mobile,12990,5,
+Pothole,Web,4568,4,
+Pothole,Phone,743,3,
+Pothole,Other,1,1,FLAG: n < 30
+Graffiti,Mobile,24993,4,
+Graffiti,Web,2460,7,
+Graffiti,Phone,216,8.5,
+Graffiti,Crew/Self Generated,12076,0,
+Graffiti,Other,3,0,FLAG: n < 30
+Streetlight,Mobile,5559,365,
+Streetlight,Web,2477,384,
+Streetlight,Phone,457,211,
