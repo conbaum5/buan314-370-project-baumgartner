@@ -44,6 +44,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 38 | 2026-12-19 | See Prompt 38 below (codebook) | Built the codebook from the processed file: 27 rows for 27 columns, with 15 labels left UNDOCUMENTED | scripts/06_codebook.R, documentation/codebook.md, documentation/codebook_labels.csv, documentation/prompt_log.md |
 | 39 | 2026-12-19 | "what do i need to do" | Question in the project's main chat; no files changed | None |
 | 40 | 2026-12-19 | "just do all of your recommendations" | Added Claude's suggested labels for the 15 created columns to the codebook | documentation/codebook_labels.csv, documentation/codebook.md, documentation/prompt_log.md |
+| 41 | 2026-12-19 | See Prompt 41 below (validation script) | Wrote and ran 33 checks: 30 passed, 2 failed (latitude and longitude, 12 requests outside the city) and 1 skipped (community) | scripts/07_validate.R, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -224,4 +225,16 @@ Ask: Write documentation/codebook.md with one row per variable in the processed 
 Constraints: Take each definition from the publisher's data dictionary and say where. Where the dictionary is silent, write UNDOCUMENTED and leave the label for me. Compute the ranges and missing shares from the processed file; do not copy them from the dictionary.
 
 Verify: Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.
+```
+
+### Prompt 41
+
+```text
+Context: The processed data and codebook are complete.
+
+Ask: Write a validation script that stops with a clear message if any of these is false: the identifier is unique; the row count equals whatever it should equal; every numeric variable lies inside its codebook range; every categorical variable takes only its codebook values; the row accounting from the wrangling log adds up. Run it.
+
+Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass.
+
+Verify: Show the list of tests with pass or fail beside each one.
 ```
