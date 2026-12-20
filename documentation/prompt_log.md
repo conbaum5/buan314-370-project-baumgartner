@@ -122,6 +122,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 116 | 2026-12-20 | fix problems 2-7 while you wait. I will deal with number 1 | Fixed problems 2 to 7 from the fresh-copy test: README step 4 restore steps, the master script's package message and run status, the review images moved to documentation, and the download script no longer rewrites the recorded checksums; ran every script and tested a new fresh copy from GitHub | README.md, scripts/00_run_all.R, scripts/01_download_data.R, scripts/record_versions.R, documentation/software_versions.txt, documentation/figure_review.md, documentation/interactive_plan.md, documentation/figure_review_images/ (moved from output/figures/comparisons/), output/tables/run_status.txt, output/tables/run_log.csv, documentation/prompt_log.md |
 | 117 | 2026-12-20 | https://drive.google.com/file/d/1JKaBK6KrmLb0IwmhFJE-8ZLDPnz91n8x/view?usp=sharing can you put this link in there for there | Added the Google Drive link for the raw data zip to README step 2 and "The data"; checked that it asks for a Google sign-in, so only people given access can download it | README.md, documentation/prompt_log.md |
 | 118 | 2026-12-20 | 1. yes.  2. no | Deleted the two temporary test folders; no final fresh-copy test | documentation/prompt_log.md |
+| 119 | 2026-12-20 | See Prompt 119 below (static report) | Wrote the static report as LaTeX source in report/static/main.tex, with its nine figures copied from output/figures into report/static/figures; no TeX engine on this Mac, so it was not compiled | report/static/main.tex, report/static/figures/ (9 PDFs), documentation/prompt_log.md |
+| 120 | 2026-12-20 | Chose "Yes, commit it to GitHub" on the card "Can the report's LaTeX source go on your public GitHub?" (the card said: "report/main.tex and its figures are committed and pushed, including the model interpretation sentences.") | Committed and pushed the report source and figures (in report/static/, the project's folder for the static report) | report/static/main.tex, report/static/figures/, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -553,4 +555,24 @@ Ask: Download a fresh copy of my repository from GitHub into a new temporary fol
 Constraints: Do not copy anything from my working folder into the fresh copy. If something fails, list every problem first; fix nothing until I have seen the list.
 
 Verify: Give me a table: each output file, and whether the fresh copy matches. Delete the temporary folder when I say so.
+```
+
+### Prompt 119
+
+```text
+I need you to write this: The static report is a PDF written for the decision-maker in your problem statement: a manager, not a programmer. It must be typeset in LaTeX, and the Overleaf project must hold the LaTeX source from which the PDF is compiled; a PDF made any other way does not count. We will convert it to overleaf shortly, just give me the file as is. The figures in it come from your R or Python scripts. Aim for 10 to 14 pages before the references and appendices. It contains no code.
+
+Section	What goes in it
+Title page	Title, your name, course, date, and the addresses of your repository, interactive report and recording.
+Executive summary	At most 250 words: the problem, the data, your three main findings with numbers, what your models can and cannot predict, and what you recommend.
+1. Business problem	The setting and the decision-maker; all three problem statements; which two this report takes up.
+2. Data	Source and provenance in a paragraph; what one row is; size and coverage; a short table of the key variables.
+3. Preparing the data	The cleaning decisions that matter, each with its reason and its effect on the row count.
+4. Exploratory analysis	Organized by sub-question, not by chart type. Every figure is numbered, captioned, referred to in the text, and followed by what it shows, with numbers. Ends with the correlation matrix.
+5. Predictive models	The regression problem and the classification problem. For each of the two models: the target, the predictors and why you chose them, the fitted equation, what each slope means, how well the model fits, and its predictions for the cases the decision-maker cares about. For the yes-or-no model, the classification table and the share of predictions outside 0 to 1.
+6. Findings and recommendations	The answer to the descriptive statement, what the models add to it, and what the decision-maker should do or look at next.
+7. Limitations	Coverage, who is missing, measurement, what description cannot establish, and the fact that each model was judged on the rows it was fitted to.
+8. Next steps	How the predictions could be tested and improved in BUAN 381. The prescriptive statement again: the decision, the objective, the constraint, and what further data it would need.
+References	The data citation and anything else you relied on.
+Appendices	A: codebook. B: wrangling log. C: AI-use statement. Heading for each section by the way
 ```
