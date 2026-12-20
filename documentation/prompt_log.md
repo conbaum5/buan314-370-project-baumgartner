@@ -78,6 +78,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 72 | 2026-12-20 | "what do i put for 7.4" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 73 | 2026-12-20 | See Prompt 73 below (interactive trial of Figure 8) | Made a quick interactive trial of Figure 8 in the scratch folder, which Git ignores; no project figure changed | documentation/prompt_log.md |
 | 74 | 2026-12-20 | Chose on a card: "Switch ranking: median or share" (question: "Which interaction should Figure 8 get in the HTML report?"; the choice read: "A control re-ranks the communities by median days or by share over 30 days; hover still shows details. Planned for the HTML report.") | Started the HTML report plan and recorded the choice for Figure 8; nothing built | documentation/html_plan.md, documentation/prompt_log.md |
+| 75 | 2026-12-20 | "repeat that same prompt for all the others, with each having their respective inputs that you see fit for each of those variables from earlier. Wait for me to approve after you finish one to move onto the next" | Repeats Prompt 73, one figure at a time. Made a quick interactive trial of Figure 3 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before Figure 9 | documentation/prompt_log.md |
 
 ## Prompts as written
 
