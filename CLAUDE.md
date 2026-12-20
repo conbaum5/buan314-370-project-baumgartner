@@ -26,7 +26,7 @@ Read this file at the start of every session.
 ## Documentation (keep it current, in the same session as the work)
 - `documentation/wrangling_log.md`: one row per cleaning step.
 - `documentation/codebook.md`: one row per variable in the processed data.
-- `documentation/prompt_log.md`: one row per request to Claude and what came back.
+- `documentation/prompt_log.md`: log every prompt automatically, without being asked. After each request from the owner (and each request relayed from another Claude session on the owner's behalf), append one row before finishing the turn: next number, date, tool / model, what was asked (short summary), what came back, what the owner kept or changed (fill in later if unknown), and files affected. Never skip a prompt, and never edit or delete earlier rows except to fill in "what I kept or changed".
 - `documentation/data_provenance.md` and `documentation/data_audit.md`: update when data is added or re-downloaded.
 
 ## Git
