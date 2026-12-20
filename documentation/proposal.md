@@ -12,7 +12,7 @@
 
 ### 1. Descriptive
 
-San Diego's Chief Operating Officer needs to know where city repair service is slowest. Using every pothole, graffiti and streetlight "Get It Done" request submitted in 2025, with still-open requests counted as days open on the download date, this study reports median days to close and the share of requests open more than 30 days. Results are broken out by community planning area, request type, report channel and month, so the COO can move crews to the areas that wait longest.
+San Diego's Chief Operating Officer needs to know where city repair service is slowest. Using every pothole, graffiti and streetlight "Get It Done" request submitted in 2025, with still-open requests counted as days open as of December 18, 2026, this study reports median days to close and the share of requests open more than 30 days. Results are broken out by community planning area, request type, report channel and month, so the COO can move crews to the areas that wait longest.
 
 ### 2. Predictive
 
