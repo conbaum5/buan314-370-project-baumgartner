@@ -11,18 +11,18 @@ longitude,Longitude of the request
 council_district,Council district of the request
 community,Community of the request
 report_channel,How the request was submitted
-raw_file,UNDOCUMENTED
-was_referred,UNDOCUMENTED
-is_duplicate_report,UNDOCUMENTED
-days_to_close,UNDOCUMENTED
-outside_city,UNDOCUMENTED
-channel_group,UNDOCUMENTED
-is_crew_reported,UNDOCUMENTED
-open_over_30,UNDOCUMENTED
-is_open,UNDOCUMENTED
-repair_group,UNDOCUMENTED
-submit_date,UNDOCUMENTED
-submit_month,UNDOCUMENTED
-submit_weekday,UNDOCUMENTED
-submit_week,UNDOCUMENTED
-backlog_at_submission,UNDOCUMENTED
+raw_file,Which City file the request came from
+was_referred,"Status is ""Referred"" (1 = yes)"
+is_duplicate_report,Duplicate of an earlier report (has a parent request) (1 = yes)
+days_to_close,"Days from submission to closing (open: to Dec 18, 2026)"
+outside_city,Location outside city limits (1 = yes)
+channel_group,"How it was reported, with rare channels grouped as Other"
+is_crew_reported,"Report channel is ""Crew/Self Generated"" (1 = yes)"
+open_over_30,Open more than 30 days (1 = yes)
+is_open,"Still open on Dec 18, 2026 (1 = yes)"
+repair_group,"Request type: pothole, graffiti or streetlight"
+submit_date,Date submitted
+submit_month,Month submitted
+submit_weekday,Day of week submitted
+submit_week,Week submitted
+backlog_at_submission,Open requests in the same community when submitted

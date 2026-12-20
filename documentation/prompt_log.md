@@ -42,6 +42,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 36 | 2026-12-19 | "yes do all of those" | Changed the predictive problem statement and its "Data needed" entry to include open requests; deleted the unused closed-only data file | documentation/proposal.md, documentation/prompt_log.md (deleted: data/processed/get_it_done_clean_closed.rds) |
 | 37 | 2026-12-19 | "sure" | Changed the descriptive problem statement to count open requests as of December 18, 2026, instead of on the download date | documentation/proposal.md, documentation/prompt_log.md |
 | 38 | 2026-12-19 | See Prompt 38 below (codebook) | Built the codebook from the processed file: 27 rows for 27 columns, with 15 labels left UNDOCUMENTED | scripts/06_codebook.R, documentation/codebook.md, documentation/codebook_labels.csv, documentation/prompt_log.md |
+| 39 | 2026-12-19 | "what do i need to do" | Question in the project's main chat; no files changed | None |
+| 40 | 2026-12-19 | "just do all of your recommendations" | Added Claude's suggested labels for the 15 created columns to the codebook | documentation/codebook_labels.csv, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
