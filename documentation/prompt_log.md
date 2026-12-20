@@ -73,6 +73,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 67 | 2026-12-20 | "1. Yes, 2. No its fine, 3. Yes." | Figure 11 approved; heat map left at its current size; deleted the early figure drafts in the scratch folder | documentation/prompt_log.md |
 | 68 | 2026-12-20 | "let me see the heat map" | Question in the project's main chat; no files changed | None |
 | 69 | 2026-12-20 | See Prompt 69 below (critical review of the figures) | Reviewed all six saved figures against the four course questions and listed numbered problems; no figure changed | documentation/figure_review.md, documentation/prompt_log.md |
+| 70 | 2026-12-20 | Chose on a card: "The five that mislead most" (question: "Which figure problems should I fix first?"; the choice read: "Fix 11.1, 11.2, 12.1, 3.2 (add the 44% still open to the figure, title kept) and 9.2, then show old and new side by side.") | Fixed the five problems in Figures 3, 9, 11 and 12 and made old and new side-by-side images; titles and summary tables unchanged | scripts/11_figures.R, scripts/figure_style.R, output/figures/fig03, fig09, fig11 and fig12 (.png, .pdf), output/figures/comparisons (4 images), output/figures/palette.json, docs/palette.css, documentation/figure_review.md, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

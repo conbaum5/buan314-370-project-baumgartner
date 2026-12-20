@@ -25,6 +25,7 @@
     "text-secondary": "#666666",
     "gridline": "#e6e6e6",
     "background": "#ffffff",
-    "neutral-bar": "#4d4d4d"
+    "neutral-bar": "#4d4d4d",
+    "neutral-bar-light": "#cfcfcf"
   }
 }

@@ -76,6 +76,8 @@ d$type           <- factor(d$repair_group, levels = fig03_table$repair_group)
 fig03_table$type <- factor(fig03_table$repair_group, levels = fig03_table$repair_group)
 fig03_table$share  <- sprintf("%.0f%% open more\nthan 30 days\n(%s of %s)", 100 * fig03_table$over_30_count / fig03_table$n,
                               comma(fig03_table$over_30_count), comma(fig03_table$n))
+open_share <- 100 * fig03_table$still_open_count / fig03_table$n
+fig03_table$open   <- paste0(ifelse(open_share < 10, sprintf("%.1f", open_share), sprintf("%.0f", open_share)), "% still open (", comma(fig03_table$still_open_count), ")")
 fig03_table$middle <- paste0("Median\n", fig03_table$median_days, ifelse(fig03_table$median_days == 1, " day", " days"))
 
 fig03 <- ggplot(d, aes(type, days_to_close)) +
@@ -84,19 +86,20 @@ fig03 <- ggplot(d, aes(type, days_to_close)) +
   geom_boxplot(aes(fill = repair_group), width = 0.5, color = col_base[["text"]], linewidth = 0.5,
                outlier.size = 0.8, outlier.alpha = 0.25) +
   geom_text(data = fig03_table, aes(y = median_days, label = middle), nudge_x = 0.28, hjust = 0, size = 3.2, lineheight = 0.95, color = col_base[["text"]]) +
-  geom_text(data = fig03_table, aes(y = 950, label = share), vjust = 0, size = 3.5, lineheight = 0.95, fontface = "bold", color = col_base[["text"]]) +
+  geom_text(data = fig03_table, aes(y = 1600, label = share), vjust = 0, size = 3.5, lineheight = 0.95, fontface = "bold", color = col_base[["text"]]) +
+  geom_text(data = fig03_table, aes(y = 950, label = open), vjust = 0, size = 3.3, color = col_base[["text"]]) +
   scale_x_discrete(limits = levels(d$type)) +
   scale_fill_type(guide = "none") +
-  scale_y_continuous(transform = "log1p", breaks = c(0, 1, 7, 30, 90, 365, 700), limits = c(0, 3800), expand = expansion(mult = c(0.03, 0))) +
+  scale_y_continuous(transform = "log1p", breaks = c(0, 1, 7, 30, 90, 365, 700), limits = c(0, 6600), expand = expansion(mult = c(0.03, 0))) +
   labs(title = wrap(fig03_title, 68), x = sub(":.*", "", label("repair_group")),
        y = wrap(paste0(label("days_to_close"), ", in days, log scale"), 44),
        caption = wrap(caption_project(nrow(d), paste(
          "The vertical axis is the log of days + 1, so requests closed in 0 days can be shown.",
          "Boxes show the middle half of requests and the line is the median; whiskers reach up to 1.5 box lengths on this scale, and points are requests beyond them.",
-         "Days for the", comma(sum(d$is_open)), "requests still open are counted to Dec 18, 2026.")), 108)) +
+         "Still open means open on Dec 18, 2026; days for those", comma(sum(d$is_open)), "requests are counted to that date.")), 108)) +
   theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 10)),
                axis.text.x = element_text(size = 11, face = "bold"))
-save_figure(fig03, "fig03_days_to_close_by_type", width = 6.5, height = 5.8)
+save_figure(fig03, "fig03_days_to_close_by_type", width = 6.5, height = 6)
 
 # ---- Figure 8: slowest communities for each request type ------------------
 fig08_title <- "The slowest communities differ by request type: San Ysidro and La Jolla for potholes, Clairemont Mesa for graffiti, and Black Mountain Ranch for streetlights."
@@ -155,7 +158,7 @@ pothole_share <- fig09_table$share[fig09_table$repair_group == "Pothole"]
 stopifnot(round(pothole_share[2:3]) == 42, round(pothole_share[5:11], 1) <= 2.1,
           fig09_table$share[fig09_table$repair_group == "Streetlight"] > 79)
 
-fig09_peaks <- fig09_table[fig09_table$repair_group == "Pothole" & fig09_table$submit_month %in% c("February", "March"), ]
+fig09_peaks <- fig09_table[fig09_table$repair_group == "Pothole" & fig09_table$submit_month %in% c("February", "March", "December"), ]
 fig09 <- ggplot(fig09_table, aes(submit_month, share, color = repair_group, group = repair_group)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2.2) +
@@ -168,7 +171,8 @@ fig09 <- ggplot(fig09_table, aes(submit_month, share, color = repair_group, grou
   labs(title = wrap(fig09_title, 68), x = paste(label("submit_month"), "(2025)"),
        y = paste(no_code(label("open_over_30")), "(% of requests)"),
        caption = wrap(caption_project(nrow(d), paste0("Each point is one type in one month and stands for ", comma(min(fig09_table$n)), " to ",
-                                                      comma(max(fig09_table$n)), " requests.")), 108)) +
+                                                      comma(max(fig09_table$n)), " requests. Labeled pothole points: ",
+                                                      paste(comma(fig09_peaks$over_30_count), "of", comma(fig09_peaks$n), "in", fig09_peaks$submit_month, collapse = ", "), ".")), 108)) +
   theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 8)))
 save_figure(fig09, "fig09_over_30_by_month_and_type", width = 6.5, height = 5)
 
@@ -182,19 +186,31 @@ fig11_table <- do.call(rbind, lapply(names(sets), function(s) data.frame(request
 save_table(fig11_table, "fig11")
 stopifnot(fig11_table$median_days[c(1, 5)] == c(3, 7), fig11_table$over_30_percent[c(1, 5)] == c(27.0, 31.5))
 
-fig11_table$set   <- factor(fig11_table$requests_included, levels = rev(names(sets)))
-fig11_table$share <- 100 * fig11_table$over_30_count / fig11_table$n
-fig11 <- ggplot(fig11_table, aes(share, set)) +
-  geom_col(width = 0.68, fill = col_base[["neutral-bar"]]) +
-  geom_text(aes(x = 0.6, label = paste0("Median ", median_days, " days, n = ", comma(n))), hjust = 0, size = 3.3, color = col_base[["background"]]) +
-  geom_label(aes(x = share + 0.3, label = sprintf("%.1f%%", share)), hjust = 0, size = 3.7, fontface = "bold", color = col_base[["text"]],
+# One row for each bar: five versions in each of two panels
+fig11_panels <- c("Median days from\nsubmission to closing", "Open more than 30 days\n(% of requests)")
+fig11_share  <- 100 * fig11_table$over_30_count / fig11_table$n
+fig11_long   <- data.frame(
+  set   = rep(paste0(fig11_table$requests_included, "\n(n = ", comma(fig11_table$n), ")"), 2),
+  panel = factor(rep(fig11_panels, each = 5), levels = fig11_panels),
+  value = c(fig11_table$median_days, fig11_share),
+  text  = c(paste(fig11_table$median_days, "days"), sprintf("%.1f%%", fig11_share)),
+  shade = rep(c("neutral-bar", "neutral-bar-light", "neutral-bar-light", "neutral-bar-light", "neutral-bar"), 2))
+fig11_long$set   <- factor(fig11_long$set, levels = rev(unique(fig11_long$set)))
+fig11_long$label_at <- fig11_long$value + 0.03 * ave(fig11_long$value, fig11_long$panel, FUN = max)
+fig11 <- ggplot(fig11_long, aes(value, set)) +
+  geom_col(aes(fill = shade), width = 0.68) +
+  geom_label(aes(x = label_at, label = text), hjust = 0, size = 3.5, fontface = "bold", color = col_base[["text"]],
              fill = col_base[["background"]], linewidth = 0, label.padding = unit(1.5, "pt")) +
-  scale_x_continuous(limits = c(0, 38), breaks = seq(0, 30, 10), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
-  labs(title = wrap(fig11_title, 68), x = paste(no_code(label("open_over_30")), "(% of requests)"), y = "Requests included",
-       caption = wrap(caption_project(nrow(d), "The top bar uses all of them; the bars below leave some out, and each bar shows its own n."), 108)) +
-  theme_report(panel.grid.major.y = element_blank(), axis.title = element_text(size = 10),
+  facet_wrap(vars(panel), nrow = 1, scales = "free_x") +
+  scale_fill_manual(values = col_base, guide = "none") +
+  scale_x_continuous(breaks = function(range) if (range[2] < 20) seq(0, 8, 2) else seq(0, 40, 10), expand = expansion(mult = c(0, 0.32))) +
+  labs(title = wrap(fig11_title, 68), x = NULL, y = "Requests included",
+       caption = wrap(caption_project(nrow(d), paste(
+         "Dark bars are the two versions compared in the title. The top row uses all requests and the rows below leave some out.",
+         "Days for requests still open are counted to Dec 18, 2026.")), 108)) +
+  theme_report(panel.grid.major.y = element_blank(), panel.spacing = unit(16, "pt"), strip.text = element_text(face = "bold", size = 10, hjust = 0),
                axis.title.y = element_text(size = 10, margin = margin(r = 10)))
-save_figure(fig11, "fig11_headline_by_records_included", width = 6.5, height = 4.4)
+save_figure(fig11, "fig11_headline_by_records_included", width = 6.5, height = 4.8)
 
 # ---- Figure 12: late requests still open or closed, by community ----------
 fig12_title <- "In five of the nine slowest communities, most requests open more than 30 days are still open; in the other four, most were closed late."
@@ -217,16 +233,21 @@ fig12_long <- rbind(data.frame(community = fig12_table$community, is_open = 1, c
 fig12_long$status    <- status_name(fig12_long$is_open)
 fig12_long$community <- factor(fig12_long$community, levels = rev(fig12_table$community))
 fig12_long$share     <- 100 * fig12_long$count / fig12_table$over_30_count[match(fig12_long$community, fig12_table$community)]
+# Each name carries its share over 30 days, because the bars are not in that order
+fig12_names <- setNames(sprintf("%s\n%.0f%% over 30 days", community_name(fig12_table$community), 100 * fig12_table$over_30_count / fig12_table$n),
+                        fig12_table$community)
 fig12 <- ggplot(fig12_long, aes(share, community)) +
   geom_col(aes(fill = status), width = 0.72, color = col_base[["background"]], linewidth = 0.6) +
   geom_text(aes(group = status, label = sprintf("%s (%.0f%%)", comma(count), share)), position = position_stack(vjust = 0.5), size = 3.2, color = col_base[["text"]]) +
   geom_text(data = fig12_table, aes(x = 101.5, y = community, label = paste("n =", comma(over_30_count))), hjust = 0, size = 3.2, color = col_base[["text"]]) +
   scale_fill_status(name = NULL, guide = guide_legend(reverse = TRUE)) +
   scale_x_continuous(limits = c(0, 119), breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
-  scale_y_discrete(labels = community_name) +
-  labs(title = wrap(fig12_title, 60), x = "% of the community's requests open more than 30 days", y = label("community"),
+  scale_y_discrete(labels = fig12_names) +
+  labs(title = wrap(fig12_title, 60),
+       subtitle = wrap("Ordered by the share still open, not by slowness. Under each name is the share of all the community's requests open more than 30 days.", 84), x = "% of the community's requests open more than 30 days", y = label("community"),
        caption = wrap(caption_project(sum(fig12_table$over_30_count), paste(
          "Only requests open more than 30 days are shown. The slowest communities are those with 30 or more requests and over 40% of them open more than 30 days.",
          "Closed includes", sum(fig12_table$referred_count), "requests with the status Referred.")), 108)) +
-  theme_report(panel.grid.major.y = element_blank(), legend.position = "top", legend.box.spacing = unit(2, "pt"), legend.justification = "left", axis.title = element_text(size = 10))
-save_figure(fig12, "fig12_late_requests_still_open", width = 6.5, height = 5.4)
+  theme_report(panel.grid.major.y = element_blank(), legend.position = "top", legend.box.spacing = unit(2, "pt"), plot.subtitle = element_text(size = 10, lineheight = 1.05, margin = margin(b = 4)),
+               axis.text.y = element_text(size = 9, lineheight = 1), legend.justification = "left", axis.title = element_text(size = 10))
+save_figure(fig12, "fig12_late_requests_still_open", width = 6.5, height = 6.4)

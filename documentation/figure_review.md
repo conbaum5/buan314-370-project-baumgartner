@@ -1,6 +1,6 @@
 # Figure review
 
-_Review of the six saved images, read at the size they have in a 6.5 inch report column. Nothing was changed. Each problem has a number, so you can choose which to fix._
+_Review of the six saved images, read at the size they have in a 6.5 inch report column. Each problem has a number. The review describes the figures as they were; problems marked **Fixed** were corrected on 2026-12-20, and `output/figures/comparisons` shows the old and new versions side by side._
 
 Problems are listed most serious first. n is the number of requests. Numbers come from the figures' summary tables in `output/tables` or from the processed data.
 
@@ -44,7 +44,7 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 | # | Problem | What the reader would misread or miss | Possible fix |
 |---|---|---|---|
 | 3.1 | The log scale shrinks the gap | Sees streetlights as a few times slower than potholes, when the medians are 74 times apart (370 and 5 days) | Say in the axis title or caption that equal steps multiply the days |
-| 3.2 | "Took a median of 370 days to close" includes 3,776 streetlight requests (44% of 8,493) that are still open; only the caption hints at it | Thinks all of them were closed | Say "have been open or took", or put the 44% on the figure |
+| 3.2 | "Took a median of 370 days to close" includes 3,776 streetlight requests (44% of 8,493) that are still open; only the caption hints at it | Thinks all of them were closed | **Fixed:** the share still open is now written above each box. The title is unchanged. |
 | 3.3 | Graffiti combines three services with medians of 0 (Public), 21 (Private) and 46 days (Code Enforcement) | Believes graffiti is fast everywhere | Note it in the caption, or show the three |
 | 3.4 | The share over 30 days is text only, although it is half of the title | Compares the boxes and passes over 86%, 16% and 19% | Add a small bar panel of the shares |
 | 3.5 | The 866 streetlight points sit on top of each other and look like about 12 | Thinks very fast streetlight requests are rarer than they are (10%) | Spread the points out, or state the count |
@@ -78,7 +78,7 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 | # | Problem | What the reader would misread or miss | Possible fix |
 |---|---|---|---|
 | 9.1 | Nothing shows how many requests are behind each point | Misses that March is also the busiest pothole month (3,890 requests, against 853 in October), so 1,650 requests waited over 30 days | Write the counts beside the two 42% labels |
-| 9.2 | The December rise for potholes (14.4%, 192 of 1,332) has no label and is not in the title | Thinks the problem is only in February and March | Label December |
+| 9.2 | The December rise for potholes (14.4%, 192 of 1,332) has no label and is not in the title | Thinks the problem is only in February and March | **Fixed:** December is labeled 14%, and the caption gives the counts behind the three labels. |
 | 9.3 | The title makes two points, potholes and streetlights | Is unsure which to look at first; the streetlight line is on top and catches the eye | Keep only the pothole point |
 | 9.4 | The low months sit on the zero line | Cannot tell 2.1% from 0.2%, or see where the title's 2.1% comes from | Label May |
 
@@ -93,8 +93,8 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 
 | # | Problem | What the reader would misread or miss | Possible fix |
 |---|---|---|---|
-| 11.1 | The median is only text inside the bars, although it comes first in the title | Looks for 3 to 7 days in the bar lengths and does not find it | Add a second panel for the median |
-| 11.2 | All five bars look equally important, but the title compares the first and last | Has to search for the two that matter | Make the three middle bars lighter |
+| 11.1 | The median is only text inside the bars, although it comes first in the title | Looks for 3 to 7 days in the bar lengths and does not find it | **Fixed:** the median has its own panel beside the share. |
+| 11.2 | All five bars look equally important, but the title compares the first and last | Has to search for the two that matter | **Fixed:** the two compared versions are dark and the other three are light. |
 | 11.3 | Leaving out duplicates lowers the share to 21.7%, the opposite of the title's direction, with no comment | Thinks every step raises the numbers, or that the bar is a mistake | Mention it in the caption |
 | 11.4 | "Referred", "duplicates" and "crew-logged" are not explained | Cannot judge whether leaving them out is fair | Define them in the caption |
 | 11.5 | The versions overlap, because four of them are parts of the first | Adds the bars up, or treats them as separate groups | Say so more plainly in the caption |
@@ -110,7 +110,7 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 
 | # | Problem | What the reader would misread or miss | Possible fix |
 |---|---|---|---|
-| 12.1 | The order looks like a ranking of slowness, but it is by share still open | Takes Balboa Park as the slowest; by the figure's own rule it is Black Mountain Ranch (68.8% over 30 days, against 46.4%) | Write each community's share over 30 days beside its name |
+| 12.1 | The order looks like a ranking of slowness, but it is by share still open | Takes Balboa Park as the slowest; by the figure's own rule it is Black Mountain Ranch (68.8% over 30 days, against 46.4%) | **Fixed:** the order is stated under the title, and each name carries its share over 30 days. |
 | 12.2 | All bars have the same length | Misses that Downtown has 2,758 of the 3,958 late requests (70%) and Sabre Springs has 56 | Make the n column bolder, or add a bar of counts |
 | 12.3 | Request type is hidden: from 61% (Downtown) to 95% (Balboa Park) of these late requests are streetlights | Takes the figure as being about communities in general, when it is mostly about streetlights | Say so in the caption |
 | 12.4 | "Slowest" is defined only in the small caption | Assumes it means the longest median | Put the rule under the title |
@@ -120,4 +120,4 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 
 ## Where to start
 
-These five mislead the most for the least work to fix: **11.1** and **11.2** (half of the title is not drawn), **12.1** (the wrong community looks slowest), **3.2** (open requests described as closed) and **9.2** (the December rise).
+The five that misled the most for the least work were 3.2, 9.2, 11.1, 11.2 and 12.1. All five are now fixed. The other problems are still open.

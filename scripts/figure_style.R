@@ -24,7 +24,7 @@ col_channel_group <- c("Mobile" = "#6a4ce2", "Web" = "#f66ba3", "Phone" = "#008a
 col_status        <- c("Closed" = "#b3b3b3", "Still open on Dec 18, 2026" = "#ec4647")  # Closed includes referred requests
 col_diverging     <- c("negative" = "#1757ac", "zero" = "#efefef", "positive" = "#b3261e")
 col_base          <- c("text" = "#191919", "text-secondary" = "#666666", "gridline" = "#e6e6e6", "background" = "#ffffff",
-                       "neutral-bar" = "#4d4d4d")  # for bars that are not colored by a category
+                       "neutral-bar" = "#4d4d4d", "neutral-bar-light" = "#cfcfcf")  # for bars that are not colored by a category
 
 # Turns is_open (0 or 1) into the two status names
 status_name <- function(is_open) factor(names(col_status)[is_open + 1], levels = names(col_status))

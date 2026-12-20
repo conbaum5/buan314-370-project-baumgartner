@@ -61,7 +61,7 @@ These are all the communities with 30 or more requests and over 40% past 30 days
 | Without referred, duplicate and crew-logged requests | 37,562 | 7 | 11,842 (31.5%) |
 
 - **Source:** `output/tables/eda_q11_scope_check.csv`
-- **Figure 11:** horizontal bars of the share over 30 days for the five versions, labelled with median and n: `output/figures/fig11_headline_by_records_included.png`
+- **Figure 11:** horizontal bars in two panels, median days and share over 30 days, for the five versions: `output/figures/fig11_headline_by_records_included.png`
 
 ## Considered but dropped
 
