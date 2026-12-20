@@ -27,6 +27,10 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 21 | 2026-12-19 | "yes" (approving: stack the three data files into one table, keeping every row) | Wrote and ran the stacking script: 865,037 rows expected, 865,037 after; the 41 requests found in two files are marked, not dropped | scripts/02_combine_files.R, data/processed/get_it_done_combined.rds (not on GitHub), .gitignore, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 | 22 | 2026-12-19 | "okay lets now deal with all the unverified things" | Measured dates, counts and channels from the raw files, checked the City's server and dashboard, compared report locations with the city boundary, and updated the 8 UNVERIFIED items: 3 settled, 5 still open | scripts/01_download_data.R, scripts/03_provenance_checks.R, output/tables/provenance_checks.csv, .gitignore, documentation/data_provenance.md, documentation/prompt_log.md |
 | 23 | 2026-12-19 | "We cannot email the city. There is not enough time and they do not respond quickly enough." | Sent nothing to the City; each item still open now has a note on how the analysis handles it | documentation/data_provenance.md, documentation/prompt_log.md |
+| 24 | 2026-12-19 | "okay so we are good?" | Question in the project's main chat; no files changed | None |
+| 25 | 2026-12-19 | "so all these things are done?" (sent with a screenshot of the Part 4 checkpoint) | Question in the project's main chat; no files changed | None |
+| 26 | 2026-12-19 | "lets deal with the rest of the unverified ones" | Proposed an answer for each of the 5 items still open; see row 27 | None |
+| 27 | 2026-12-19 | "approve" (approving the 5 proposed answers) | Recorded the 5 answers as the owner's decisions, so no item is left UNVERIFIED; added `case_origin` to the codebook | documentation/data_provenance.md, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

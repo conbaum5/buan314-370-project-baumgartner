@@ -30,7 +30,7 @@ The three data files are listed in `.gitignore` and are not in the GitHub reposi
 
 ## Course provenance fields
 
-How to read this section: each statement is a short paraphrase followed by a pointer to the publisher's sentence that supports it. "P2 S1" means paragraph 2, sentence 1 under the heading named. **UNVERIFIED** means none of the pages below supports the point, and a "How the analysis handles this" note says what the project does instead. "Measured" means counted from the downloaded files by `scripts/03_provenance_checks.R`; the numbers are in `output/tables/provenance_checks.csv`. All pages were read on December 19, 2026.
+How to read this section: each statement is a short paraphrase followed by a pointer to the publisher's sentence that supports it. "P2 S1" means paragraph 2, sentence 1 under the heading named. "Resolved by Conrad Baumgartner" marks a point that none of the pages below settles: the entry says what the publisher does not state, and how the project owner decided to handle it. "Measured" means counted from the downloaded files by `scripts/03_provenance_checks.R`; the numbers are in `output/tables/provenance_checks.csv`. All pages were read on December 19, 2026.
 
 | Short name | Page |
 |---|---|
@@ -82,7 +82,7 @@ In the landing page's "About this dataset" text, P1 is the one-line summary at t
 - **Accepting the terms:** downloading or using the data counts as accepting them. Support: Terms of Use, section II.A, S2.
 - **Accuracy:** the City does not guarantee that the data is accurate, and says not to rely on it without checking. Support: Terms of Use, section V.A, S2 and S3.
 - **Reuse:** the City says it places no limits on using or sharing the data, and points to the Terms of Use for details. Support: FAQ, "Are there limitations on how to use open data?", S1 and S2.
-- **Citation the publisher asks for:** UNVERIFIED. How the analysis handles this: it uses the fallback under "Suggested citation" below.
+- **Citation the publisher asks for:** none was found. See "Suggested citation" below.
 
 ### How obtained
 
@@ -93,8 +93,8 @@ In the landing page's "About this dataset" text, P1 is the one-line summary at t
 
 - File names, sizes, checksums, rows and columns are in the "Files in data/raw" table, as measured by `scripts/01_download_data.R`.
 - The publisher lists sizes of 122.29 MB (closed in 2025), 131.02 MB (closed in 2026) and 30.34 MB (open), which match the downloaded files. Support: Landing page, "Data Downloads" table.
-- **Publisher's row count for each file:** UNVERIFIED. No row count for these files was found. How the analysis handles this: it uses the measured row counts, from files whose size and checksum match the publisher's server.
-- **Nearest comparison:** the Dashboard counts 391,906 reports requested in 2025 (341,238 Closed, 27,821 Referred, 20,439 In Process and 2,408 New, read from the chart on December 19, 2026). The three files hold 389,972 rows requested in 2025 (Measured: 351,938 + 22,658 + 15,376), which is 1,934 fewer, or 0.5%. The Dashboard shows no date for its figures, and its 2026 bar is far below the 405,895 rows in these files, so the two were not taken at the same time. The reason for the 2025 gap is not known.
+- **Publisher's row count for each file:** Resolved by Conrad Baumgartner, 2026-12-19: The publisher states no per-file row count. The files match the publisher's exactly: file sizes equal those on the landing page and the server's ETags match our checksums. Counts used are the measured ones: 378,673, 400,181 and 86,183 rows, 23 columns each. The City's dashboard shows 391,906 requests submitted in 2025; these files hold 389,972 (1,934 fewer, 0.5%). The dashboard doesn't say what it counts or when it was refreshed, so the gap can't be traced; it is accepted as small and noted as a limitation.
+- **Evidence for the dashboard comparison:** the Dashboard counts 391,906 reports requested in 2025 (341,238 Closed, 27,821 Referred, 20,439 In Process and 2,408 New, read from the chart on December 19, 2026). The three files hold 389,972 rows requested in 2025 (Measured: 351,938 + 22,658 + 15,376), which is 1,934 fewer, or 0.5%. The Dashboard shows no date for its figures, and its 2026 bar is far below the 405,895 rows in these files, so the two were not taken at the same time. The reason for the 2025 gap is not known.
 
 ### What it covers
 
@@ -125,7 +125,7 @@ In the landing page's "About this dataset" text, P1 is the one-line summary at t
   The 1,607 outside are 0.2% of the 859,022 reports with a usable location. Of them, 1,600 have no `council_district`, and 799 were submitted in 2025. The publisher states no geographic limit on what can be reported. These rows have not been removed; what to do with them is the owner's decision in the cleaning step.
 - **Boundary used:** the area coded `SD` (SAN DIEGO) in `Municipal_Boundaries.geojson`, listed in the "Files in data/raw" table. The City's catalog lists it as "San Diego city boundary", published by SanGIS, last updated November 2, 2026, under the same ODC PDDL license. Support: City boundary page, "Dataset Details"; Catalog entry `gis_city_boundary`.
 - **Population:** every report that users submitted through Get It Done. It is not an official record of City maintenance work. Support: Landing page, About, P3 S1 and P4 S1.
-- **Whether reports created by City staff or crews are included:** UNVERIFIED. `case_origin` is defined as the way the request was submitted, but its possible values are not listed (Dictionary, `case_origin`). Measured: the values include "Worker App" (82,873 rows) and "Crew/Self Generated" (18,466 rows) out of 865,037. The names suggest City staff, but the publisher does not define them. How the analysis handles this: channels are shown under the publisher's own labels, marked UNDOCUMENTED, and this is stated as a limitation.
+- **Whether reports created by City staff or crews are included:** Resolved by Conrad Baumgartner, 2026-12-19: The publisher doesn't define the report channels. 'Worker App' (82,873 rows) and 'Crew/Self Generated' (18,466) are kept as published and marked UNDOCUMENTED in the codebook. Results are broken out by channel so their effect is visible. Evidence: the Dictionary defines `case_origin` as the way the request was submitted but leaves its possible values blank; the counts are Measured, out of 865,037 rows.
 - **How it was collected:** people report problems by mobile app, web app or telephone. Support: Landing page, About, P2 S1.
 
 ### Known limits
@@ -135,12 +135,12 @@ In the landing page's "About this dataset" text, P1 is the one-line summary at t
 - Some areas may report too much or too little, and the City says the reasons have not been studied. Support: Tips article, "Tip 1", P1 S2.
 - Details of any repair work, and the date it was finished, are not included. Support: Landing page, About, P3 S2.
 - The City cannot see what happens to a report after it is referred elsewhere. Support: Tips article, "Status", P2 S2.
-- Whether the City removes or edits any reports before publishing: UNVERIFIED. How the analysis handles this: the files are used as published, and this is stated as a limitation.
+- **Reports removed or edited before publishing:** Resolved by Conrad Baumgartner, 2026-12-19: The publisher doesn't say whether reports are removed or edited before publishing. The analysis treats the published files as the complete record, and the report says so.
 
 **Changes in definitions over time**
 
 - City departments reorganize, but older records keep their old values. The example given is TSW, a former department that has since been split. Support: Tips article, "City Departments", S4 to S6.
-- Changes over time to request types (`service_name`), statuses or report channels: UNVERIFIED. How the analysis handles this: the study covers requests submitted in one year, 2025 (`documentation/proposal.md`), which limits the effect of such changes but does not rule them out. This is stated as a limitation.
+- **Changes to request types, statuses or channels:** Resolved by Conrad Baumgartner, 2026-12-19: The publisher doesn't document changes to request types, statuses or channels. The analysis focuses on requests submitted in 2025, so one year's definitions apply; any change within 2025 can't be detected and is noted as a limitation.
 
 **What the publisher warns about**
 
@@ -153,7 +153,8 @@ In the landing page's "About this dataset" text, P1 is the one-line summary at t
 
 ### Suggested citation
 
-- **Publisher's preferred form:** UNVERIFIED. No citation instructions were found on the landing page, Tips article, Dashboard page, Terms of Use, FAQ, portal glossary (https://data.sandiego.gov/help/guides/glossary/), Catalog entry or Open Data Policy.
-- **Fallback (not publisher-specified), built only from facts on the landing page and the download date:**
+Resolved by Conrad Baumgartner, 2026-12-19: The publisher gives no preferred citation form (checked the landing page, the City's Get It Done article and the Terms of Use). This project uses:
 
-  City of San Diego, Performance & Analytics. (2026, December 19). *Reports of non-emergency problems submitted to Get It Done* [Data set]. City of San Diego Open Data Portal. Retrieved December 19, 2026, from https://data.sandiego.gov/datasets/get-it-done-311/
+City of San Diego, Performance & Analytics. (2026, December 19). *Reports of non-emergency problems submitted to Get It Done* [Data set]. https://data.sandiego.gov/datasets/get-it-done-311/
+
+Also checked, with no citation instructions found: Dashboard page, FAQ, portal glossary (https://data.sandiego.gov/help/guides/glossary/), Catalog entry and Open Data Policy.
