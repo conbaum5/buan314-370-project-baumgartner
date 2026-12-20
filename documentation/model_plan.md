@@ -37,7 +37,7 @@ These expectations were written after the exploration, so they are not blind pre
 - **District 5 also has the most streetlights.** They are 30.4% of its usable requests (n = 2,452), against 16.5% in district 3 (n = 17,791). With request type in the model, its gap may shrink.
 - **All 12,076 crew-logged requests are graffiti,** so that result says nothing about potholes or streetlights.
 
-## Rows available
+## Rows used
 
 | | Requests |
 |---|---|
@@ -46,9 +46,9 @@ These expectations were written after the exploration, so they are not blind pre
 | Missing the council district | 18 (14 of them also have no backlog) |
 | Missing the report channel | 15 |
 | Missing at least one predictor | 54 |
-| **With all five predictors, for either model** | **66,504** |
+| **Used in both models** | **66,504** |
 
-**To decide before fitting:** a regression cannot use a row with a missing predictor, so 54 requests (0.08%) would be left out of both models. The project rules say to fit on all rows and not to drop any without approval, so this needs your yes. The processed data would not change.
+**Decided on 2026-12-20:** you approved leaving out the 54 requests (0.08%) that are missing a predictor, because a regression cannot use them. Both models are fitted on the other 66,504. The processed data stays unchanged, and the report must state that these rows were left out.
 
 ## Not chosen
 
