@@ -24,6 +24,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 18 | 2026-12-19 | See Prompt 18 below (course provenance fields) | Filled in the course provenance fields with a pointer to the publisher's page for each, marked the unsupported ones UNVERIFIED, added a fallback citation, and made the download script keep hand-written sections | documentation/data_provenance.md, scripts/01_download_data.R, documentation/prompt_log.md |
 | 19 | 2026-12-19 | "are you using more than one table" | Question in the project's main chat; no files changed | None |
 | 20 | 2026-12-19 | See Prompt 20 below (check before joining) | Checked how the data files link, with repeats, overlaps and expected row counts; report only, nothing joined | documentation/prompt_log.md |
+| 21 | 2026-12-19 | "yes" (approving: stack the three data files into one table, keeping every row) | Wrote and ran the stacking script: 865,037 rows expected, 865,037 after; the 41 requests found in two files are marked, not dropped | scripts/02_combine_files.R, data/processed/get_it_done_combined.rds (not on GitHub), .gitignore, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

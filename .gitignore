@@ -82,3 +82,8 @@ data/raw/get_it_done_requests_closed_2026_datasd.csv
 
 # Under 50 MB, but holds personal information (street addresses, descriptions)
 data/raw/get_it_done_requests_open_datasd.csv
+
+# Processed data: large, and holds street addresses and descriptions (this
+# repository is public). Rebuild it with scripts/00_run_all.R.
+data/processed/*
+!data/processed/.gitkeep
