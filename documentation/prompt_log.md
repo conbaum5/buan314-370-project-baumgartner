@@ -82,6 +82,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 76 | 2026-12-20 | "ok" (approved the Figure 3 trial) | Recorded the graffiti split button and hover for Figure 3 in the HTML report plan; made a quick interactive trial of Figure 9 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before Figure 11 | documentation/html_plan.md, documentation/prompt_log.md |
 | 77 | 2026-12-20 | "ok" (approved the Figure 9 trial) | Recorded the measure switch and hover for Figure 9 in the HTML report plan; made a quick interactive trial of Figure 11 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before Figure 12 | documentation/html_plan.md, documentation/prompt_log.md |
 | 78 | 2026-12-20 | "ok" (approved the Figure 11 trial) | Recorded the explorer for Figure 11 in the HTML report plan; made a quick interactive trial of Figure 12 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before the heat map | documentation/html_plan.md, documentation/prompt_log.md |
+| 79 | 2026-12-20 | "ok" (approved the Figure 12 trial) | Recorded the hover and switch for Figure 12 in the HTML report plan; made a quick interactive trial of the correlation heat map in the scratch folder, which Git ignores; no project figure changed | documentation/html_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
