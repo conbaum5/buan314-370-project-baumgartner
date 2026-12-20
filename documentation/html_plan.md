@@ -1,0 +1,16 @@
+# HTML report plan
+
+The plan for the figures in the interactive report, `docs/index.html`. Nothing has been built yet. Each figure is rebuilt in the page's own CSS and JavaScript, with no image files and no outside libraries.
+
+| Figure | What it shows | Interaction | Reason | Status |
+|---|---|---|---|---|
+| 3 | Days to close by request type | To decide | To decide | To decide |
+| 8 | Slowest communities within each request type | A control ranks the communities by median days or by share open more than 30 days. Hovering over a dot shows the community, its median days, its request count and its share open more than 30 days | Answers sub-question 8, "Within each request type, which communities wait longest?", by either measure. The static figure shows only the ranking by median | Chosen 2026-12-20, not built |
+| 9 | Share open more than 30 days by month and request type | To decide | To decide | To decide |
+| 11 | Headline numbers by which requests are included | To decide | To decide | To decide |
+| 12 | Late requests still open or closed, by community | To decide | To decide | To decide |
+| Heat map | Correlations between the numeric variables | To decide | To decide | To decide |
+
+## Notes
+
+- The plotly trial of Figure 8 in the scratch folder is not used in the report. It was only for deciding on the interaction.

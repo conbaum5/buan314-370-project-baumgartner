@@ -77,6 +77,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 71 | 2026-12-20 | "did you change figure 11 to read better as a different chart form" | Question in the project's main chat; no files changed | None |
 | 72 | 2026-12-20 | "what do i put for 7.4" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 73 | 2026-12-20 | See Prompt 73 below (interactive trial of Figure 8) | Made a quick interactive trial of Figure 8 in the scratch folder, which Git ignores; no project figure changed | documentation/prompt_log.md |
+| 74 | 2026-12-20 | Chose on a card: "Switch ranking: median or share" (question: "Which interaction should Figure 8 get in the HTML report?"; the choice read: "A control re-ranks the communities by median days or by share over 30 days; hover still shows details. Planned for the HTML report.") | Started the HTML report plan and recorded the choice for Figure 8; nothing built | documentation/html_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
