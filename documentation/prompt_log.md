@@ -41,6 +41,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 35 | 2026-12-19 | Chose on a card: "All 66,558, open included" (question: "Should the prediction models use only closed requests, or include the open ones?") | Changed step 22 to option B: the models use all 66,558 requests, and the script no longer writes a closed-only file | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 | 36 | 2026-12-19 | "yes do all of those" | Changed the predictive problem statement and its "Data needed" entry to include open requests; deleted the unused closed-only data file | documentation/proposal.md, documentation/prompt_log.md (deleted: data/processed/get_it_done_clean_closed.rds) |
 | 37 | 2026-12-19 | "sure" | Changed the descriptive problem statement to count open requests as of December 18, 2026, instead of on the download date | documentation/proposal.md, documentation/prompt_log.md |
+| 38 | 2026-12-19 | See Prompt 38 below (codebook) | Built the codebook from the processed file: 27 rows for 27 columns, with 15 labels left UNDOCUMENTED | scripts/06_codebook.R, documentation/codebook.md, documentation/codebook_labels.csv, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -209,4 +210,16 @@ Ask: Write the cleaning script. It reads the raw file, applies only the steps I 
 Constraints: No step that is not in the approved plan. No silent changes: if a step affects a different number of rows than the plan predicted, stop and tell me.
 
 Verify: Show the accounting: rows in the raw file, minus rows removed at each step, equals rows in the processed file.
+```
+
+### Prompt 38
+
+```text
+Context: The processed data are in data/processed. The publisher's data dictionary is in data/raw.
+
+Ask: Write documentation/codebook.md with one row per variable in the processed data: name, plain-English label, type, units, allowed values or range, share missing, the raw column or columns it comes from, how it was transformed, and notes.
+
+Constraints: Take each definition from the publisher's data dictionary and say where. Where the dictionary is silent, write UNDOCUMENTED and leave the label for me. Compute the ranges and missing shares from the processed file; do not copy them from the dictionary.
+
+Verify: Confirm that the number of rows in the codebook equals the number of columns in the processed file, and list any variable whose observed values fall outside its stated range.
 ```

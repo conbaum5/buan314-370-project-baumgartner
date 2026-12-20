@@ -1,0 +1,28 @@
+variable,label
+request_id,Request number
+parent_request_id,Number of the original request this one duplicates
+date_submitted,Date and time the request was made
+date_closed,Date the request was closed or referred
+days_to_close_published,"Days from submission to closing, as published"
+request_type,Type of service requested
+status,Current state of the request
+latitude,Latitude of the request
+longitude,Longitude of the request
+council_district,Council district of the request
+community,Community of the request
+report_channel,How the request was submitted
+raw_file,UNDOCUMENTED
+was_referred,UNDOCUMENTED
+is_duplicate_report,UNDOCUMENTED
+days_to_close,UNDOCUMENTED
+outside_city,UNDOCUMENTED
+channel_group,UNDOCUMENTED
+is_crew_reported,UNDOCUMENTED
+open_over_30,UNDOCUMENTED
+is_open,UNDOCUMENTED
+repair_group,UNDOCUMENTED
+submit_date,UNDOCUMENTED
+submit_month,UNDOCUMENTED
+submit_weekday,UNDOCUMENTED
+submit_week,UNDOCUMENTED
+backlog_at_submission,UNDOCUMENTED
