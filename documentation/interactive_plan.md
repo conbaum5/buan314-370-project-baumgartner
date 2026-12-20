@@ -6,7 +6,7 @@ A plan only; nothing has been built. The page is `docs/index.html`, for San Dieg
 
 | Figure | Sub-question | In the page | What the reader can do | What changes on screen | Data needed |
 |---|---|---|---|---|---|
-| Correlation heat map | None of the 12. Background on how the numeric variables relate | Interactive | Hover over a cell; press a button to hide pairs linked by definition | The hover shows both variable names, the correlation, n and, where it applies, why the pair is linked. The button blanks 7 of the 66 cells and brings them back. Each pair is shown once, without the diagonal | `eda_correlation_matrix.csv` and `eda_correlation_n.csv` (12 x 12 each), and the 7 pairs marked "Linked by definition" in `eda_correlation_pairs.csv` (19 rows) |
+| Figure 13. Correlation heat map | 13. Which numeric variables move together with days to close and with being open more than 30 days? | Interactive | Hover over a cell; press a button to hide pairs linked by definition | The hover shows both variable names, the correlation, n and, where it applies, why the pair is linked. The button blanks the 8 outlined cells of 66 and brings them back. Each pair is shown once, without the diagonal | `eda_correlation_matrix.csv` and `eda_correlation_n.csv` (12 x 12 each), and the 8 pairs linked by definition: 7 are marked in `eda_correlation_pairs.csv` (19 rows, 0.2 or more only), and the 8th, referred and still open, is listed in `scripts/08_explore.R` |
 | Figure 3. Days to close by request type | 3. How do median days and the share over 30 days differ by request type? | Interactive | Press a button to split graffiti into its three services; hover over a box or dot | The graffiti box becomes three: Code Enforcement, Private and Public. The hover on a box shows n, the median, the middle half, the share open more than 30 days and the share still open. The hover on a dot shows the days and how many requests it stands for | New: `html_fig03_boxstats.csv` (6 rows: 3 request types and 3 graffiti services) and `html_fig03_outliers.csv` (259 rows: one per group and day value beyond the whiskers, with its count) |
 | Figure 8. Slowest communities within each request type | 8. Within each request type, which communities wait longest? | Interactive | Switch the ranking between median days and share open more than 30 days; hover over a dot | Each type's 10 slowest communities are picked again from all communities with at least 30 requests of that type, with ties for 10th place kept. The dots, order and axis change. The hover shows the community, its median days, n and its share open more than 30 days, with the count | New: `html_fig08_communities.csv` (130 rows: 47 for potholes, 40 for graffiti, 43 for streetlights). The existing `fig08_summary.csv` holds only the 31 communities ranked by median. Citywide values come from `fig03_summary.csv` (3 rows) |
 | Figure 9. Share open more than 30 days by month and type | 9. Does the monthly pattern differ by request type? | Interactive | Switch between the share and the number of requests submitted; hover over a point | The lines and the vertical axis change; only one measure is shown at a time. The hover shows the type, the month, the share and the counts behind it | `fig09_summary.csv` (36 rows: 3 types x 12 months) |
@@ -49,7 +49,7 @@ No view needs a sample.
 
 | View | Reason for the interaction | Could it be shown as well without it? |
 |---|---|---|
-| Heat map | Hiding the pairs linked by definition lets the reader see the other correlations without the darkest cells in the way | **Flag: yes.** A static half grid without those 7 pairs, with a note explaining them, would show the same |
+| Heat map | Hovering explains why each outlined pair is linked by definition, and the button clears those pairs away | **Flag: yes.** The static figure already outlines the 8 pairs without color, so the button adds little; only the explanations are new |
 | Figure 3 | Splitting graffiti shows that its 1-day median combines three services with medians of 46, 21 and 0 days | **Flag: yes.** A static chart with five boxes would show the same |
 | Figure 8 | Switching the ranking shows which communities are slowest by either measure, and the two lists differ | **Partly.** Two static charts would show both rankings, but they would take twice the space |
 | Figure 9 | Switching to the number of requests shows how many requests each month's share is based on | **Flag: yes.** Two static charts, one above the other, would show the same and let the reader compare them at once |
@@ -58,7 +58,7 @@ No view needs a sample.
 
 ## Is any report figure missing?
 
-No. Every figure saved in `output/figures` for the report has a row above: the correlation heat map and Figures 3, 8, 9, 11 and 12. `palette_sample` is a color test and the images in `comparisons` are old and new versions, so neither is a report figure.
+No. Every figure saved in `output/figures` for the report has a row above: Figures 3, 8, 9, 11 and 12 and the correlation heat map (Figure 13). `palette_sample` is a color test and the images in `comparisons` are old and new versions, so neither is a report figure.
 
 This was checked against the saved figures, because the LaTeX report has not been written yet. If a figure is added to it later, such as one for the predictive or prescriptive problem, this plan needs a new row.
 

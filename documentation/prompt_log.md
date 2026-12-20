@@ -85,6 +85,9 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 79 | 2026-12-20 | "ok" (approved the Figure 12 trial) | Recorded the hover and switch for Figure 12 in the HTML report plan; made a quick interactive trial of the correlation heat map in the scratch folder, which Git ignores; no project figure changed | documentation/html_plan.md, documentation/prompt_log.md |
 | 80 | 2026-12-20 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 81 | 2026-12-20 | See Prompt 81 below (interactive plan for the HTML report) | Wrote the interactive plan with a row for every saved report figure and the explorer; recorded the heat map choice; nothing built | documentation/interactive_plan.md, documentation/html_plan.md, documentation/prompt_log.md |
+| 82 | 2026-12-20 | "whatever you think" | Answered in the project's main chat; no files changed | None |
+| 83 | 2026-12-20 | See Prompt 83 below (checkpoint) | Checkpoint reviewed in the project's main chat; no files changed | None |
+| 84 | 2026-12-20 | "yes, fix those three now" | Redrew the correlation heat map 6.5 inches wide with a finding as its title and each pair shown once, marked the pairs linked by definition, and added sub-question 13 to the exploration plan | scripts/08_explore.R, output/figures/eda_correlation_heatmap (.png, .pdf), output/figures/comparisons/heatmap_old_vs_new.png, documentation/eda_plan.md, documentation/key_findings.md, documentation/figure_review.md, documentation/interactive_plan.md, documentation/html_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -395,4 +398,16 @@ Ask: Write a plan as a table in documentation/interactive_plan.md with one row f
 Constraints: Plan only; build nothing. Each view may need at most about 5,000 data points; where the data are larger, propose a summary or a sample and say what is lost.
 
 Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
+```
+
+### Prompt 83
+
+```text
+Checkpoint
+
+* Six prototyped visualizations are saved by a script, each tied to a sub-question in your plan.
+* Every figure meets the standards, and you have checked each one against its summary table.
+* For every figure you can answer the four mapping questions and defend each choice.
+* The plan lists every report figure with its HTML version, marks at least three as interactive with a reason for each, and describes the explorer.
+* For each figure you can say in one sentence what the reader should take from it.
 ```

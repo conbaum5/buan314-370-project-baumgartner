@@ -26,13 +26,13 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 
 | # | Problem | What the reader would misread or miss | Possible fix |
 |---|---|---|---|
-| H.1 | The text is 4 to 6 point in the report column | Cannot read the variable names or numbers | Redraw at 6.5 inches with short names |
-| H.2 | The darkest cells are true by definition: the diagonal, and two versions of days to close (1.00) | Takes these for the strongest findings, and passes over the 0.2 to 0.3 values | Leave out the diagonal and the published version of days |
-| H.3 | The title names the topic, not a finding | Does not know what to look for | Write a finding as the title |
-| H.4 | Every value appears twice, above and below the diagonal | Reads 144 cells to learn 66 values | Show one half |
-| H.5 | Request type is missing, because it is a category, and all types are pooled | Misses the biggest divider in the data, and may read 0.24 for same-type backlog as holding within each type | Say so in the caption |
+| H.1 | The text is 4 to 6 point in the report column | Cannot read the variable names or numbers | **Fixed:** redrawn 6.5 inches wide with short names. Numbers are 8 point and names 9 point. |
+| H.2 | The darkest cells are true by definition: the diagonal, and two versions of days to close (1.00) | Takes these for the strongest findings, and passes over the 0.2 to 0.3 values | **Fixed:** the diagonal is gone, and the 8 pairs linked by definition are white with an outline. |
+| H.3 | The title names the topic, not a finding | Does not know what to look for | **Fixed:** the title now states the strongest correlations with being open more than 30 days. |
+| H.4 | Every value appears twice, above and below the diagonal | Reads 144 cells to learn 66 values | **Fixed:** each pair is shown once. |
+| H.5 | Request type is missing, because it is a category, and all types are pooled | Misses the biggest divider in the data, and may read 0.24 for same-type backlog as holding within each type | **Fixed:** the caption says all three request types are combined. |
 
-**Different chart form?** Yes, if the point is what goes with waiting longer. Sorted bars of each variable's correlation with days to close would show that at a glance. The matrix is better for checking all pairs. You decided to leave this figure as it is, so these are for the record.
+**Different chart form?** Yes, if the point is what goes with waiting longer. Sorted bars of each variable's correlation with days to close would show that at a glance. The matrix is better for checking all pairs. The figure was first left as it was, then redrawn on 2026-12-20.
 
 ## Figure 3: days to close by request type
 
@@ -120,4 +120,4 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 
 ## Where to start
 
-The five that misled the most for the least work were 3.2, 9.2, 11.1, 11.2 and 12.1. All five are now fixed. The other problems are still open.
+The five that misled the most for the least work were 3.2, 9.2, 11.1, 11.2 and 12.1. All five are fixed, and so are all five heat map problems. The other problems are still open.

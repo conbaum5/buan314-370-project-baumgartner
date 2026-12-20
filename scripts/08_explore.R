@@ -1,8 +1,8 @@
 # 08_explore.R
-# Computes one summary table for each of the 12 sub-questions in
+# Computes one summary table for each of sub-questions 1 to 12 in
 # documentation/eda_plan.md and saves it in output/tables as eda_q01_... to
-# eda_q12_.... Then computes the correlation matrix of the numeric variables,
-# draws it as a heat map in output/figures, lists the stronger pairs, and
+# eda_q12_.... Then, for sub-question 13, computes the correlation matrix of
+# the numeric variables, draws it as a heat map in output/figures, lists the stronger pairs, and
 # compares it with the matrix from before cleaning. No interpretation.
 #
 # Reads: data/processed/get_it_done_clean.rds, documentation/codebook_labels.csv
@@ -226,33 +226,7 @@ save_matrix(n, "eda_correlation_n.csv")
 message("Correlation matrix: ", length(vars), " variables, ", format(nrow(d), big.mark = ","), " rows; rows per pair from ",
         format(min(n), big.mark = ","), " to ", format(max(n), big.mark = ","))
 
-# ---- Heat map -------------------------------------------------------------
-# Wraps a label without splitting "(1 = yes)" over two lines
-wrap <- function(x, width) vapply(gsub("(1 = yes)", "(1_=_yes)", x, fixed = TRUE), function(s) {
-  gsub("_", " ", paste(strwrap(s, width), collapse = "\n"), fixed = TRUE)
-}, "", USE.NAMES = FALSE)
-cells  <- expand.grid(row = seq_along(vars), column = seq_along(vars))
-cells$r    <- r[cbind(cells$row, cells$column)]
-cells$text <- fixed(cells$r, 2)
-cells$ink  <- ifelse(abs(cells$r) > 0.6, "white", col_base[["text"]])
-heat <- ggplot(cells, aes(column, row, fill = r)) +
-  geom_tile(color = "white", linewidth = 0.8) +
-  geom_text(aes(label = text, color = ink), size = 4.8) +
-  scale_color_identity() +
-  scale_fill_correlation() +
-  scale_x_continuous(breaks = seq_along(vars), labels = wrap(lab(vars), 14), position = "top", expand = c(0, 0)) +
-  scale_y_reverse(breaks = seq_along(vars), labels = wrap(lab(vars), 30), expand = c(0, 0)) +
-  labs(title = "Correlations between the numeric variables",
-       subtitle = paste0("n = ", format(nrow(d), big.mark = ","), " requests. Each pair uses the rows where both values are present (",
-                         format(min(n), big.mark = ","), " or more)."),
-       caption = caption_project(nrow(d), "Pearson correlations; pothole, graffiti and streetlight requests."),
-       x = NULL, y = NULL) +
-  theme_project() +
-  theme(panel.grid.major = element_blank(), axis.text.x.top = element_text(size = 10.5, vjust = 0, lineheight = 0.95),
-        axis.text.y = element_text(size = 12, lineheight = 0.95), legend.key.height = unit(1.6, "cm"))
-save_figure(heat, "eda_correlation_heatmap", width = 16, height = 10.5)
-
-# ---- Pairs of 0.2 or more in absolute value -------------------------------
+# ---- Pairs linked by definition -------------------------------------------
 # Some pairs are linked by how the variables are defined, so they are marked
 linked <- list(c("days_to_close", "open_over_30", "open_over_30 is calculated from days_to_close"),
                c("days_to_close", "days_to_close_published", "Two versions of the same number"),
@@ -263,6 +237,53 @@ linked <- list(c("days_to_close", "open_over_30", "open_over_30 is calculated fr
                c("backlog_at_submission", "backlog_same_type_at_submission", "The backlog of all types includes the backlog of the same type"),
                c("was_referred", "is_open", "Both come from status, and a request has one status"))
 if (min(d$days_to_close[d$is_open == 1]) < 352) stop("An open request has fewer than 352 days. Update the note in this script.")
+is_linked <- function(a, b) any(vapply(linked, function(k) setequal(k[1:2], c(a, b)), TRUE))
+
+# ---- Heat map (Figure 13) -------------------------------------------------
+# Made for a report column 6.5 inches wide. Each pair is drawn once. The names
+# are short forms of the codebook labels, and related variables sit together.
+short <- c(days_to_close = "Days to close", days_to_close_published = "Days to close, as published", open_over_30 = "Open over 30 days",
+           is_open = "Still open", is_duplicate_report = "Duplicate report", backlog_same_type_at_submission = "Backlog, same type",
+           backlog_at_submission = "Backlog, all types", is_crew_reported = "Crew-logged", was_referred = "Referred",
+           latitude = "Latitude", longitude = "Longitude", outside_city = "Outside the city")
+if (!setequal(names(short), vars)) stop("The heat map's short names do not match the variables: ", paste(setdiff(union(names(short), vars), intersect(names(short), vars)), collapse = ", "))
+cells <- expand.grid(row = 2:length(short), column = 1:(length(short) - 1))
+cells <- cells[cells$row > cells$column, ]
+cells$a <- names(short)[cells$row]
+cells$b <- names(short)[cells$column]
+cells$r <- r[cbind(match(cells$a, vars), match(cells$b, vars))]
+cells$linked <- mapply(is_linked, cells$a, cells$b)
+heat_title <- "Apart from pairs linked by definition, the strongest correlations with being open more than 30 days are 0.29 for duplicate reports and -0.29 for crew-logged requests."
+
+# Stop if the numbers typed in the title no longer match the data
+with_late <- cells[!cells$linked & (cells$a == "open_over_30" | cells$b == "open_over_30"), ]
+with_late$other <- ifelse(with_late$a == "open_over_30", with_late$b, with_late$a)
+strongest <- with_late[order(-abs(with_late$r)), ][1:2, ]
+stopifnot(setequal(strongest$other, c("is_duplicate_report", "is_crew_reported")),
+          round(strongest$r[strongest$other == "is_duplicate_report"], 2) == 0.29, round(strongest$r[strongest$other == "is_crew_reported"], 2) == -0.29)
+
+heat <- ggplot(cells, aes(column, row)) +
+  geom_tile(data = cells[!cells$linked, ], aes(fill = r), color = "white", linewidth = 0.6) +
+  geom_tile(data = cells[cells$linked, ], fill = "white", color = col_base[["text-secondary"]], linewidth = 0.4, width = 0.9, height = 0.9) +
+  geom_text(aes(label = fixed(r, 2)), size = 8 / .pt, color = col_base[["text"]]) +
+  annotate("tile", x = 6.35, y = 4.6, width = 0.7, height = 0.7, fill = "white", color = col_base[["text-secondary"]], linewidth = 0.4) +
+  annotate("text", x = 6.9, y = 4.6, label = "Outlined: linked by definition", hjust = 0, size = 9 / .pt, color = col_base[["text"]]) +
+  scale_fill_correlation(guide = guide_colorbar(direction = "horizontal", title.position = "top")) +
+  scale_x_continuous(breaks = 1:(length(short) - 1), labels = unname(short)[-length(short)], expand = c(0, 0)) +
+  scale_y_reverse(breaks = 2:length(short), labels = unname(short)[-1], expand = expansion(add = 0.03)) +
+  labs(title = paste(strwrap(heat_title, 68), collapse = "\n"), x = NULL, y = NULL,
+       caption = paste(strwrap(caption_project(nrow(d), paste0(
+         "Pearson correlations, with all three request types combined. Each pair uses the ", format(min(n), big.mark = ","), " to ", format(max(n), big.mark = ","),
+         " requests where both values are present. Backlog is the number of requests open in the same community when a request was submitted. ",
+         "Yes/no variables are coded 1 for yes. Outlined pairs are related by how they are calculated.")), 108), collapse = "\n")) +
+  theme_project(base_size = 11) +
+  theme(panel.grid.major = element_blank(), plot.title = element_text(size = 12, lineheight = 1.05, margin = margin(b = 8)),
+        axis.text.x = element_text(size = 9, angle = 45, hjust = 1, vjust = 1), axis.text.y = element_text(size = 9),
+        legend.position = "inside", legend.position.inside = c(0.98, 0.97), legend.justification = c(1, 1),
+        legend.title = element_text(size = 9), legend.text = element_text(size = 9), legend.key.width = unit(0.9, "cm"), legend.key.height = unit(0.3, "cm"))
+save_figure(heat, "eda_correlation_heatmap", width = 6.5, height = 6.6)
+
+# ---- Pairs of 0.2 or more in absolute value -------------------------------
 at    <- which(upper.tri(r) & abs(r) >= 0.2, arr.ind = TRUE)
 pairs <- data.frame(a = vars[at[, 1]], b = vars[at[, 2]], r = r[at], n = n[at])
 pairs <- pairs[order(-abs(pairs$r)), ]

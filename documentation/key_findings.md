@@ -75,3 +75,10 @@ These are all the communities with 30 or more requests and over 40% past 30 days
 | Streetlight | 8,488 | -0.16 | 0.02 |
 
 - **Source:** `output/tables/eda_backlog_by_type.csv`
+
+## Supporting figure: how the numeric variables move together
+
+- **Numbers:** leaving out pairs linked by definition, the strongest correlations with being open more than 30 days are 0.29 for duplicate reports and -0.29 for crew-logged requests (both n = 66,558).
+- **Answers:** sub-question 13 in `documentation/eda_plan.md`
+- **Source:** `output/tables/eda_correlation_matrix.csv`, `eda_correlation_n.csv` and `eda_correlation_pairs.csv`
+- **Figure 13:** correlation heat map, each pair shown once: `output/figures/eda_correlation_heatmap.png`
