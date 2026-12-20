@@ -54,6 +54,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 48 | 2026-12-20 | "what do i put in these blanks" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 49 | 2026-12-20 | See Prompt 49 below (correlation matrix) | Added the correlation matrix, heat map, list of pairs at 0.2 or more and the comparison with Prompt 2.3 to the exploration script; wrote the coding of each 0/1 variable in the codebook | scripts/08_explore.R, scripts/06_codebook.R, documentation/codebook.md, output/tables/eda_correlation_*.csv (4 files), output/figures/eda_correlation_heatmap.png, documentation/prompt_log.md |
 | 50 | 2026-12-20 | Chose on a card: "Add a same-type backlog column" (question: "Which backlog measure should your proposal and models use?") | Added cleaning step 23, a backlog of the same type in the same community, and kept the all-types backlog; updated the codebook, correlation matrix, heat map and scorecard wording | scripts/05_clean.R, scripts/06_codebook.R, scripts/08_explore.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook_labels.csv, documentation/codebook.md, documentation/proposal.md, output/tables/eda_correlation_*.csv, output/figures/eda_correlation_heatmap.png, documentation/prompt_log.md |
+| 51 | 2026-12-20 | See Prompt 51 below (checkpoint) | Checkpoint in the project's main chat; no files changed | None |
+| 52 | 2026-12-20 | "fill out the what I found, and pick the findings as well that you think are good. I trust you to do them" | Filled in "What I found" for all 12 sub-questions and picked six key findings for the COO | documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -293,4 +295,15 @@ Ask: Add to the exploration script the correlation matrix of every numeric varia
 Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording.
 
 Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible.
+```
+
+### Prompt 51
+
+```text
+Checkpoint
+
+* Every sub-question in the plan has an answer with a number and the count behind it.
+* The "what I found" column is in your words, and at least one row differs from "what I expect," or you can say why none does.
+* The correlation matrix is saved as a table and a heat map, and you can name the two or three variables most strongly related to each target.
+* You have picked the five or six findings that matter most to the decision-maker. These become your figures.
 ```
