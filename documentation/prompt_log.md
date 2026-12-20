@@ -32,6 +32,9 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 26 | 2026-12-19 | "lets deal with the rest of the unverified ones" | Proposed an answer for each of the 5 items still open; see row 27 | None |
 | 27 | 2026-12-19 | "approve" (approving the 5 proposed answers) | Recorded the 5 answers as the owner's decisions, so no item is left UNVERIFIED; added `case_origin` to the codebook | documentation/data_provenance.md, documentation/codebook.md, documentation/prompt_log.md |
 | 28 | 2026-12-19 | "sure if it gets rid of it being open" (approving a README note about the raw data) | Added the README sections on data versions and how to run the project; the download script now says when a new download differs from the recorded version | README.md, scripts/01_download_data.R, documentation/prompt_log.md |
+| 29 | 2026-12-19 | "ok that works then. perfect" | Reply in the project's main chat; no files changed | None |
+| 30 | 2026-12-19 | "what should the unit and columns be" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 31 | 2026-12-19 | See Prompt 31 below (data audit) | Profiled all 25 columns and listed the problems found, with counts and examples; report only, no data changed | scripts/04_audit.R, scripts/functions_city_boundary.R, scripts/03_provenance_checks.R, documentation/data_audit.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -164,4 +167,16 @@ Ask: Before joining anything, tell me: which column or columns link the tables; 
 Constraints: Report only; do not join yet. If the relationship is many-to-many, stop and explain why that would multiply rows.
 
 Verify: After I approve, perform the join in a script and show rows before, rows after, and the expected count side by side.
+```
+
+### Prompt 31
+
+```text
+Context: The raw data are in data/raw with their data dictionary. One row should be one Get It Done service request (any type, from the three combined files: closed 2025, closed 2026 and open), identified by service_request_id.
+
+Ask: Profile every column and save the result as documentation/data_audit.md: type, share missing, number of distinct values; for numeric columns the minimum, median, mean and maximum; for categorical columns the most common values and their counts. Then list every problem you see, with counts: duplicated identifiers, impossible or implausible values, categories spelled more than one way, dates outside the stated period, columns stored as the wrong type, and columns the data dictionary does not explain.
+
+Constraints: Report only. Fix nothing, drop nothing, save no new data file.
+
+Verify: For each problem, show three example rows so I can see it for myself. also, don't forget about the files that were stacked into data/processed/get_it_done_combined.rds and that 41 IDs appear in two files
 ```
