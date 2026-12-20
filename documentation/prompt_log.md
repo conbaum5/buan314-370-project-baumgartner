@@ -46,6 +46,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 40 | 2026-12-19 | "just do all of your recommendations" | Added Claude's suggested labels for the 15 created columns to the codebook | documentation/codebook_labels.csv, documentation/codebook.md, documentation/prompt_log.md |
 | 41 | 2026-12-19 | See Prompt 41 below (validation script) | Wrote and ran 33 checks: 30 passed, 2 failed (latitude and longitude, 12 requests outside the city) and 1 skipped (community) | scripts/07_validate.R, documentation/prompt_log.md |
 | 42 | 2026-12-19 | Chose on a card: "Fix the codebook range" (question: "How should we handle the 12 requests located outside the city?") | Changed the stated range of latitude and longitude to allow marked outside-city requests; no data changed, and validation now passes | scripts/06_codebook.R, scripts/07_validate.R, documentation/codebook.md, documentation/prompt_log.md |
+| 43 | 2026-12-19 | See Prompt 43 below (checkpoint) | Checkpoint in the project's main chat; no files changed | None |
+| 44 | 2026-12-19 | See Prompt 44 below (EDA plan) | Added a plan with 12 sub-questions, each tied to words in the problem statement; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -238,4 +240,27 @@ Ask: Write a validation script that stops with a clear message if any of these i
 Constraints: The script only checks; it changes nothing. If a test fails, report it and do not adjust the test to make it pass.
 
 Verify: Show the list of tests with pass or fail beside each one.
+```
+
+### Prompt 43
+
+```text
+Checkpoint
+
+* The row accounting closes: raw rows, less rows removed step by step, equals processed rows.
+* Every variable in the processed file has a codebook row, and no label reads UNDOCUMENTED.
+* The validation script passes.
+* You can give the reason for each row of the wrangling log without looking at it.
+```
+
+### Prompt 44
+
+```text
+Context: My descriptive problem statement is the same from earlier. The processed data and codebook are in this project.
+
+Ask: Propose 10 to 12 sub-questions that together answer the statement. Save them as a table in documentation/eda_plan.md with these columns: sub-question, variables involved, the summary or comparison that would answer it, the chart form that would show it, "what I expect" and "what I found."
+
+Constraints: Every sub-question must trace to words in my problem statement. Cover one-variable, two-variable and three-variable questions, and time or place if available. Run no analysis. Leave the last two columns blank.
+
+Verify: For each sub-question, name the part of the problem statement it serves.
 ```
