@@ -22,6 +22,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 16 | 2026-12-19 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 17 | 2026-12-19 | See Prompt 17 below (download script) | Wrote and ran the download script (4 files into data/raw), wrote the provenance file, added the master script, kept the three data files off GitHub | scripts/01_download_data.R, scripts/00_run_all.R, documentation/data_provenance.md, .gitignore, data/raw/, documentation/prompt_log.md |
 | 18 | 2026-12-19 | See Prompt 18 below (course provenance fields) | Filled in the course provenance fields with a pointer to the publisher's page for each, marked the unsupported ones UNVERIFIED, added a fallback citation, and made the download script keep hand-written sections | documentation/data_provenance.md, scripts/01_download_data.R, documentation/prompt_log.md |
+| 19 | 2026-12-19 | "are you using more than one table" | Question in the project's main chat; no files changed | None |
+| 20 | 2026-12-19 | See Prompt 20 below (check before joining) | Checked how the data files link, with repeats, overlaps and expected row counts; report only, nothing joined | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -142,4 +144,16 @@ Ask: Read the publisher's landing page and documentation and fill in the remaini
 Constraints: For every field, quote or point to the sentence on the publisher's page that supports it. Where you cannot find support, write UNVERIFIED and leave it for me. Do not fill gaps from general knowledge.
 
 Verify: List the fields marked UNVERIFIED and where I might look to settle each one.
+```
+
+### Prompt 20
+
+```text
+Context: I need you to join all those together into one. 
+
+Ask: Before joining anything, tell me: which column or columns link the tables; whether those values are unique in each table; the relationship that implies (one-to-one, many-to-one, or many-to-many); how many rows of A have no match in B, and of B in A; and how many rows the joined table should have.
+
+Constraints: Report only; do not join yet. If the relationship is many-to-many, stop and explain why that would multiply rows.
+
+Verify: After I approve, perform the join in a script and show rows before, rows after, and the expected count side by side.
 ```
