@@ -112,6 +112,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 106 | 2026-12-20 | "Good?" | Question in the project's main chat; no files changed | None |
 | 107 | 2026-12-20 | "does it say i there why backlog and phone came out differently than expected" | Question in the project's main chat; no files changed | None |
 | 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog, phone, public graffiti and District 6 results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
+| 109 | 2026-12-20 | "scratch that, actually dont include them in there. sorry" | Removed all of the explanation notes added under Prompt 108 from the model plan | documentation/model_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
