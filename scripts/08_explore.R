@@ -278,6 +278,17 @@ write_csv(data.frame(`Variable 1` = lab(pairs$a), `Variable 2` = lab(pairs$b), C
           file.path(out_dir, "eda_correlation_pairs.csv"), na = "")
 message("Pairs of 0.2 or more in absolute value: ", nrow(pairs), " of ", choose(length(vars), 2))
 
+# ---- Backlog correlations within each request type ------------------------
+backlogs <- c("backlog_same_type_at_submission", "backlog_at_submission")
+groups   <- c(list("All types pooled" = rep(TRUE, nrow(d))), lapply(split(seq_len(nrow(d)), d$repair_group), function(i) seq_len(nrow(d)) %in% i))
+by_type  <- do.call(rbind, lapply(backlogs, function(b) do.call(rbind, lapply(names(groups), function(g) {
+  i <- groups[[g]] & !is.na(d[[b]])
+  data.frame(lab(b), g, sum(i), fixed(cor(d[[b]][i], d$days_to_close[i]), 4), fixed(cor(d[[b]][i], d$open_over_30[i]), 4), flag(sum(i)))
+}))))
+names(by_type) <- c("Backlog counted", lab("repair_group"), n_name, paste0("Correlation with: ", lab(first)), "small_group")
+write_csv(by_type, file.path(out_dir, "eda_backlog_by_type.csv"), na = "")
+message("Saved eda_backlog_by_type.csv: ", nrow(by_type), " rows")
+
 # ---- Comparison with the matrix from before cleaning (Prompt 2.3) ---------
 # Prompt 2.3 used four variables on the 66,562 requests in scope before
 # cleaning, and saved nothing. It is rebuilt here from the combined file and

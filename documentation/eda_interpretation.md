@@ -106,7 +106,7 @@ n = number of requests. ">30" = open more than 30 days (open requests counted to
 ## Q10. Channel within each type
 
 **Pattern:** within potholes, medians are 3–5 days across channels; within graffiti, mobile 4, web 7, phone 8.5 (phone n = 216); within streetlights, phone 211 vs. mobile 365 and web 384 (phone n = 457).
-**Interpretation:** once type is held fixed, channel matters much less; the web gap in Q6 is mostly request mix, except that phoned-in streetlights close faster.
+**Interpretation:** how much the channels differ depends on the type. Within potholes the medians are close (3 to 5 days), but gaps remain within graffiti (mobile 4, web 7, phone 8.5) and within streetlights (phone 211, mobile 365, web 384).
 
 | Alternative explanation | Kind | Check |
 |---|---|---|

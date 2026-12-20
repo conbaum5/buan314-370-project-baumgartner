@@ -1,0 +1,9 @@
+Backlog counted,"Request type: pothole, graffiti or streetlight",n (requests),"Correlation with: Days from submission to closing (open: to Dec 18, 2026)",Correlation with: Open more than 30 days (1 = yes),small_group
+Open requests of the same type in the same community when submitted,All types pooled,66523,0.2378,0.2508,
+Open requests of the same type in the same community when submitted,Pothole,18294,0.1406,0.1761,
+Open requests of the same type in the same community when submitted,Graffiti,39741,0.1331,0.1113,
+Open requests of the same type in the same community when submitted,Streetlight,8488,-0.1648,0.0209,
+Open requests in the same community when submitted,All types pooled,66523,0.0899,0.1076,
+Open requests in the same community when submitted,Pothole,18294,0.0053,0.0150,
+Open requests in the same community when submitted,Graffiti,39741,0.1336,0.0856,
+Open requests in the same community when submitted,Streetlight,8488,-0.1934,0.0149,
