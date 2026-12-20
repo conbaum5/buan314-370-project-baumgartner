@@ -25,7 +25,7 @@ if (!file.exists("CLAUDE.md")) {
 }
 
 library(readr)
-library(ggplot2)
+source(file.path("scripts", "figure_style.R"), local = TRUE)  # the look of every figure; loads ggplot2
 
 in_path    <- file.path("data", "processed", "get_it_done_clean.rds")
 label_path <- file.path("documentation", "codebook_labels.csv")
@@ -234,26 +234,23 @@ wrap <- function(x, width) vapply(gsub("(1 = yes)", "(1_=_yes)", x, fixed = TRUE
 cells  <- expand.grid(row = seq_along(vars), column = seq_along(vars))
 cells$r    <- r[cbind(cells$row, cells$column)]
 cells$text <- fixed(cells$r, 2)
-cells$ink  <- ifelse(abs(cells$r) > 0.75, "white", "#1a1a1a")
+cells$ink  <- ifelse(abs(cells$r) > 0.6, "white", col_base[["text"]])
 heat <- ggplot(cells, aes(column, row, fill = r)) +
   geom_tile(color = "white", linewidth = 0.8) +
-  geom_text(aes(label = text, color = ink), size = 3.9) +
+  geom_text(aes(label = text, color = ink), size = 4.8) +
   scale_color_identity() +
-  scale_fill_gradient2(low = "#1f5fae", mid = "#efefef", high = "#c2302f", midpoint = 0, limits = c(-1, 1),
-                       breaks = c(-1, -0.5, 0, 0.5, 1), name = "Correlation") +
-  scale_x_continuous(breaks = seq_along(vars), labels = wrap(lab(vars), 16), position = "top", expand = c(0, 0)) +
+  scale_fill_correlation() +
+  scale_x_continuous(breaks = seq_along(vars), labels = wrap(lab(vars), 14), position = "top", expand = c(0, 0)) +
   scale_y_reverse(breaks = seq_along(vars), labels = wrap(lab(vars), 30), expand = c(0, 0)) +
   labs(title = "Correlations between the numeric variables",
        subtitle = paste0("n = ", format(nrow(d), big.mark = ","), " requests. Each pair uses the rows where both values are present (",
                          format(min(n), big.mark = ","), " or more)."),
-       caption = "Pearson correlations. Pothole, graffiti and streetlight requests submitted to the City of San Diego in 2025.",
+       caption = caption_project(nrow(d), "Pearson correlations; pothole, graffiti and streetlight requests."),
        x = NULL, y = NULL) +
-  theme_minimal(base_size = 12) +
-  theme(panel.grid = element_blank(), axis.text = element_text(color = "#333333"), axis.text.x.top = element_text(size = 9, vjust = 0, lineheight = 0.95),
-        axis.text.y = element_text(size = 10, lineheight = 0.95), plot.title = element_text(face = "bold", size = 16),
-        plot.title.position = "plot", plot.caption = element_text(color = "#555555", hjust = 0), plot.caption.position = "plot",
-        legend.key.height = unit(1.6, "cm"), plot.background = element_rect(fill = "white", color = NA))
-ggsave(file.path("output", "figures", "eda_correlation_heatmap.png"), heat, width = 15, height = 10, dpi = 200)
+  theme_project() +
+  theme(panel.grid.major = element_blank(), axis.text.x.top = element_text(size = 10.5, vjust = 0, lineheight = 0.95),
+        axis.text.y = element_text(size = 12, lineheight = 0.95), legend.key.height = unit(1.6, "cm"))
+save_figure(heat, "eda_correlation_heatmap", width = 16, height = 10.5)
 
 # ---- Pairs of 0.2 or more in absolute value -------------------------------
 # Some pairs are linked by how the variables are defined, so they are marked

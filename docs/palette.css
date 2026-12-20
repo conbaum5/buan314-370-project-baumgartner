@@ -1,0 +1,20 @@
+/* Written by scripts/10_palette_sample.R from scripts/figure_style.R. Do not edit by hand. */
+:root {
+  --type-pothole: #257de0;
+  --type-graffiti: #f47230;
+  --type-streetlight: #00b894;
+  --channel-mobile: #6a4ce2;
+  --channel-web: #f66ba3;
+  --channel-phone: #008a17;
+  --channel-crew-self-generated: #f2a600;
+  --channel-other: #5a5a5a;
+  --status-closed: #b3b3b3;
+  --status-still-open-on-dec-18-2026: #ec4647;
+  --correlation-negative: #1757ac;
+  --correlation-zero: #efefef;
+  --correlation-positive: #b3261e;
+  --base-text: #191919;
+  --base-text-secondary: #666666;
+  --base-gridline: #e6e6e6;
+  --base-background: #ffffff;
+}

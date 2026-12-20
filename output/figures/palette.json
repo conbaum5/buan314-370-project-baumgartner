@@ -1,0 +1,29 @@
+{
+  "type": {
+    "Pothole": "#257de0",
+    "Graffiti": "#f47230",
+    "Streetlight": "#00b894"
+  },
+  "channel": {
+    "Mobile": "#6a4ce2",
+    "Web": "#f66ba3",
+    "Phone": "#008a17",
+    "Crew/Self Generated": "#f2a600",
+    "Other": "#5a5a5a"
+  },
+  "status": {
+    "Closed": "#b3b3b3",
+    "Still open on Dec 18, 2026": "#ec4647"
+  },
+  "correlation": {
+    "negative": "#1757ac",
+    "zero": "#efefef",
+    "positive": "#b3261e"
+  },
+  "base": {
+    "text": "#191919",
+    "text-secondary": "#666666",
+    "gridline": "#e6e6e6",
+    "background": "#ffffff"
+  }
+}

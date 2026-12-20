@@ -1,0 +1,15 @@
+Variable,Category 1,Category 2,Normal vision,Red-blind (protanopia),Green-blind (deuteranopia),Blue-blind (tritanopia),Result
+Request type,Pothole,Graffiti,35.2,26.6,33.7,31.8,Pass
+Request type,Pothole,Streetlight,23,22.2,22.4,10.8,Pass
+Request type,Graffiti,Streetlight,28.1,14.5,12.6,32.9,Pass
+Report channel,Mobile,Web,29.1,18.4,28.4,31.1,Pass
+Report channel,Mobile,Phone,37.4,32.1,29.9,8.8,Pass
+Report channel,Mobile,Crew/Self Generated,43.9,39.5,44.5,32,Pass
+Report channel,Mobile,Other,22.7,22.2,21.4,9.7,Pass
+Report channel,Web,Phone,38,17,19.1,32.8,Pass
+Report channel,Web,Crew/Self Generated,22.7,21.6,17.1,9.8,Pass
+Report channel,Web,Other,30.3,17.4,25.3,30.5,Pass
+Report channel,Phone,Crew/Self Generated,29.9,15.6,24.8,31.7,Pass
+Report channel,Phone,Other,19.8,16.8,12.9,13.3,Pass
+Report channel,Crew/Self Generated,Other,35.2,30.9,36.2,33.4,Pass
+Request status,Closed,"Still open on Dec 18, 2026",24.2,24.3,15.4,28.6,Pass

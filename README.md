@@ -35,12 +35,13 @@ This runs every numbered script in order, starting with the data download (about
 | `data/raw/` | Files exactly as downloaded; never edited |
 | `data/processed/` | Analysis-ready files written by the scripts |
 | `documentation/` | Proposal, data provenance, data audit, codebook, wrangling log, prompt log, postmortem |
-| `scripts/` | Numbered scripts, run in order by one master script |
+| `scripts/` | Numbered scripts, run in order by one master script; `figure_style.R` sets the look and colors of every figure |
 | `output/tables/` | Summary tables |
 | `output/figures/` | Figures for the reports |
 | `report/static/` | LaTeX source for Overleaf, and the compiled PDF |
 | `presentation/` | Slides and the link to the recording |
 | `docs/index.html` | The interactive report (served by GitHub Pages) |
+| `docs/palette.css` | The project's colors for the interactive report, written by `scripts/10_palette_sample.R` |
 
 ## Data and reproducibility
 

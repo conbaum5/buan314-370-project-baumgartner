@@ -59,6 +59,9 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 53 | 2026-12-20 | "now rerun the checkpoint" | Rechecked the four items of the exploration checkpoint (Prompt 51) against the saved files | documentation/prompt_log.md |
 | 54 | 2026-12-20 | "Give it my OK" | Taken as the OK for a CSV copy of the cleaned data: added the export script and gave the spreadsheet steps for one number each in the Q3 and Q6 tables | scripts/09_export_csv.R, data/processed/get_it_done_clean.csv (not on GitHub), documentation/prompt_log.md |
 | 55 | 2026-12-20 | "remove that as well as anything else like that that says drafted by claude found within this project" | Removed the four notes crediting Claude from three documents; this log and the Git history are unchanged | documentation/eda_plan.md, documentation/eda_interpretation.md, documentation/key_findings.md, documentation/prompt_log.md |
+| 56 | 2026-12-20 | "Take note of this for the next upcoming prompt" (sent with 3 attachments) | Note in the project's main chat; no files changed | None |
+| 57 | 2026-12-20 | "what goes in this blank" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 58 | 2026-12-20 | See Prompt 58 below (figure style and colors) | Added one figure style and a fixed, tested color for every category, with color files for the HTML report and a sample figure; moved the heat map onto the same style | scripts/figure_style.R, scripts/10_palette_sample.R, scripts/08_explore.R, output/figures/palette_sample (.png, .pdf), output/figures/eda_correlation_heatmap (.png, .pdf), output/figures/palette.json, output/tables/palette_check.csv, docs/palette.css, README.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -309,4 +312,16 @@ Checkpoint
 * The "what I found" column is in your words, and at least one row differs from "what I expect," or you can say why none does.
 * The correlation matrix is saved as a table and a heat map, and you can name the two or three variables most strongly related to each target.
 * You have picked the five or six findings that matter most to the decision-maker. These become your figures.
+```
+
+### Prompt 58
+
+```text
+Context: All figures in my project must look like one family, in the LaTeX report and in the HTML report. The categorical variables I will color by are request type (repair_group: Pothole, Graffiti, Streetlight); report channel (channel_group: Mobile, Web, Phone, Crew/Self Generated, Other); and request status (is_open: Closed, Still open on Dec 18, 2026).
+
+Ask: Create one script that defines the figure style for the project and a fixed color for every category of those variables. Every later figure script will load it. Also save the colors in a small file the HTML report can use, so the two reports match.
+
+Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere.
+
+Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
 ```
