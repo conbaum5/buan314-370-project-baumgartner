@@ -1,6 +1,6 @@
 # Key findings
 
-_Claude picked and drafted these five findings at the owner's request on 2026-12-20. Each is written for San Diego's Chief Operating Officer (COO) and will become a figure. Every number comes from the table named beside it, made by `scripts/08_explore.R`._
+_Each finding is written for San Diego's Chief Operating Officer (COO) and will become a figure. Every number comes from the table named beside it, made by `scripts/08_explore.R`._
 
 "Over 30 days" means open more than 30 days, with open requests counted to December 18, 2026. n is the number of requests. These are patterns in the data; they do not show what produced them.
 

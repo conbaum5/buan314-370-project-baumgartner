@@ -1,6 +1,6 @@
 # EDA interpretation
 
-_Written by Claude on 2026-12-20 at the owner's request, from the tables in `output/tables` (made by `scripts/08_explore.R`). These are readings of the numbers, not conclusions; each pattern has three alternative explanations and a check on our data that would tell them apart. None of the checks has been run yet._
+_Based on the tables in `output/tables` (made by `scripts/08_explore.R`). These are readings of the numbers, not conclusions; each pattern has three alternative explanations and a check on our data that would tell them apart. None of the checks has been run yet._
 
 n = number of requests. ">30" = open more than 30 days (open requests counted to December 18, 2026).
 

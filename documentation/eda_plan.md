@@ -4,9 +4,9 @@
 
 **Data:** `data/processed/get_it_done_clean.rds` (66,558 requests). Variable names follow `documentation/codebook.md`. Every summary reports the count behind it.
 
-_'What I expect' was written by Claude at the owner's request on 2026-12-20, before the EDA was run. Entries marked (seen earlier) rely on numbers that already came up during the viability and cleaning checks, so they are not blind guesses._
+_'What I expect' was written on 2026-12-20, before the EDA was run. Entries marked (seen earlier) rely on numbers that already came up during the viability and cleaning checks, so they are not blind guesses._
 
-_'What I found' was drafted by Claude at the owner's request on 2026-12-20, from the tables in `output/tables` made by `scripts/08_explore.R`. "Over 30 days" means open more than 30 days, and n is the number of requests. The numbers describe patterns; they do not show what produced them._
+_'What I found' comes from the tables in `output/tables` made by `scripts/08_explore.R`. "Over 30 days" means open more than 30 days, and n is the number of requests. The numbers describe patterns; they do not show what produced them._
 
 | # | Sub-question | Kind | Part of the problem statement it serves | Variables involved | Summary or comparison that would answer it | Chart form | What I expect | What I found |
 |---|---|---|---|---|---|---|---|---|

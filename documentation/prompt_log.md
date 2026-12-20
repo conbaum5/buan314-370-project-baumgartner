@@ -58,6 +58,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 52 | 2026-12-20 | "fill out the what I found, and pick the findings as well that you think are good. I trust you to do them" | Filled in "What I found" for all 12 sub-questions and picked key findings for the COO: six at first, then five after the same-type backlog link turned out weaker within each type. Also corrected the Q10 interpretation and saved the within-type backlog correlations | documentation/eda_plan.md, documentation/key_findings.md, documentation/eda_interpretation.md, scripts/08_explore.R, output/tables/eda_backlog_by_type.csv, documentation/prompt_log.md |
 | 53 | 2026-12-20 | "now rerun the checkpoint" | Rechecked the four items of the exploration checkpoint (Prompt 51) against the saved files | documentation/prompt_log.md |
 | 54 | 2026-12-20 | "Give it my OK" | Taken as the OK for a CSV copy of the cleaned data: added the export script and gave the spreadsheet steps for one number each in the Q3 and Q6 tables | scripts/09_export_csv.R, data/processed/get_it_done_clean.csv (not on GitHub), documentation/prompt_log.md |
+| 55 | 2026-12-20 | "remove that as well as anything else like that that says drafted by claude found within this project" | Removed the four notes crediting Claude from three documents; this log and the Git history are unchanged | documentation/eda_plan.md, documentation/eda_interpretation.md, documentation/key_findings.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
