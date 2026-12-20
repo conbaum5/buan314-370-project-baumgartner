@@ -14,3 +14,4 @@ The plan for the figures in the interactive report, `docs/index.html`. Nothing h
 ## Notes
 
 - The plotly trial of Figure 8 in the scratch folder is not used in the report. It was only for deciding on the interaction.
+- When Figure 8 is switched to the share, it picks a new top 10 for each request type from all communities with at least 30 requests of that type. Ties for 10th place are kept, as in the static figure.
