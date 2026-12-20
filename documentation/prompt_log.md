@@ -63,7 +63,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 57 | 2026-12-20 | "what goes in this blank" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 58 | 2026-12-20 | See Prompt 58 below (figure style and colors) | Added one figure style and a fixed, tested color for every category, with color files for the HTML report and a sample figure; moved the heat map onto the same style | scripts/figure_style.R, scripts/10_palette_sample.R, scripts/08_explore.R, output/figures/palette_sample (.png, .pdf), output/figures/eda_correlation_heatmap (.png, .pdf), output/figures/palette.json, output/tables/palette_check.csv, docs/palette.css, README.md, documentation/prompt_log.md |
 | 59 | 2026-12-20 | "what do i put for 7.2" (sent with an attachment) | Question in the project's main chat; no files changed | None |
-| 60 | 2026-12-20 | See Prompt 60 below (Figure 3, days to close by request type) | Started the figures script and drew Figure 3, a box plot of days to close by request type on a log scale, with its summary table | scripts/11_figures.R, output/figures/fig03_days_to_close_by_type (.png, .pdf), output/tables/fig03_summary.csv, documentation/prompt_log.md |
+| 60 | 2026-12-20 | See Prompt 60 below (Figure 3, days to close by request type) | Started the figures script and drew Figure 3, a box plot of days to close by request type on a log scale, with its summary table | scripts/11_figures.R, output/figures/fig03_days_to_close_by_type (.png, .pdf), output/tables/fig03_summary.csv, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

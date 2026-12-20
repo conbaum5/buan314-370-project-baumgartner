@@ -15,7 +15,7 @@ _Each finding is written for San Diego's Chief Operating Officer (COO) and will 
 | Graffiti - Public | 25,488 | 0 | 508 (2.0%) |
 
 - **Source:** `output/tables/eda_q03_request_type.csv`
-- **Planned figure:** horizontal bars of the share over 30 days by type, with n on each bar
+- **Figure 3:** box plot of days to close by type (log scale, labelled with share over 30 days): `output/figures/fig03_days_to_close_by_type.png`
 
 ## 2. Pothole requests from February and March waited far longer than the rest of the year
 
