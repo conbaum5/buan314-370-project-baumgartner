@@ -23,7 +23,7 @@ An analysis, written in R, of how long the City of San Diego takes to close poth
 You need only R and RStudio to start.
 
 1. On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
-2. Put the project's copy of the raw data files in the `data/raw/` folder: _[link to come]_. See [The data](#the-data) for why a new download from the City will not work.
+2. Get the raw data, shared privately with the instructor as `buan314_raw_data_2026-12-19.zip` _[link to come]_. Unzip it and move its four data files into the project's `data/raw/` folder. See [The data](#the-data) for why a new download from the City will not work.
 3. Open `buan314-370-project-baumgartner.Rproj` in RStudio.
 4. In the RStudio console, install the packages (needed only once): `install.packages(c("dplyr", "ggplot2", "jsonlite", "ragg", "readr", "scales"))`
 5. Run `source("scripts/00_run_all.R")`. It reports each step as it finishes. The results are in `output/`.
@@ -39,6 +39,7 @@ If a step fails, the master script stops, names the step and shows its message. 
 - **Version used:** the files downloaded on December 19, 2026. [documentation/data_provenance.md](documentation/data_provenance.md) lists their addresses, sizes and MD5 checksums (fingerprints that change if a file changes).
 - **Why you need the project's copy:** the City replaces its files every day and had already replaced these by December 20, 2026. The cleaning script checks exact counts, so it stops on newer files. Both the download script and the master script compare your files with the recorded checksums.
 - **Downloading from the City:** `scripts/01_download_data.R` downloads any file missing from `data/raw/`, about 300 MB in all. With newer files, the master script stops after that step and says why. To try again with the project's copy, start from a new unzipped copy of the project.
+- **Why the project's copy is shared privately:** the data files contain street addresses and free-text descriptions. The zip file holds the three data files, the boundary map and a note with their checksums.
 - **Why the data is not on GitHub:** the three data files and everything in `data/processed/` contain street addresses or other location details, and two of the files are over 50 MB. The boundary map is left out because it lists the usernames of the people who edited it. The data dictionary is included.
 
 ## Software

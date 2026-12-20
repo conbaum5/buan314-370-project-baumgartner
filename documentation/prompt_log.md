@@ -114,6 +114,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog, phone, public graffiti and District 6 results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
 | 109 | 2026-12-20 | "scratch that, actually dont include them in there. sorry" | Removed all of the explanation notes added under Prompt 108 from the model plan | documentation/model_plan.md, documentation/prompt_log.md |
 | 110 | 2026-12-20 | See Prompt 110 below (master script and README) | Rewrote the master script to run each step in a new R session, time it and list the files written; rewrote the README for someone reproducing the project; a full run took 2 min 14 s | scripts/00_run_all.R, README.md, buan314-370-project-baumgartner.Rproj, output/tables/run_log.csv and run_files.csv, scripts/functions_city_boundary.R (comment only), documentation/prompt_log.md |
+| 111 | 2026-12-20 | Chose on a card: "Zip them for private sharing" (question: "How should readers get the exact raw data files you used?"; the choice read: "I zip the 3 data files + boundary map outside the project; you upload to university cloud storage for your instructor and send me the link for the README.") | Made the zip file outside the project folder and updated the README; the link is still to come | README.md, documentation/prompt_log.md; outside the repository: buan314_raw_data_2026-12-19.zip |
 
 ## Prompts as written
 
