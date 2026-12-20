@@ -99,6 +99,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 93 | 2026-12-20 | Chose on a card: "Yes, fit on 66,504 rows" (question: "Leave the 54 requests with a missing predictor out of both models?"; the choice read: "The models skip the 54 rows (0.08%) missing backlog, district or channel; the processed data stays unchanged and the report states it.") | Recorded the approval in the model plan; nothing fitted and no data changed | documentation/model_plan.md, documentation/prompt_log.md |
 | 94 | 2026-12-20 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 95 | 2026-12-20 | See Prompt 95 below (linear regression of days to close) | Fitted an ordinary linear regression of days to close on the five chosen predictors with 66,504 rows, and saved the estimates, fit, equation, two figures and three worked examples; no interpretation | scripts/13_model_days.R, output/tables/model_days_estimates.csv and model_days_fit.csv, output/figures/fig_model_days_pred_vs_actual and fig_model_days_residuals (.png, .pdf), documentation/model_days.md, documentation/model_plan.md, documentation/prompt_log.md |
+| 96 | 2026-12-20 | See Prompt 96 below (linear probability model of open more than 30 days) | Fitted a linear probability model of open more than 30 days on the same five predictors and 66,504 rows, and saved the estimates, fit, equation, two-by-two table and figure; no interpretation | scripts/14_model_over30.R, scripts/06_codebook.R, output/tables/model_over30_estimates.csv and model_over30_fit.csv, output/figures/fig_model_over30_pred_by_actual (.png, .pdf), documentation/model_over30.md, documentation/codebook.md, documentation/model_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -445,4 +446,16 @@ Ask: Add a modeling script that fits a linear regression of the target on those 
 Constraints: Ordinary linear regression only. Do not split the data, add or drop predictors, or transform variables unless I ask. Say how many rows were left out for missing values and which variable caused it. For each categorical predictor, name the category the others are compared with. Do not interpret the results.
 
 Verify: Pick three rows of the processed data. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.
+```
+
+### Prompt 96
+
+```text
+Context: My yes-or-no target is open_over_30, coded 1 for open more than 30 days and 0 otherwise. The predictors I chose are the same five predictors.
+
+Ask: In the modeling script, create the 0 and 1 target and record its coding in the codebook. Fit a linear regression of it on those predictors using all rows: a linear probability model. Save the table of estimates and write out the fitted equation. Report R-squared; the smallest and largest predicted probability; and the number and share of predictions below 0 or above 1. Then, calling a prediction of 0.5 or more a yes, give the two-by-two table of predicted against actual and the share classified correctly, next to the share that would be correct by always guessing the more common category. Save a figure of predicted probability for the actual yes rows and the actual no rows.
+
+Constraints: Linear regression only; no other kind of model. Do not trim, round or cap the predicted probabilities. Keep the cutoff at 0.5. The rules on rows and predictors are the same as for the numeric model.
+
+Verify: Show the share of yes rows in the data next to the average predicted probability. In a linear regression the two should be equal.
 ```

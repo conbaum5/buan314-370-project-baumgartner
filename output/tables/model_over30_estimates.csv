@@ -1,0 +1,30 @@
+term,label,compared_with,estimate,std_error,t_value,p_value
+(Intercept),Intercept,,0.09610207,0.00601923,15.966,<0.0001
+request_typeGraffiti - Code Enforcement,Request type: Graffiti - Code Enforcement,Pothole,0.43431696,0.00457143,95.007,<0.0001
+request_typeGraffiti - Private,Request type: Graffiti - Private,Pothole,0.28512384,0.00575086,49.579,<0.0001
+request_typeGraffiti - Public,Request type: Graffiti - Public,Pothole,-0.09258387,0.00410012,-22.581,<0.0001
+request_typeStreet Light Maintenance,Request type: Street Light Maintenance,Pothole,0.71041453,0.00497785,142.715,<0.0001
+council_district1,Council district: 1,3,0.05440553,0.00607403,8.957,<0.0001
+council_district2,Council district: 2,3,-0.01536233,0.00493283,-3.114,0.0018
+council_district4,Council district: 4,3,-0.06669082,0.00479871,-13.898,<0.0001
+council_district5,Council district: 5,3,-0.00762905,0.00765787,-0.996,0.3191
+council_district6,Council district: 6,3,0.04903981,0.00610304,8.035,<0.0001
+council_district7,Council district: 7,3,-0.06279715,0.00675763,-9.293,<0.0001
+council_district8,Council district: 8,3,-0.06393109,0.00500154,-12.782,<0.0001
+council_district9,Council district: 9,3,-0.04448921,0.00406657,-10.94,<0.0001
+channel_groupWeb,Report channel: Web,Mobile,0.00397212,0.00387563,1.025,0.3054
+channel_groupPhone,Report channel: Phone,Mobile,-0.05437589,0.00895647,-6.071,<0.0001
+channel_groupCrew/Self Generated,Report channel: Crew/Self Generated,Mobile,-0.02933207,0.00415545,-7.059,<0.0001
+channel_groupOther,Report channel: Other,Mobile,-0.0550041,0.16381466,-0.336,0.7370
+backlog_same_type_at_submission,Same-type backlog at submission (each open request),,2.216e-5,4e-6,5.536,<0.0001
+submit_monthFebruary,Month submitted: February,January,0.12007602,0.00610036,19.683,<0.0001
+submit_monthMarch,Month submitted: March,January,0.16118854,0.00565027,28.528,<0.0001
+submit_monthApril,Month submitted: April,January,0.03157621,0.00593737,5.318,<0.0001
+submit_monthMay,Month submitted: May,January,0.03411161,0.00613817,5.557,<0.0001
+submit_monthJune,Month submitted: June,January,0.04215814,0.00631218,6.679,<0.0001
+submit_monthJuly,Month submitted: July,January,0.02451046,0.00609886,4.019,<0.0001
+submit_monthAugust,Month submitted: August,January,0.03206081,0.00618752,5.182,<0.0001
+submit_monthSeptember,Month submitted: September,January,0.03758523,0.00638484,5.887,<0.0001
+submit_monthOctober,Month submitted: October,January,0.03688374,0.00666165,5.537,<0.0001
+submit_monthNovember,Month submitted: November,January,0.02129189,0.00645725,3.297,0.0010
+submit_monthDecember,Month submitted: December,January,0.07403591,0.00641094,11.548,<0.0001

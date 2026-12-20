@@ -107,7 +107,7 @@ items <- list(
   row("is_crew_reported", NA, "0/1 (1 = report channel is Crew/Self Generated; 0 = any other channel, or none recorded)", "0 or 1 (plan step 15)", yes_no(d$is_crew_reported),
       "case_origin", "1 if the channel is Crew/Self Generated, otherwise 0 (step 15)", "Rows with no channel are 0"),
   row("open_over_30", NA, "0/1 (1 = more than 30 days; 0 = 30 days or fewer)", "0 or 1 (plan step 20)", yes_no(d$open_over_30),
-      "date_requested, date_closed, status", "1 if `days_to_close` is more than 30, otherwise 0 (step 20)", "Exactly 30 days is 0"),
+      "date_requested, date_closed, status", "1 if `days_to_close` is more than 30, otherwise 0 (step 20)", "Exactly 30 days is 0. The yes/no target of the linear probability model: `scripts/14_model_over30.R` makes it again as `over_30` with the same coding and checks that the two are equal"),
   row("is_open", NA, "0/1 (1 = status is New or In Process; 0 = status is Closed or Referred)", "0 or 1 (plan step 20)", yes_no(d$is_open),
       "status", "1 if status is New or In Process, otherwise 0 (step 20)"),
   row("repair_group", NA, "None", "Pothole, Graffiti, Streetlight (plan step 20)",

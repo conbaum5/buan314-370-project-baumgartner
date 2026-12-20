@@ -1,0 +1,23 @@
+measure,value
+Rows in the processed data,66558
+Rows used,66504
+Rows left out,54
+R-squared,0.455526
+Adjusted R-squared,0.455297
+Smallest predicted probability,-0.114412
+Largest predicted probability,1.041551
+Predictions below 0,10630
+Share below 0,0.15984
+Predictions above 1,332
+Share above 1,0.004992
+Predictions below 0 or above 1,10962
+Share below 0 or above 1,0.164832
+"Predicted yes, actual yes",12401
+"Predicted yes, actual no",4955
+"Predicted no, actual yes",5537
+"Predicted no, actual no",43611
+Share classified correctly,0.84223505
+Share correct by always guessing no,0.73027186
+Share of actual yes rows predicted yes,0.69132568
+Share of yes rows in the data,0.26972814
+Average predicted probability,0.26972814
