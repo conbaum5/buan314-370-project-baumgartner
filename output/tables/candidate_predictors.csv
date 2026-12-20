@@ -1,0 +1,39 @@
+target,variable,label,kind,n,correlation,groups,highest_group,highest_n,highest_average,lowest_group,lowest_n,lowest_average,gap,variation_percent,known_at_submission
+days_to_close,days_to_close_published,"Days from submission to closing, as published",number,66558,1,,,,,,,,,100,no: version of the target
+days_to_close,status,Current state of the request,category,66558,,4,New,319,513.9,Referred,7610,17.3,496.5,63.56,no: changes after submission; version of the target
+days_to_close,is_open,"Still open on Dec 18, 2026 (1 = yes)",number,66558,0.7959,,,,,,,,,63.35,"no: known only on Dec 18, 2026; version of the target"
+days_to_close,open_over_30,Open more than 30 days (1 = yes),number,66558,0.7095,,,,,,,,,50.34,no: version of the target
+days_to_close,request_type,Type of service requested,category,66558,,5,Street Light Maintenance,8493,333.2,Graffiti - Public,25488,5.8,327.4,49.02,yes
+days_to_close,repair_group,"Request type: pothole, graffiti or streetlight",category,66558,,3,Streetlight,8493,333.2,Pothole,18302,14.1,319.1,42.32,yes
+days_to_close,is_duplicate_report,Duplicate of an earlier report (has a parent request) (1 = yes),number,66558,0.2669,,,,,,,,,7.12,no: decided after submission
+days_to_close,community,Community of the request,category,66523,,57,BLACK MOUNTAIN RANCH,144,363.6,VIA DE LA VALLE,30,7.9,355.7,7.08,yes
+days_to_close,backlog_same_type_at_submission,Open requests of the same type in the same community when submitted,number,66523,0.2378,,,,,,,,,5.65,yes
+days_to_close,channel_group,"How it was reported, with rare channels grouped as Other",category,66543,,5,Web,9505,115.5,Crew/Self Generated,12076,0,115.5,5.31,yes
+days_to_close,is_crew_reported,"Report channel is ""Crew/Self Generated"" (1 = yes)",number,66558,-0.2159,,,,,,,,,4.66,yes
+days_to_close,council_district,Council district of the request,category,66540,,9,5,2452,145.7,4,8169,32.5,113.2,2.75,yes
+days_to_close,was_referred,"Status is ""Referred"" (1 = yes)",number,66558,-0.1246,,,,,,,,,1.55,no: comes from the later status
+days_to_close,latitude,Latitude of the request,number,66556,0.0958,,,,,,,,,0.92,yes
+days_to_close,backlog_at_submission,Open requests in the same community when submitted,number,66523,0.0899,,,,,,,,,0.81,yes
+days_to_close,longitude,Longitude of the request,number,66556,-0.0862,,,,,,,,,0.74,yes
+days_to_close,submit_month,Month submitted,category,66558,,12,January,5885,93.3,August,5400,50.7,42.5,0.63,yes
+days_to_close,submit_weekday,Day of week submitted,category,66558,,7,Saturday,6787,80.8,Wednesday,11141,64.2,16.5,0.14,yes
+days_to_close,outside_city,Location outside city limits (1 = yes),number,66556,0.0064,,,,,,,,,0,yes
+open_over_30,days_to_close_published,"Days from submission to closing, as published",number,66558,0.7095,,,,,,,,,50.34,no: version of the target
+open_over_30,days_to_close,"Days from submission to closing (open: to Dec 18, 2026)",number,66558,0.7095,,,,,,,,,50.34,no: version of the target
+open_over_30,request_type,Type of service requested,category,66558,,5,Street Light Maintenance,8493,86.1,Graffiti - Public,25488,2,84.1,43.35,yes
+open_over_30,repair_group,"Request type: pothole, graffiti or streetlight",category,66558,,3,Streetlight,8493,86.1,Pothole,18302,15.9,70.2,26.09,yes
+open_over_30,status,Current state of the request,category,66558,,4,In Process,4488,100,Referred,7610,8.9,91.1,22.1,no: changes after submission; version of the target
+open_over_30,is_open,"Still open on Dec 18, 2026 (1 = yes)",number,66558,0.4591,,,,,,,,,21.08,"no: known only on Dec 18, 2026; version of the target"
+open_over_30,channel_group,"How it was reported, with rare channels grouped as Other",category,66543,,5,Web,9505,37.7,Crew/Self Generated,12076,0,37.7,8.38,yes
+open_over_30,is_duplicate_report,Duplicate of an earlier report (has a parent request) (1 = yes),number,66558,0.2863,,,,,,,,,8.2,no: decided after submission
+open_over_30,is_crew_reported,"Report channel is ""Crew/Self Generated"" (1 = yes)",number,66558,-0.2858,,,,,,,,,8.17,yes
+open_over_30,backlog_same_type_at_submission,Open requests of the same type in the same community when submitted,number,66523,0.2508,,,,,,,,,6.29,yes
+open_over_30,community,Community of the request,category,66523,,57,BLACK MOUNTAIN RANCH,144,68.8,VIA DE LA VALLE,30,3.3,65.4,4.6,yes
+open_over_30,was_referred,"Status is ""Referred"" (1 = yes)",number,66558,-0.1465,,,,,,,,,2.15,no: comes from the later status
+open_over_30,council_district,Council district of the request,category,66540,,9,5,2452,36.9,4,8169,16.9,20.1,2.08,yes
+open_over_30,backlog_at_submission,Open requests in the same community when submitted,number,66523,0.1076,,,,,,,,,1.16,yes
+open_over_30,submit_month,Month submitted,category,66558,,12,December,4761,34.7,August,5400,20.8,13.9,1.14,yes
+open_over_30,longitude,Longitude of the request,number,66556,-0.0845,,,,,,,,,0.71,yes
+open_over_30,latitude,Latitude of the request,number,66556,0.0839,,,,,,,,,0.7,yes
+open_over_30,submit_weekday,Day of week submitted,category,66558,,7,Saturday,6787,33.4,Wednesday,11141,24.5,8.9,0.38,yes
+open_over_30,outside_city,Location outside city limits (1 = yes),number,66556,0.007,,,,,,,,,0,yes

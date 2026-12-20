@@ -88,6 +88,12 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 82 | 2026-12-20 | "whatever you think" | Answered in the project's main chat; no files changed | None |
 | 83 | 2026-12-20 | See Prompt 83 below (checkpoint) | Checkpoint reviewed in the project's main chat; no files changed | None |
 | 84 | 2026-12-20 | "yes, fix those three now" | Redrew the correlation heat map 6.5 inches wide with a finding as its title and each pair shown once, marked the pairs linked by definition, and added sub-question 13 to the exploration plan | scripts/08_explore.R, output/figures/eda_correlation_heatmap (.png, .pdf), output/figures/comparisons/heatmap_old_vs_new.png, documentation/eda_plan.md, documentation/key_findings.md, documentation/figure_review.md, documentation/interactive_plan.md, documentation/html_plan.md, documentation/prompt_log.md |
+| 85 | 2026-12-20 | "Are you able to work on like more than 1 thing at a time?" | Question in the project's main chat; no files changed | None |
+| 86 | 2026-12-20 | "okay, what else from the checkpoint needs to get done?" | Question in the project's main chat; no files changed | None |
+| 87 | 2026-12-20 | "Can you do both of those things?" | Question in the project's main chat; no files changed | None |
+| 88 | 2026-12-20 | "So besides those other 2 things, the checkpoint is good?" | Question in the project's main chat; no files changed | None |
+| 89 | 2026-12-20 | "what do i put in here" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 90 | 2026-12-20 | See Prompt 90 below (candidate predictors) | Measured the evidence for 19 variables against both targets, flagged those not known at submission, versions of the target and pairs above 0.8, and listed six candidates for each target; nothing fitted | scripts/12_candidate_predictors.R, output/tables/candidate_predictors.csv, candidate_predictor_levels.csv and candidate_predictor_pairs.csv, documentation/candidate_predictors.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -410,4 +416,16 @@ Checkpoint
 * For every figure you can answer the four mapping questions and defend each choice.
 * The plan lists every report figure with its HTML version, marks at least three as interactive with a reason for each, and describes the explorer.
 * For each figure you can say in one sentence what the reader should take from it.
+```
+
+### Prompt 90
+
+```text
+Context: My predictive problem statement is: When a new pothole, graffiti or streetlight request is submitted, the COO needs to know whether it will be slow. Using each "Get It Done" request submitted in 2025, with still-open requests counted as days open through December 18, 2026, and only what is known at submission (request type, community planning area, council district, report channel, month and day of week), this study predicts (a) how many days the request will take to close, judged by average error in days, and (b) whether it will stay open more than 30 days, judged by the share of slow requests it catches. Slow requests flagged on day one can go to a supervisor right away, instead of after a month.. The prediction is made at this moment: the moment a Get It Done request is submitted, so only what's known at submission counts: request type, community, council district, report channel, submit date, and the backlog at submission. My numeric target is days_to_close. My yes-or-no target is open_over_30, with open more than 30 days counted as yes. The correlation matrix is in output/tables.
+
+Ask: For each target, propose up to six candidate predictors from the processed data, with the correlation or the difference in group averages that supports each. Flag any candidate that would not be known at the moment of prediction, any that is another version of the target, and any two candidates correlated with each other above 0.8.
+
+Constraints: Fit nothing yet. Include categorical candidates as well as numeric ones. The choice of predictors is mine.
+
+Verify: Show the evidence for each candidate as a number, with the count of rows behind it.
 ```
