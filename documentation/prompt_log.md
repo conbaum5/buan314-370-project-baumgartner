@@ -118,6 +118,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 112 | 2026-12-20 | "There will not be a presentation for this project, or at least a recording of one, so forget about that. There will likely just be a presentation document, no recording, so if you need to change anything with that information then please do so." | Replaced the recording with a presentation document in the README | README.md, documentation/prompt_log.md |
 | 113 | 2026-12-20 | See Prompt 113 below (software versions) | Recorded the versions of R, the 6 packages the scripts load and the 35 others they need, with a plain-text copy and instructions for restoring them; nothing was installed | renv.lock, documentation/software_versions.txt, scripts/record_versions.R, scripts/00_run_all.R, README.md, documentation/prompt_log.md |
 | 114 | 2026-12-20 | Chose on a card: "Yes, test it once" (question: "Test the restore by installing the packages into a temporary folder?"; the choice read: "Installs the 41 recorded packages (plus renv) into a temporary folder, runs the pipeline against it, then deletes the folder; your own R library is untouched.") | Restored all 41 packages in a temporary copy, ran every script with them and got the same results, then deleted the copy; added one sentence to the README | README.md, documentation/prompt_log.md |
+| 115 | 2026-12-20 | See Prompt 115 below (fresh copy from GitHub) | Downloaded a fresh copy from GitHub to a temporary folder and followed only the README; listed every problem found and fixed nothing; the temporary folder is kept until the owner says to delete it | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -537,4 +538,16 @@ Ask: Record the version of R and of every package the scripts load, in a form th
 Constraints: Include only packages the project uses. Explain in two sentences how a reader would restore them.
 
 Verify: List any package the scripts load that is missing from the record.
+```
+
+### Prompt 115
+
+```text
+Context: Everything is pushed to GitHub. I want proof that the repository reproduces my results by itself.
+
+Ask: Download a fresh copy of my repository from GitHub into a new temporary folder outside this project. Following only the README, restore the packages and run the master script there. Then compare the processed data, every table and every figure with the ones in my project.
+
+Constraints: Do not copy anything from my working folder into the fresh copy. If something fails, list every problem first; fix nothing until I have seen the list.
+
+Verify: Give me a table: each output file, and whether the fresh copy matches. Delete the temporary folder when I say so.
 ```
