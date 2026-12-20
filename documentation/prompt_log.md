@@ -113,6 +113,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 107 | 2026-12-20 | "does it say i there why backlog and phone came out differently than expected" | Question in the project's main chat; no files changed | None |
 | 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog, phone, public graffiti and District 6 results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
 | 109 | 2026-12-20 | "scratch that, actually dont include them in there. sorry" | Removed all of the explanation notes added under Prompt 108 from the model plan | documentation/model_plan.md, documentation/prompt_log.md |
+| 110 | 2026-12-20 | See Prompt 110 below (master script and README) | Rewrote the master script to run each step in a new R session, time it and list the files written; rewrote the README for someone reproducing the project; a full run took 2 min 14 s | scripts/00_run_all.R, README.md, buan314-370-project-baumgartner.Rproj, output/tables/run_log.csv and run_files.csv, scripts/functions_city_boundary.R (comment only), documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -508,4 +509,16 @@ Checkpoint
 * For the yes-or-no model you have reported the share of predictions outside 0 to 1, and the share classified correctly next to the always-guess-the-majority share.
 * Three scenario predictions are saved, with any that reach beyond the data flagged.
 * The interpretation is in your words, speaks of association, and says that fit was measured on the rows used to fit.
+```
+
+### Prompt 110
+
+```text
+Context: The analysis is complete. A reader who has never seen this project must be able to reproduce it.
+
+Ask: Write a master script that runs every numbered script in order from a clean session and reports each step as it finishes. Then rewrite the README with: the project title and my name; my three problem statements; links to the static report, the interactive report and the recording; the data source, license and how to obtain the data; software needed and versions; how to run everything; a map of the folders; the script table; the expected run time; and my AI-use statement.
+
+Constraints: The run instructions must fit in five steps and assume the reader has only R and R Studio installed. Build the script table by reading the scripts, not from memory.
+
+Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote.
 ```

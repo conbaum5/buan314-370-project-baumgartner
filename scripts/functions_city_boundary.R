@@ -1,5 +1,5 @@
 # functions_city_boundary.R
-# Shared by 03_provenance_checks.R and 04_audit.R, which load it with source().
+# Shared by scripts 03, 04, 05, 06 and 07, which load it with source().
 # It has no number because it is not a step of its own: it only defines
 # inside_city(lng, lat), which returns TRUE for each point inside the City of
 # San Diego boundary in data/raw/Municipal_Boundaries.geojson.
