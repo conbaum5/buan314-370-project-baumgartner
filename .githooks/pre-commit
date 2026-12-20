@@ -1,0 +1,15 @@
+#!/bin/sh
+# Refuses a commit that contains any file over 50 MB.
+# Turn on once, after `git init`:  git config core.hooksPath .githooks
+limit=52428800
+status=0
+for f in $(git diff --cached --name-only --diff-filter=AM); do
+  if [ -f "$f" ]; then
+    size=$(wc -c < "$f" | tr -d ' ')
+    if [ "$size" -gt "$limit" ]; then
+      echo "Blocked: $f is over 50 MB. Add it to .gitignore instead."
+      status=1
+    fi
+  fi
+done
+exit $status

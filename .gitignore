@@ -1,0 +1,79 @@
+# ------------------------------------------------------------------
+# NOTE ON LARGE FILES (over 50 MB)
+# Git cannot ignore files by size, only by name or pattern.
+# Two safeguards instead:
+#   1. A pre-commit check in .githooks/pre-commit refuses any commit
+#      that contains a file over 50 MB. Turn it on once, after
+#      `git init`, with:   git config core.hooksPath .githooks
+#   2. When a file is too big, add its path to the list at the bottom
+#      of this file and document where to download it in
+#      documentation/data_provenance.md.
+# ------------------------------------------------------------------
+
+# Scratch folder for quick trials
+scratch/
+
+# R and RStudio temporary files
+.Rhistory
+.RData
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+*.Rcheck/
+.httr-oauth
+rsconnect/
+renv/library/
+renv/staging/
+renv/local/
+
+# General temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+*.log
+
+# LaTeX build files (keep the .tex source and the final PDF)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.nav
+*.snm
+
+# Operating-system clutter
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Passwords, keys and secrets
+.Renviron
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+*token*
+*password*
+*apikey*
+*api_key*
+
+# Files over 50 MB (add each one by path)
