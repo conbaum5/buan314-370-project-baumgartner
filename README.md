@@ -25,12 +25,12 @@ You need only R and RStudio to start.
 1. On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
 2. Get the raw data, shared privately with the instructor as `buan314_raw_data_2026-12-19.zip` _[link to come]_. Unzip it and move its four data files into the project's `data/raw/` folder. See [The data](#the-data) for why a new download from the City will not work.
 3. Open `buan314-370-project-baumgartner.Rproj` in RStudio.
-4. In the RStudio console, run `install.packages("renv")` and then `renv::restore()`, choosing to activate the project if it asks. This installs the exact package versions this project used, and is needed only once. If renv later says the project is "out-of-sync", you can ignore it.
-5. Run `source("scripts/00_run_all.R")`. It reports each step as it finishes. The results are in `output/`.
+4. In the RStudio console, run `install.packages("renv")`, then `renv::restore()`, and choose **1: Activate the project**. Restart R (**Session > Restart R**, if RStudio does not restart by itself), run `renv::restore()` again and answer **Y**. Check that `packageVersion("ggplot2")` shows 4.0.3. This installs the exact package versions this project used, and is needed only once. If renv says "already synchronized" before the restart, it only found packages elsewhere on your computer, and the second `renv::restore()` installs them for the project. If renv later says the project is "out-of-sync", you can ignore it.
+5. Run `source("scripts/00_run_all.R")`. It reports each step as it finishes and ends with **RUN COMPLETE** or **RUN STOPPED**. `output/` already holds the author's results from GitHub, and a full run replaces them, so check that `output/tables/run_status.txt` says RUN COMPLETE before you use them.
 
 **Expected run time:** about 2 to 3 minutes. The last full run took 2 min 14 s on an Apple M1 Mac, with the data already in place.
 
-If a step fails, the master script stops, names the step and shows its message. Everything the steps printed is saved in `output/run_all.log`.
+If a step fails, the master script stops, names the step, shows its message and records where it stopped in `output/tables/run_status.txt`. Everything the steps printed is saved in `output/run_all.log`.
 
 ## The data
 
@@ -38,7 +38,7 @@ If a step fails, the master script stops, names the step and shows its message. 
 - **License:** Open Data Commons Public Domain Dedication and Licence (ODC PDDL). Downloading also accepts the City's [Terms of Use](https://data.sandiego.gov/help/guides/terms/).
 - **Version used:** the files downloaded on December 19, 2026. [documentation/data_provenance.md](documentation/data_provenance.md) lists their addresses, sizes and MD5 checksums (fingerprints that change if a file changes).
 - **Why you need the project's copy:** the City replaces its files every day and had already replaced these by December 20, 2026. The cleaning script checks exact counts, so it stops on newer files. Both the download script and the master script compare your files with the recorded checksums.
-- **Downloading from the City:** `scripts/01_download_data.R` downloads any file missing from `data/raw/`, about 300 MB in all. With newer files, the master script stops after that step and says why. To try again with the project's copy, start from a new unzipped copy of the project.
+- **Downloading from the City:** `scripts/01_download_data.R` downloads any file missing from `data/raw/`, about 300 MB in all. If the City's files are newer than the project's, it stops and says why. It leaves the recorded checksums in `documentation/data_provenance.md` unchanged and lists the new ones in `output/tables/download_check.csv`. To try again, put the project's copy in `data/raw/`, replacing the downloaded files, and run step 5 again.
 - **Why the project's copy is shared privately:** the data files contain street addresses and free-text descriptions. The zip file holds the three data files, the boundary map and a note with their checksums.
 - **Why the data is not on GitHub:** the three data files and everything in `data/processed/` contain street addresses or other location details, and two of the files are over 50 MB. The boundary map is left out because it lists the usernames of the people who edited it. The data dictionary is included.
 
@@ -68,9 +68,9 @@ The last six are the packages the scripts load. The master script checks that th
 | `data/raw/` | Files exactly as downloaded; never edited |
 | `data/processed/` | Combined and cleaned data, written by the scripts |
 | `scripts/` | The numbered scripts and the master script |
-| `output/tables/` | Result tables |
+| `output/tables/` | Result tables, and the status, step times and file list of the last run |
 | `output/figures/` | Figures for the reports |
-| `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log |
+| `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log. `figure_review_images/` holds the old and new figures compared in the figure review, made once and not rebuilt by any script |
 | `report/static/` | The static report's LaTeX source and PDF (still empty) |
 | `docs/` | The interactive report (`index.html`, still a placeholder) and its colors |
 | `presentation/` | The presentation document (still empty) |
@@ -83,7 +83,7 @@ The last six are the packages the scripts load. The master script checks that th
 
 | Script | What it does | Reads | Writes | Seconds |
 |---|---|---|---|---|
-| `01_download_data.R` | Downloads any raw file that is missing, and records its size, checksum, rows and columns | The City's and SanGIS's websites | `data/raw/`, `documentation/data_provenance.md` | 7.6 |
+| `01_download_data.R` | Downloads any raw file that is missing, and records its size, checksum, rows and columns | The City's and SanGIS's websites | `data/raw/`, `documentation/data_provenance.md` (or `output/tables/download_check.csv` if the City's files are newer) | 7.6 |
 | `02_combine_files.R` | Stacks the three raw data files into one table, keeping every row | Three data files in `data/raw/` | `data/processed/get_it_done_combined.rds` | 22.6 |
 | `03_provenance_checks.R` | Measures facts about the raw files, such as date ranges and how many reports are inside the city | Data files and boundary map in `data/raw/` | `output/tables/provenance_checks.csv` | 7.9 |
 | `04_audit.R` | Profiles every column and lists the problems found; fixes nothing | `data/processed/get_it_done_combined.rds`, data dictionary, boundary map | `documentation/data_audit.md` | 37.9 |

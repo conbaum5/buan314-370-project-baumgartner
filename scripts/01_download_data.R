@@ -9,6 +9,9 @@
 #   in documentation/data_provenance.md, it is not downloaded again.
 # - If a file is in data/raw but has no recorded checksum, or a different one,
 #   the script stops instead of replacing it.
+# - If a downloaded file is not the version recorded in data_provenance.md (the
+#   City replaces its files every day), the record is left unchanged: the new
+#   checksums go to output/tables/download_check.csv and the script stops.
 # - No passwords or keys: the files are public and need no sign-in.
 # - In data_provenance.md the script only rewrites the block between its BEGIN
 #   and END marker lines. Everything outside them is written by hand and kept.
@@ -89,9 +92,10 @@ for (i in seq_len(nrow(files))) {
       message("Skipping ", files$file[i], ": already present with the recorded checksum.")
       next
     }
-    stop(files$file[i], " is already in data/raw but its checksum is not the one ",
-         "recorded in ", provenance_path, ". Raw files are never replaced, so ",
-         "the script stopped. Ask the owner what to do.")
+    stop(files$file[i], " is already in data/raw but is not the version recorded in ",
+         provenance_path, ". Raw files are never replaced, so the script stopped. ",
+         "Put the project's copy of the raw data in data/raw, replacing this file ",
+         "(see \"How to run everything\", step 2, in README.md).", call. = FALSE)
   }
 
   message("Downloading ", files$url[i], " ...")
@@ -113,6 +117,26 @@ for (i in seq_len(nrow(files))) {
               "(downloaded ", rec$downloaded, ", MD5 ", rec$md5, "). Results may differ.")
     }
   }
+}
+
+# ---- Stop if a download is not the recorded version ------------------------
+# The recorded checksums are the project's evidence of which files it used, so a
+# newer download never replaces them. Its checksums are saved separately.
+newer <- grepl("DIFFERENT", files$action)
+if (any(newer)) {
+  rec  <- recorded[match(files$file, recorded$file), ]
+  path <- file.path(raw_dir, files$file)
+  dir.create(file.path("output", "tables"), recursive = TRUE, showWarnings = FALSE)
+  write.csv(data.frame(file = files$file, downloaded = files$downloaded, bytes = file.size(path),
+                       md5_downloaded = unname(tools::md5sum(path)),
+                       md5_recorded = rec$md5, recorded_on = rec$downloaded,
+                       same_as_recorded = !newer),
+            file.path("output", "tables", "download_check.csv"), row.names = FALSE)
+  stop("The City's current version of ", paste(files$file[newer], collapse = ", "),
+       " is newer than the one this project used, so the cleaning script would stop.\n",
+       provenance_path, " was not changed; the new checksums are in output/tables/download_check.csv.\n",
+       "Put the project's copy of the raw data in data/raw, replacing these files ",
+       "(see \"How to run everything\", step 2, in README.md), then run again.", call. = FALSE)
 }
 
 # ---- Size, checksum, rows and columns -------------------------------------

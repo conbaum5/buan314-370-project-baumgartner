@@ -1,0 +1,6 @@
+RUN COMPLETE: all 15 steps finished
+Started: 2026-12-20 14:23:35 PST
+Finished: 2026-12-20 14:25:49 PST
+Time taken: 2 min 14 s
+R version 4.6.1 (2026-06-24); packages: dplyr 1.2.1, ggplot2 4.0.3, jsonlite 2.0.0, ragg 1.5.2, readr 2.2.0, scales 1.4.0
+Every file this run wrote is listed in output/tables/run_files.csv.

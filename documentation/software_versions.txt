@@ -7,7 +7,7 @@ RStudio: 2026.08.2+200
 
 HOW TO RESTORE THEM
 
-Install R 4.6.1, open the project's .Rproj file in RStudio, and run install.packages("renv") and then renv::restore(), choosing to activate the project if it asks.
+Install R 4.6.1, open the project's .Rproj file in RStudio, run install.packages("renv") and then renv::restore(), choose to activate the project, restart R (Session > Restart R) and run renv::restore() once more.
 This reads renv.lock and installs the exact package versions listed below in a library for this project only, after which you can run source("scripts/00_run_all.R").
 
 PACKAGES THE SCRIPTS LOAD (6)

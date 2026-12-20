@@ -60,7 +60,7 @@ writeLines(c(
   paste("Recorded on", Sys.Date(), "by scripts/record_versions.R"), "",
   R.version.string, paste("Platform:", R.version$platform), paste("RStudio:", rstudio), "",
   "HOW TO RESTORE THEM", "",
-  paste0("Install R ", getRversion(), ", open the project's .Rproj file in RStudio, and run install.packages(\"renv\") and then renv::restore(), choosing to activate the project if it asks."),
+  paste0("Install R ", getRversion(), ", open the project's .Rproj file in RStudio, run install.packages(\"renv\") and then renv::restore(), choose to activate the project, restart R (Session > Restart R) and run renv::restore() once more."),
   "This reads renv.lock and installs the exact package versions listed below in a library for this project only, after which you can run source(\"scripts/00_run_all.R\").", "",
   paste0("PACKAGES THE SCRIPTS LOAD (", length(used), ")"), "", row(used), "",
   paste0("PACKAGES THOSE NEED (", length(others), ")"), "",

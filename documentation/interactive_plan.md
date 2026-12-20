@@ -58,7 +58,7 @@ No view needs a sample.
 
 ## Is any report figure missing?
 
-No. Every figure saved in `output/figures` for the report has a row above: Figures 3, 8, 9, 11 and 12 and the correlation heat map (Figure 13). `palette_sample` is a color test and the images in `comparisons` are old and new versions, so neither is a report figure.
+No. Every figure saved in `output/figures` for the report has a row above: Figures 3, 8, 9, 11 and 12 and the correlation heat map (Figure 13). `palette_sample` is a color test, so it is not a report figure. The old-and-new images from the figure review are in `documentation/figure_review_images/`, not in `output/figures`.
 
 This was checked against the saved figures, because the LaTeX report has not been written yet. If a figure is added to it later, such as one for the predictive or prescriptive problem, this plan needs a new row.
 

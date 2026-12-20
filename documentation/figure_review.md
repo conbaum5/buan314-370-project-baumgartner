@@ -1,6 +1,6 @@
 # Figure review
 
-_Review of the six saved images, read at the size they have in a 6.5 inch report column. Each problem has a number. The review describes the figures as they were; problems marked **Fixed** were corrected on 2026-12-20, and `output/figures/comparisons` shows the old and new versions side by side._
+_Review of the six saved images, read at the size they have in a 6.5 inch report column. Each problem has a number. The review describes the figures as they were; problems marked **Fixed** were corrected on 2026-12-20, and the images in `documentation/figure_review_images/` show the old and new versions side by side. Those images were made once for this review and are not rebuilt by any script._
 
 Problems are listed most serious first. n is the number of requests. Numbers come from the figures' summary tables in `output/tables` or from the processed data.
 
