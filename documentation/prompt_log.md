@@ -39,6 +39,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 33 | 2026-12-19 | See Prompt 33 below (cleaning plan) | Proposed a 22-step cleaning plan with options, counts and a blank decision column; no step carried out | documentation/cleaning_plan.md, documentation/prompt_log.md |
 | 34 | 2026-12-19 | See Prompt 34 below (cleaning script) | Carried out the 22 approved cleaning steps: 865,037 rows to 66,558, every count as predicted | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 | 35 | 2026-12-19 | Chose on a card: "All 66,558, open included" (question: "Should the prediction models use only closed requests, or include the open ones?") | Changed step 22 to option B: the models use all 66,558 requests, and the script no longer writes a closed-only file | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
+| 36 | 2026-12-19 | "yes do all of those" | Changed the predictive problem statement and its "Data needed" entry to include open requests; deleted the unused closed-only data file | documentation/proposal.md, documentation/prompt_log.md (deleted: data/processed/get_it_done_clean_closed.rds) |
 
 ## Prompts as written
 

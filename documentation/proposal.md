@@ -7,7 +7,7 @@
 | # | Type | Decision-maker | Problem statement | Outcome measure | Data needed |
 |---|---|---|---|---|---|
 | 1 | Descriptive | Chief Operating Officer | Where is city repair service slowest? (full text below) | Median days to close; share of requests open more than 30 days | 2025 pothole, graffiti and streetlight requests, with community planning area, request type, report channel and month |
-| 2 | Predictive | Chief Operating Officer | Will a newly submitted request be slow? (full text below) | (a) Days to close, judged by average error in days; (b) open more than 30 days (yes/no), judged by the share of slow requests caught | Closed 2025 requests, with only what is known at submission: request type, community planning area, council district, report channel, month, day of week |
+| 2 | Predictive | Chief Operating Officer | Will a newly submitted request be slow? (full text below) | (a) Days to close, judged by average error in days; (b) open more than 30 days (yes/no), judged by the share of slow requests caught | 2025 requests, open ones counted to December 18, 2026, with only what is known at submission: request type, community planning area, council district, report channel, month, day of week |
 | 3 | Prescriptive | Chief Operating Officer | Which new requests should be expedited each week? (full text below) | Number of requests citywide open more than 30 days (minimize) | Each 2025 request grouped by submission week, plus the predictive model's estimates |
 
 ### 1. Descriptive
@@ -16,7 +16,7 @@ San Diego's Chief Operating Officer needs to know where city repair service is s
 
 ### 2. Predictive
 
-When a new pothole, graffiti or streetlight request is submitted, the COO needs to know whether it will be slow. Using each "Get It Done" request submitted in 2025 that has since closed, and only what is known at submission (request type, community planning area, council district, report channel, month and day of week), this study predicts (a) how many days the request will take to close, judged by average error in days, and (b) whether it will stay open more than 30 days, judged by the share of slow requests it catches. Slow requests flagged on day one can go to a supervisor right away, instead of after a month.
+When a new pothole, graffiti or streetlight request is submitted, the COO needs to know whether it will be slow. Using each "Get It Done" request submitted in 2025, with still-open requests counted as days open through December 18, 2026, and only what is known at submission (request type, community planning area, council district, report channel, month and day of week), this study predicts (a) how many days the request will take to close, judged by average error in days, and (b) whether it will stay open more than 30 days, judged by the share of slow requests it catches. Slow requests flagged on day one can go to a supervisor right away, instead of after a month.
 
 ### 3. Prescriptive
 
