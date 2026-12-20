@@ -12,7 +12,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 6 | 2026-12-19 | "The key is added, it didnt ask me for my password though" | Confirmed the key works as conbaum5; gave the steps for creating the empty repository | None |
 | 7 | 2026-12-19 | "yes ok - also what do i put for the hash algorithm?" | Answered SHA-1; added GitHub's host keys to the Mac's trusted list; set the GitHub address | ~/.ssh/known_hosts (outside project) |
 | 8 | 2026-12-19 | "now in the quick setup menu" | Pushed the first commit and confirmed GitHub matches the Mac | GitHub repository |
-| 9 | 2026-12-19 | "yes" (approving: fill proposal.md, require prompt logging in CLAUDE.md, commit and push) | Filled the proposal and added the logging rule; committed b04fdfe | documentation/proposal.md, CLAUDE.md, documentation/prompt_log.md |
+| 9 | 2026-12-19 | "yes" (approving: fill proposal.md, require prompt logging in CLAUDE.md, commit) | Filled the proposal and added the logging rule; committed b04fdfe | documentation/proposal.md, CLAUDE.md, documentation/prompt_log.md |
 | 10 | 2026-12-19 | See Prompt 10 below (standing rules) | Replaced CLAUDE.md with the course's standing rules (R) plus project facts; pushed (f34e96a) | CLAUDE.md, documentation/prompt_log.md |
 | 11 | 2026-12-19 | "yes word for word" | Rewrote this log with every prompt as written | documentation/prompt_log.md |
 
