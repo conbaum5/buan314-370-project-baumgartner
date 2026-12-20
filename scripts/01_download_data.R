@@ -1,6 +1,7 @@
 # 01_download_data.R
-# Downloads the Get It Done data files and data dictionary into data/raw
-# under their original names, then writes documentation/data_provenance.md.
+# Downloads the Get It Done data files, their data dictionary and a map file of
+# city boundaries into data/raw under their original names, then writes
+# documentation/data_provenance.md.
 #
 # Rules followed:
 # - A raw file is never edited or overwritten.
@@ -40,6 +41,15 @@ files <- data.frame(
 )
 files$url <- paste0(base_url, files$file)
 
+# City boundaries, used in 03_provenance_checks.R. Published by SanGIS and linked
+# from the City's catalog: https://data.sandiego.gov/datasets/gis-city-boundary/
+files <- rbind(files, data.frame(
+  file = "Municipal_Boundaries.geojson",
+  role = "map of city boundaries",
+  url  = "https://geo.sandag.org/server/rest/directories/downloads/Municipal_Boundaries.geojson",
+  stringsAsFactors = FALSE
+))
+
 dir.create(raw_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ---- Read checksums and download times already recorded, if any ----------
@@ -51,7 +61,7 @@ read_recorded <- function(path) {
   b <- which(lines == begin_marker)
   e <- which(lines == end_marker)
   if (length(b) == 1 && length(e) == 1 && b < e) lines <- lines[b:e]
-  rows  <- grep("^\\| `get_it_done", lines, value = TRUE)
+  rows  <- grep("^\\| `", lines, value = TRUE)
   if (length(rows) == 0) return(empty)
   cells <- lapply(strsplit(rows, "\\|"), function(x) trimws(x[-1]))
   data.frame(
@@ -85,7 +95,7 @@ for (i in seq_len(nrow(files))) {
   }
 
   message("Downloading ", files$url[i], " ...")
-  tmp <- tempfile(fileext = ".csv")
+  tmp <- tempfile()
   status <- download.file(files$url[i], tmp, mode = "wb", quiet = TRUE)
   if (status != 0 || !file.exists(tmp) || file.size(tmp) == 0) {
     stop("Download failed for ", files$url[i])
@@ -103,6 +113,13 @@ files$rows  <- NA_integer_
 files$cols  <- NA_integer_
 
 for (i in seq_len(nrow(files))) {
+  if (grepl("\\.geojson$", files$file[i])) {
+    # A map file: one row per area, one column per property of the area
+    areas <- jsonlite::fromJSON(file.path(raw_dir, files$file[i]), simplifyVector = FALSE)$features
+    files$rows[i] <- length(areas)
+    files$cols[i] <- length(areas[[1]]$properties)
+    next
+  }
   df <- read_csv(file.path(raw_dir, files$file[i]),
                  col_types = cols(.default = col_character()),
                  progress = FALSE, show_col_types = FALSE)
@@ -128,11 +145,11 @@ generated <- c(
   table_rows,
   "",
   paste0("Total rows across the three data files: ", fmt(total_data_rows), "."),
-  "Rows and columns are counted by reading each file with every column as text; the header row is not counted.",
+  "Rows and columns are counted by reading each file with every column as text; the header row is not counted. For the map file, rows are areas and columns are the properties listed for each area.",
   "",
   "## Not on GitHub",
   "",
-  "The three data files are listed in `.gitignore` and are not in the GitHub repository: the two closed-request files are over 50 MB, and all three hold street addresses and free-text descriptions. To get them, run `scripts/01_download_data.R` from the project folder. Because the publisher updates the files, a new download may not match the checksums above.",
+  "The three data files are listed in `.gitignore` and are not in the GitHub repository: the two closed-request files are over 50 MB, and all three hold street addresses and free-text descriptions. The map file is also left out, because it lists the usernames of the people who edited it. To get them, run `scripts/01_download_data.R` from the project folder. Because the publisher updates the files, a new download may not match the checksums above.",
   end_marker
 )
 

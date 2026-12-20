@@ -87,3 +87,6 @@ data/raw/get_it_done_requests_open_datasd.csv
 # repository is public). Rebuild it with scripts/00_run_all.R.
 data/processed/*
 !data/processed/.gitkeep
+
+# City boundary map file: lists the usernames of the people who edited it
+data/raw/Municipal_Boundaries.geojson
