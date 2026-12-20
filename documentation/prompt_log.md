@@ -15,6 +15,10 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 9 | 2026-12-19 | "yes" (approving: fill proposal.md, require prompt logging in CLAUDE.md, commit) | Filled the proposal and added the logging rule; committed b04fdfe | documentation/proposal.md, CLAUDE.md, documentation/prompt_log.md |
 | 10 | 2026-12-19 | See Prompt 10 below (standing rules) | Replaced CLAUDE.md with the course's standing rules (R) plus project facts; pushed (f34e96a) | CLAUDE.md, documentation/prompt_log.md |
 | 11 | 2026-12-19 | "yes word for word" | Rewrote this log with every prompt as written | documentation/prompt_log.md |
+| 12 | 2026-12-19 | "oops can you undo that" | Asked to confirm; see row 13 | None |
+| 13 | 2026-12-19 | "yes" (confirming the undo) | Reverted the word-for-word log back to the 4-row summary version with revert commits | documentation/prompt_log.md |
+| 14 | 2026-12-19 | "Okay so all of the things from that checkpoint I sent are good now?" | Question in the project's main chat; no files changed | None |
+| 15 | 2026-12-19 | "okay undo that undo again and make it word for word" | Reverted the undo, restoring the word-for-word log, and logged prompts 12 to 15 | documentation/prompt_log.md |
 
 ## Prompts as written
 
