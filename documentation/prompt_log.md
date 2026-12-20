@@ -74,6 +74,9 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 68 | 2026-12-20 | "let me see the heat map" | Question in the project's main chat; no files changed | None |
 | 69 | 2026-12-20 | See Prompt 69 below (critical review of the figures) | Reviewed all six saved figures against the four course questions and listed numbered problems; no figure changed | documentation/figure_review.md, documentation/prompt_log.md |
 | 70 | 2026-12-20 | Chose on a card: "The five that mislead most" (question: "Which figure problems should I fix first?"; the choice read: "Fix 11.1, 11.2, 12.1, 3.2 (add the 44% still open to the figure, title kept) and 9.2, then show old and new side by side.") | Fixed the five problems in Figures 3, 9, 11 and 12 and made old and new side-by-side images; titles and summary tables unchanged | scripts/11_figures.R, scripts/figure_style.R, output/figures/fig03, fig09, fig11 and fig12 (.png, .pdf), output/figures/comparisons (4 images), output/figures/palette.json, docs/palette.css, documentation/figure_review.md, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
+| 71 | 2026-12-20 | "did you change figure 11 to read better as a different chart form" | Question in the project's main chat; no files changed | None |
+| 72 | 2026-12-20 | "what do i put for 7.4" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 73 | 2026-12-20 | See Prompt 73 below (interactive trial of Figure 8) | Made a quick interactive trial of Figure 8 in the scratch folder, which Git ignores; no project figure changed | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -360,4 +363,16 @@ Ask: Look at the saved image and review it as a critical reader. First answer th
 Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
 
 Verify: After I choose which problems to fix, show the old and new versions side by side.
+```
+
+### Prompt 73
+
+```text
+Context: Figure 8 shows median days to close for the 10 slowest communities within each request type (pothole, graffiti, streetlight), with dot size showing the number of requests. I think a reader exploring it would want to see which point is which: hover a dot to get the community, its median days, its request count and its share over 30 days. I want to find out whether that interaction is worth building before I build it into my HTML report.
+
+Ask: Make a quick trial version with whatever interactive plotting library is fastest in R, and open it for me.
+
+Constraints: This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
+
+Verify: Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
 ```
