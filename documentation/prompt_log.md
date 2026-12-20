@@ -21,6 +21,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 15 | 2026-12-19 | "okay undo that undo again and make it word for word" | Reverted the undo, restoring the word-for-word log, and logged prompts 12 to 15 | documentation/prompt_log.md |
 | 16 | 2026-12-19 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 17 | 2026-12-19 | See Prompt 17 below (download script) | Wrote and ran the download script (4 files into data/raw), wrote the provenance file, added the master script, kept the three data files off GitHub | scripts/01_download_data.R, scripts/00_run_all.R, documentation/data_provenance.md, .gitignore, data/raw/, documentation/prompt_log.md |
+| 18 | 2026-12-19 | See Prompt 18 below (course provenance fields) | Filled in the course provenance fields with a pointer to the publisher's page for each, marked the unsupported ones UNVERIFIED, added a fallback citation, and made the download script keep hand-written sections | documentation/data_provenance.md, scripts/01_download_data.R, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -121,4 +122,24 @@ Ask: Write the first numbered script. It downloads the data file and the data di
 Constraints: Never edit a raw file. If the file is already present with the same checksum, do not download it again. If the download cannot be scripted because the site needs a click-through or a sign-in, stop, tell me exactly what to click, and record those manual steps in the provenance file after I place the file in data/raw. No passwords or keys in the script.
 
 Verify: Show the row count beside the count stated on the publisher's page. Show the first five rows so I can compare them with the file opened in a spreadsheet.
+```
+
+### Prompt 18
+
+```text
+Context: documentation/data_provenance.md has the download facts. My course requires these fields as well: Field	Example of what to record
+Source and publisher	Name of the data set; the organization that collected and published it.
+Address and date	The exact page and file address; the date and time you downloaded it.
+Version	The release, vintage or "last updated" date shown by the publisher.
+License and citation	The terms of use, quoted; the citation the publisher asks for.
+How obtained	Scripted download, or the manual steps (which buttons, which filters) if a script was not possible.
+File facts	File name, size, a checksum (a fingerprint that changes if the file changes), rows and columns as downloaded.
+What it covers	What one row is; the period, place and population covered; how the publisher collected it.
+Known limits	Who or what is missing; changes in definitions over time; anything the publisher warns about..
+
+Ask: Read the publisher's landing page and documentation and fill in the remaining fields. Add a suggested citation in the publisher's preferred form.
+
+Constraints: For every field, quote or point to the sentence on the publisher's page that supports it. Where you cannot find support, write UNVERIFIED and leave it for me. Do not fill gaps from general knowledge.
+
+Verify: List the fields marked UNVERIFIED and where I might look to settle each one.
 ```
