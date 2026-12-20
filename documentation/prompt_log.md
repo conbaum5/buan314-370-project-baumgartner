@@ -111,7 +111,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 105 | 2026-12-20 | See Prompt 105 below (modeling checkpoint) | Checkpoint discussed in the project's main chat; no files changed | None |
 | 106 | 2026-12-20 | "Good?" | Question in the project's main chat; no files changed | None |
 | 107 | 2026-12-20 | "does it say i there why backlog and phone came out differently than expected" | Question in the project's main chat; no files changed | None |
-| 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog and phone results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
+| 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog, phone, public graffiti and District 6 results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
