@@ -51,7 +51,7 @@ _Each finding is written for San Diego's Chief Operating Officer (COO) and will 
 These are all the communities with 30 or more requests and over 40% past 30 days.
 
 - **Source:** `output/tables/eda_q12_community_still_open.csv`
-- **Planned figure:** stacked horizontal bars by community (closed late, still open)
+- **Figure 12:** stacked horizontal bars (100%) for the nine slowest communities, still open and closed late: `output/figures/fig12_late_requests_still_open.png`
 
 ## 5. Which records count changes the headline
 

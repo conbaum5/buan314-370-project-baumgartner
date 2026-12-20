@@ -9,6 +9,7 @@
 #           3  days to close by request type (box plot)
 #           8  slowest communities for each request type (dot plot)
 #           9  share open more than 30 days by month and type (line chart)
+#          12  late requests still open or closed, by community (stacked bars)
 #         output/tables/figNN_summary.csv, the numbers behind each figure
 #
 # Run from the project folder (the one that holds CLAUDE.md).
@@ -169,3 +170,38 @@ fig09 <- ggplot(fig09_table, aes(submit_month, share, color = repair_group, grou
                                                       comma(max(fig09_table$n)), " requests.")), 108)) +
   theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 8)))
 save_figure(fig09, "fig09_over_30_by_month_and_type", width = 6.5, height = 5)
+
+# ---- Figure 12: late requests still open or closed, by community ----------
+fig12_title <- "In five of the nine slowest communities, most requests open more than 30 days are still open; in the other four, most were closed late."
+
+fig12_all <- do.call(rbind, lapply(split(located, located$community, drop = TRUE), function(g) {
+  late <- g[g$open_over_30 == 1, ]
+  data.frame(community = as.character(g$community[1]), headline(g), still_open_count = sum(late$is_open), closed_late_count = sum(late$is_open == 0),
+             referred_count = sum(late$was_referred))
+}))
+# The slowest communities: 30 or more requests, and over 40% of them open more than 30 days
+fig12_table <- fig12_all[fig12_all$n >= 30 & fig12_all$over_30_count / fig12_all$n > 0.4, ]
+fig12_table$still_open_percent  <- round(100 * fig12_table$still_open_count / fig12_table$over_30_count, 1)
+fig12_table$closed_late_percent <- round(100 * fig12_table$closed_late_count / fig12_table$over_30_count, 1)
+fig12_table <- fig12_table[order(-fig12_table$still_open_percent), ]
+save_table(fig12_table, "fig12")
+stopifnot(nrow(fig12_table) == 9, sum(fig12_table$still_open_percent > 50) == 5, sum(fig12_table$closed_late_percent > 50) == 4)
+
+fig12_long <- rbind(data.frame(community = fig12_table$community, is_open = 1, count = fig12_table$still_open_count),
+                    data.frame(community = fig12_table$community, is_open = 0, count = fig12_table$closed_late_count))
+fig12_long$status    <- status_name(fig12_long$is_open)
+fig12_long$community <- factor(fig12_long$community, levels = rev(fig12_table$community))
+fig12_long$share     <- 100 * fig12_long$count / fig12_table$over_30_count[match(fig12_long$community, fig12_table$community)]
+fig12 <- ggplot(fig12_long, aes(share, community)) +
+  geom_col(aes(fill = status), width = 0.72, color = col_base[["background"]], linewidth = 0.6) +
+  geom_text(aes(group = status, label = sprintf("%s (%.0f%%)", comma(count), share)), position = position_stack(vjust = 0.5), size = 3.2, color = col_base[["text"]]) +
+  geom_text(data = fig12_table, aes(x = 101.5, y = community, label = paste("n =", comma(over_30_count))), hjust = 0, size = 3.2, color = col_base[["text"]]) +
+  scale_fill_status(name = NULL, guide = guide_legend(reverse = TRUE)) +
+  scale_x_continuous(limits = c(0, 119), breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
+  scale_y_discrete(labels = community_name) +
+  labs(title = wrap(fig12_title, 60), x = "% of the community's requests open more than 30 days", y = label("community"),
+       caption = wrap(caption_project(sum(fig12_table$over_30_count), paste(
+         "Only requests open more than 30 days are shown. The slowest communities are those with 30 or more requests and over 40% of them open more than 30 days.",
+         "Closed includes", sum(fig12_table$referred_count), "requests with the status Referred.")), 108)) +
+  theme_report(panel.grid.major.y = element_blank(), legend.position = "top", legend.box.spacing = unit(2, "pt"), legend.justification = "left", axis.title = element_text(size = 10))
+save_figure(fig12, "fig12_late_requests_still_open", width = 6.5, height = 5.4)
