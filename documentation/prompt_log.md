@@ -1,8 +1,106 @@
 # Prompt log
 
-| # | Date | Tool / model | What I asked | What came back | What I kept or changed | Files affected |
-|---|---|---|---|---|---|---|
-| 1 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Create the project folder layout, README, .gitignore and documentation templates | Folder tree, README, CLAUDE.md, .gitignore with 50 MB pre-commit check, 7 documentation templates | Author name corrected to Conrad Baumgartner | All files in the folder |
-| 2 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Put the folder under Git, make the first commit, create the public GitHub repo and push | Git repo, first commit 6593a81, SSH key added to GitHub, repo conbaum5/buan314-370-project-baumgartner, pushed and verified | Kept; chose SSH key instead of installing gh | .git, GitHub repository |
-| 3 | 2026-12-20 | Claude Code (Claude Opus 5.5) | Fill proposal.md with the final problem statements and viability scorecard; require automatic prompt logging in CLAUDE.md; commit and push | proposal.md filled, CLAUDE.md rule added, this log started | | documentation/proposal.md, CLAUDE.md, documentation/prompt_log.md |
-| 4 | 2026-12-20 | Claude Code (Claude Opus 5.5) | "Do what this says for claude md. Put this in there:" followed by the full course rules, which are now CLAUDE.md from "Project rules" through "Git and safety" (language left as "[R \| Python]" in the prompt, filled in as R) | CLAUDE.md rewritten with those rules plus a project facts section; earlier proposal commit pushed | | CLAUDE.md, documentation/prompt_log.md |
+Times are Pacific (the Mac's local time). Short prompts are quoted in the table. Long prompts are quoted in full, word for word, under "Prompts as written" below.
+
+| # | Date | My prompt (as written) | What Claude did (one line) | Files changed |
+|---|---|---|---|---|
+| 1 | 2026-12-19 | See Prompt 1 below (folder layout) | Created the project folder, README, CLAUDE.md, .gitignore, 50 MB pre-commit check and 7 documentation templates | All files in the folder |
+| 2 | 2026-12-19 | "Conrad Baumgartner" | Corrected the author name | README.md, CLAUDE.md |
+| 3 | 2026-12-19 | See Prompt 3 below (Git and GitHub) | Checked the Mac's Git setup, put the folder under Git, made the first commit (6593a81) | .git (new) |
+| 4 | 2026-12-19 | Chose on a card: "Try your existing SSH key" | Tested the Mac's SSH key; GitHub did not know it yet, so started the sign-in walkthrough | None |
+| 5 | 2026-12-19 | "im here, and yes create the repository" | Copied the public SSH key to the clipboard and gave the step for adding it on GitHub | None |
+| 6 | 2026-12-19 | "The key is added, it didnt ask me for my password though" | Confirmed the key works as conbaum5; gave the steps for creating the empty repository | None |
+| 7 | 2026-12-19 | "yes ok - also what do i put for the hash algorithm?" | Answered SHA-1; added GitHub's host keys to the Mac's trusted list; set the GitHub address | ~/.ssh/known_hosts (outside project) |
+| 8 | 2026-12-19 | "now in the quick setup menu" | Pushed the first commit and confirmed GitHub matches the Mac | GitHub repository |
+| 9 | 2026-12-19 | "yes" (approving: fill proposal.md, require prompt logging in CLAUDE.md, commit and push) | Filled the proposal and added the logging rule; committed b04fdfe | documentation/proposal.md, CLAUDE.md, documentation/prompt_log.md |
+| 10 | 2026-12-19 | See Prompt 10 below (standing rules) | Replaced CLAUDE.md with the course's standing rules (R) plus project facts; pushed (f34e96a) | CLAUDE.md, documentation/prompt_log.md |
+| 11 | 2026-12-19 | "yes word for word" | Rewrote this log with every prompt as written | documentation/prompt_log.md |
+
+## Prompts as written
+
+### Prompt 1
+
+```text
+Context: Create a new empty folder. This empty folder will hold my BUAN 314-370 course project: an exploratory data analysis in R that must be fully reproducible. I am not a programmer; you will write and run the code. The folder layout I need is: buan314-370-project-lastname/
+├── README.md              front door: what this is, links to every deliverable, how to run it
+├── CLAUDE.md              standing rules Claude Code reads at the start of every session
+├── data/
+│   ├── raw/               files exactly as downloaded; never edited
+│   └── processed/         analysis-ready files written by the scripts
+├── documentation/
+│   ├── proposal.md        three problem statements and the viability scorecard
+│   ├── data_provenance.md where the data came from
+│   ├── data_audit.md      what the raw data looked like before cleaning
+│   ├── codebook.md        one row per variable
+│   ├── wrangling_log.md   one row per cleaning step
+│   ├── prompt_log.md      what you asked and what came back
+│   └── postmortem.md      your assessment of the assistant as a partner
+├── scripts/               numbered scripts, run in order by one master script
+├── output/
+│   ├── tables/            summary tables
+│   └── figures/           figures for the reports
+├── report/
+│   └── static/            LaTeX source for Overleaf, and the compiled PDF
+├── presentation/          slides and the link to your recording
+└── docs/
+    └── index.html         the interactive report: one hand-written HTML file (GitHub Pages serves this folder).
+
+Ask: Create that folder layout. Create a README with my project title "San Diego City Efficiency", my name, and placeholders for the links to my reports and video. Create an ignore file for Git that keeps out temporary files, a scratch folder for quick trials, operating-system clutter, any file holding passwords or keys, and any file over 50 MB. Start each documentation file with a title and an empty table with the right column headings.
+
+Constraints: Create nothing outside this folder. Do not write analysis code yet.
+
+Verify: Show me the folder tree when you are done, and the headings you put in each documentation file.
+```
+
+### Prompt 3
+
+```text
+Context: This project folder is not under version control yet. I have a GitHub account with the username conbaum5. I have never used Git.
+
+Ask: Put this folder under Git, make the first commit, create a public repository on my GitHub account named [buan314-370-project-baumgartner], and push. If my computer is not signed in to GitHub, walk me through signing in one step at a time and wait for me after each step.
+
+Constraints: Tell me what you are about to create on GitHub and wait for my yes. Before committing, list any file larger than 50 MB and leave it out. Explain each step in one plain sentence.
+
+Verify: Give me the repository's web address. Confirm that nothing is left uncommitted and that GitHub holds the same commit as my computer.
+```
+
+### Prompt 10
+
+Sent with a screenshot of the course instructions ("Give the assistant its standing rules").
+
+```text
+Do what this says for claude md. Put this in there: # Project rules
+
+This is a course project in exploratory data analysis. I am the analyst and decision-maker. You write and run the code. I am not a programmer, so explain what you did in plain English.
+
+## Tools
+- Language: [R | Python] for all data work, analysis, models and figures. Do not switch languages.
+- Visualizations are prototyped with any plotting library in that language. The finished versions are saved by the numbered scripts, and those files are the ones used in the LaTeX report and in the slides. Quick trials go in the scratch folder.
+- The HTML report shows the same visualizations, rebuilt in its own CSS and JavaScript. Do not paste image files into it.
+- The static report is LaTeX, compiled in Overleaf.
+- The interactive report is one hand-written HTML file with its CSS and JavaScript inside it. No page generators, no notebooks exported to HTML, no libraries loaded from the web.
+- Use paths relative to the project folder. Set a seed wherever anything is random.
+
+## Data
+- Never change, rename or delete anything in data/raw.
+- Every change to the data happens in a numbered script in scripts/, never by hand and never in a one-off command.
+- Never drop rows, drop columns, fill in missing values or recode categories unless I have approved that specific step.
+
+## Documentation (do this without being asked)
+- After any step that changes rows or columns, add a row to documentation/wrangling_log.md: step number, what changed, why, rows before, rows after, script name.
+- Whenever a variable is created, renamed or recoded, update documentation/codebook.md.
+- After each prompt, add an entry to documentation/prompt_log.md: date, my prompt as I wrote it, a one-line summary of what you did, the files you changed.
+- Take variable definitions from the source's data dictionary. If something is undocumented, write UNDOCUMENTED. Do not guess.
+
+## Models
+- Models are ordinary linear regressions only, fitted on all rows of the processed data. That includes the classification problem, which uses a linear probability model. Do not use any other kind of model. Do not split the data or choose variables automatically.
+
+## Results
+- Report numbers and where you saved them. Give the count behind every average and percentage.
+- Do not interpret findings or write conclusions for me unless I ask.
+
+## Git and safety
+- Ask before installing software, deleting any file, or creating anything on GitHub.
+- No passwords, keys or personal information in any file.
+- When a step is finished and checked, commit with a message that says what changed and why, then push. Never rewrite history.
+```
