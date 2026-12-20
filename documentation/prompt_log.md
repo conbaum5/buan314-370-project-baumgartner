@@ -35,6 +35,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 29 | 2026-12-19 | "ok that works then. perfect" | Reply in the project's main chat; no files changed | None |
 | 30 | 2026-12-19 | "what should the unit and columns be" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 31 | 2026-12-19 | See Prompt 31 below (data audit) | Profiled all 25 columns and listed the problems found, with counts and examples; report only, no data changed | scripts/04_audit.R, scripts/functions_city_boundary.R, scripts/03_provenance_checks.R, documentation/data_audit.md, documentation/prompt_log.md |
+| 32 | 2026-12-19 | "What goes in these two" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 33 | 2026-12-19 | See Prompt 33 below (cleaning plan) | Proposed a 22-step cleaning plan with options, counts and a blank decision column; no step carried out | documentation/cleaning_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -179,4 +181,16 @@ Ask: Profile every column and save the result as documentation/data_audit.md: ty
 Constraints: Report only. Fix nothing, drop nothing, save no new data file.
 
 Verify: For each problem, show three example rows so I can see it for myself. also, don't forget about the files that were stacked into data/processed/get_it_done_combined.rds and that 41 IDs appear in two files
+```
+
+### Prompt 33
+
+```text
+Context: You have audited the raw data. My descriptive problem statement is: San Diego's Chief Operating Officer needs to know where city repair service is slowest. Using every pothole, graffiti and streetlight "Get It Done" request submitted in 2025, with still-open requests counted as days open on the download date, this study reports median days to close and the share of requests open more than 30 days. Results are broken out by community planning area, request type, report channel and month, so the COO can move crews to the areas that wait longest. The variables that matter most are days to close (case_age_days) and open more than 30 days (calculated from it) as the outcomes. The drivers are request type (service_name), community planning area (comm_plan_name), council district (council_district), report channel (case_origin), submit date (date_requested, for month and day of week), and status (status, to handle referred and duplicate requests).
+
+Ask: Propose a numbered cleaning plan as a table: the problem, the evidence, at least two ways to handle it, the one you recommend and why, and how many rows or values each option would affect. Include steps to rename columns clearly, set types, and create any new variables my analysis needs.
+
+Constraints: Do not carry out any step. For missing or implausible values, always include the option of keeping the row and marking the value as missing, next to the option of dropping the row.
+
+Verify: Add a last column, "My decision," left blank for me to fill in.
 ```
