@@ -94,6 +94,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 88 | 2026-12-20 | "So besides those other 2 things, the checkpoint is good?" | Question in the project's main chat; no files changed | None |
 | 89 | 2026-12-20 | "what do i put in here" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 90 | 2026-12-20 | See Prompt 90 below (candidate predictors) | Measured the evidence for 19 variables against both targets, flagged those not known at submission, versions of the target and pairs above 0.8, and listed six candidates for each target; nothing fitted | scripts/12_candidate_predictors.R, output/tables/candidate_predictors.csv, candidate_predictor_levels.csv and candidate_predictor_pairs.csv, documentation/candidate_predictors.md, documentation/prompt_log.md |
+| 91 | 2026-12-20 | "what do you think I should do" | Recommended five predictors in the project's main chat; no files changed | None |
+| 92 | 2026-12-20 | "1. Choose those predictors for each model. 2. For every predictor, write one sentence saying why you expect it to matter and in which direction. Do this before fitting anything." | Wrote the model plan with the five predictors, their baselines and an expectation for each, and updated the predictive problem statement to match; nothing fitted | documentation/model_plan.md, documentation/proposal.md, documentation/candidate_predictors.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

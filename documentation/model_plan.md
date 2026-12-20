@@ -1,0 +1,55 @@
+# Model plan
+
+Written on 2026-12-20, before anything was fitted. Both models are ordinary linear regressions, and they use the same five predictors, all known when a request is submitted.
+
+| Model | Target | What it predicts |
+|---|---|---|
+| A | `days_to_close` | How many days the request takes to close |
+| B | `open_over_30` (1 = yes) | Whether it stays open more than 30 days, with a linear probability model |
+
+## Predictors
+
+A category enters a regression as one 0/1 column for each group except its baseline. Each group's result is then read as a difference from the baseline.
+
+| Predictor | Variable | Type | Groups | Baseline |
+|---|---|---|---|---|
+| Request type | `request_type` | Category | Pothole; Graffiti - Public; Graffiti - Private; Graffiti - Code Enforcement; Street Light Maintenance | Pothole |
+| Council district | `council_district` | Category | 1 to 9 | District 3, the largest (17,803 requests) |
+| Report channel | `channel_group` | Category | Mobile, Web, Phone, Crew/Self Generated, Other (4 requests only) | Mobile, the largest (43,542 requests) |
+| Same-type backlog | `backlog_same_type_at_submission` | Number | Open requests of the same type in the same community at submission, 0 to 2,541 | None |
+| Month submitted | `submit_month` | Category | January to December | January |
+
+## What I expect, and why
+
+| Predictor | Expectation |
+|---|---|
+| Request type | I expect streetlight, Code Enforcement graffiti and private graffiti requests to take longer and be open more than 30 days more often than potholes, and public graffiti to be fastest, because electrical repairs and work involving private property probably take more steps. |
+| Council district | I expect outlying northern districts, such as district 5, to be slower than central district 3, because crews probably travel farther and cover larger areas there. |
+| Report channel | I expect crew-logged requests to close far faster than mobile ones, because crews probably log them when the work is done, and web and phone requests to be slightly slower than mobile. |
+| Same-type backlog | I expect a larger backlog to go with more days and a higher chance of being open more than 30 days, because a new request joins a longer line. |
+| Month submitted | I expect requests from February, March and December to be open more than 30 days more often than January ones, because winter storms and holidays probably slow the work, but I expect days to close to be lower for later months, because open requests are all counted to Dec 18, 2026 and later ones have had less time to add up. |
+
+These expectations were written after the exploration, so they are not blind predictions. The reasons are guesses: the data do not show why a request was slow.
+
+## Watch for when reading the results
+
+- **Backlog may reverse for streetlights.** Its correlation with days to close is 0.14 for potholes (n = 18,294) and 0.13 for graffiti (n = 39,741), but -0.16 for streetlights (n = 8,488). One number for all types can hide that.
+- **District 5 also has the most streetlights.** They are 30.4% of its usable requests (n = 2,452), against 16.5% in district 3 (n = 17,791). With request type in the model, its gap may shrink.
+- **All 12,076 crew-logged requests are graffiti,** so that result says nothing about potholes or streetlights.
+
+## Rows available
+
+| | Requests |
+|---|---|
+| In the processed data | 66,558 |
+| Missing the backlog (no community) | 35 |
+| Missing the council district | 18 (14 of them also have no backlog) |
+| Missing the report channel | 15 |
+| Missing at least one predictor | 54 |
+| **With all five predictors, for either model** | **66,504** |
+
+**To decide before fitting:** a regression cannot use a row with a missing predictor, so 54 requests (0.08%) would be left out of both models. The project rules say to fit on all rows and not to drop any without approval, so this needs your yes. The processed data would not change.
+
+## Not chosen
+
+Community was left out because it carries much of the same information as council district (0.94 on a scale from 0 to 1). Day of week was left out because it goes with under 0.5% of the variation in either target. The evidence for every variable is in `documentation/candidate_predictors.md`.
