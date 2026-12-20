@@ -1,6 +1,6 @@
 # Model plan
 
-Written on 2026-12-20, before anything was fitted. Both models are ordinary linear regressions, and they use the same five predictors, all known when a request is submitted.
+Written on 2026-12-20, before anything was fitted. Model A was fitted later that day: see `documentation/model_days.md`. Both models are ordinary linear regressions, and they use the same five predictors, all known when a request is submitted.
 
 | Model | Target | What it predicts |
 |---|---|---|

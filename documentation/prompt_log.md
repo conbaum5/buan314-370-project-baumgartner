@@ -97,6 +97,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 91 | 2026-12-20 | "what do you think I should do" | Recommended five predictors in the project's main chat; no files changed | None |
 | 92 | 2026-12-20 | "1. Choose those predictors for each model. 2. For every predictor, write one sentence saying why you expect it to matter and in which direction. Do this before fitting anything." | Wrote the model plan with the five predictors, their baselines and an expectation for each, and updated the predictive problem statement to match; nothing fitted | documentation/model_plan.md, documentation/proposal.md, documentation/candidate_predictors.md, documentation/prompt_log.md |
 | 93 | 2026-12-20 | Chose on a card: "Yes, fit on 66,504 rows" (question: "Leave the 54 requests with a missing predictor out of both models?"; the choice read: "The models skip the 54 rows (0.08%) missing backlog, district or channel; the processed data stays unchanged and the report states it.") | Recorded the approval in the model plan; nothing fitted and no data changed | documentation/model_plan.md, documentation/prompt_log.md |
+| 94 | 2026-12-20 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 95 | 2026-12-20 | See Prompt 95 below (linear regression of days to close) | Fitted an ordinary linear regression of days to close on the five chosen predictors with 66,504 rows, and saved the estimates, fit, equation, two figures and three worked examples; no interpretation | scripts/13_model_days.R, output/tables/model_days_estimates.csv and model_days_fit.csv, output/figures/fig_model_days_pred_vs_actual and fig_model_days_residuals (.png, .pdf), documentation/model_days.md, documentation/model_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -431,4 +433,16 @@ Ask: For each target, propose up to six candidate predictors from the processed 
 Constraints: Fit nothing yet. Include categorical candidates as well as numeric ones. The choice of predictors is mine.
 
 Verify: Show the evidence for each candidate as a number, with the count of rows behind it.
+```
+
+### Prompt 95
+
+```text
+Context: My numeric target is days_to_close, in days (open requests counted to Dec 18, 2026). The predictors I chose are request type (repair_group, five types with graffiti split into its services), council district (council_district), report channel (channel_group), same-type backlog at submission, and month submitted (submit_month). The processed data are in data/processed.
+
+Ask: Add a modeling script that fits a linear regression of the target on those predictors, using all rows of the processed data. Save the table of estimates in output/tables. Write out the fitted equation with the estimated numbers. Report R-squared, the root mean squared error in the target's units, and the number of rows used. Save two figures in the project style: predicted against actual with a 45-degree line, and prediction errors against predicted values.
+
+Constraints: Ordinary linear regression only. Do not split the data, add or drop predictors, or transform variables unless I ask. Say how many rows were left out for missing values and which variable caused it. For each categorical predictor, name the category the others are compared with. Do not interpret the results.
+
+Verify: Pick three rows of the processed data. For each, show the predictor values, the prediction worked out step by step from the fitted equation, and the actual value.
 ```

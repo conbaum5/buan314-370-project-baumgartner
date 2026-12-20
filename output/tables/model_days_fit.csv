@@ -1,0 +1,12 @@
+measure,value
+Rows in the processed data,66558
+Rows used,66504
+Rows left out,54
+Missing backlog_same_type_at_submission,35
+Missing council_district,18
+Missing both backlog and council district,14
+Missing channel_group,15
+R-squared,0.5033
+Adjusted R-squared,0.5031
+Root mean squared error (days),109.34
+Predictions below 0 days,13968
