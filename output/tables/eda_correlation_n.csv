@@ -1,0 +1,12 @@
+Variable,"Days from submission to closing (open: to Dec 18, 2026)",Open more than 30 days (1 = yes),"Days from submission to closing, as published",Latitude of the request,Longitude of the request,"Status is ""Referred"" (1 = yes)",Duplicate of an earlier report (has a parent request) (1 = yes),Location outside city limits (1 = yes),"Report channel is ""Crew/Self Generated"" (1 = yes)","Still open on Dec 18, 2026 (1 = yes)",Open requests in the same community when submitted
+"Days from submission to closing (open: to Dec 18, 2026)",66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+Open more than 30 days (1 = yes),66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+"Days from submission to closing, as published",66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+Latitude of the request,66556,66556,66556,66556,66556,66556,66556,66556,66556,66556,66523
+Longitude of the request,66556,66556,66556,66556,66556,66556,66556,66556,66556,66556,66523
+"Status is ""Referred"" (1 = yes)",66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+Duplicate of an earlier report (has a parent request) (1 = yes),66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+Location outside city limits (1 = yes),66556,66556,66556,66556,66556,66556,66556,66556,66556,66556,66523
+"Report channel is ""Crew/Self Generated"" (1 = yes)",66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+"Still open on Dec 18, 2026 (1 = yes)",66558,66558,66558,66556,66556,66558,66558,66556,66558,66558,66523
+Open requests in the same community when submitted,66523,66523,66523,66523,66523,66523,66523,66523,66523,66523,66523

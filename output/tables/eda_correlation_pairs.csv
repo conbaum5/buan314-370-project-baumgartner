@@ -1,0 +1,16 @@
+Variable 1,Variable 2,Correlation,n (requests),Linked by definition
+"Days from submission to closing (open: to Dec 18, 2026)","Days from submission to closing, as published",1.0000,66558,Two versions of the same number
+"Days from submission to closing (open: to Dec 18, 2026)","Still open on Dec 18, 2026 (1 = yes)",0.7959,66558,"Open requests are counted to Dec 18, 2026, so each has at least 352 days"
+"Days from submission to closing, as published","Still open on Dec 18, 2026 (1 = yes)",0.7959,66558,"Open requests are counted to Dec 18, 2026, so each has at least 352 days"
+Open more than 30 days (1 = yes),"Days from submission to closing, as published",0.7095,66558,"open_over_30 is calculated from days_to_close, which matches the published number"
+"Days from submission to closing (open: to Dec 18, 2026)",Open more than 30 days (1 = yes),0.7095,66558,open_over_30 is calculated from days_to_close
+Open more than 30 days (1 = yes),"Still open on Dec 18, 2026 (1 = yes)",0.4591,66558,"Every open request is past 30 days, because of the counting date"
+Latitude of the request,Longitude of the request,-0.3369,66556,
+Open more than 30 days (1 = yes),Duplicate of an earlier report (has a parent request) (1 = yes),0.2863,66558,
+Open more than 30 days (1 = yes),"Report channel is ""Crew/Self Generated"" (1 = yes)",-0.2858,66558,
+"Days from submission to closing (open: to Dec 18, 2026)",Duplicate of an earlier report (has a parent request) (1 = yes),0.2669,66558,
+"Days from submission to closing, as published",Duplicate of an earlier report (has a parent request) (1 = yes),0.2669,66558,
+"Days from submission to closing, as published","Report channel is ""Crew/Self Generated"" (1 = yes)",-0.2159,66558,
+"Days from submission to closing (open: to Dec 18, 2026)","Report channel is ""Crew/Self Generated"" (1 = yes)",-0.2159,66558,
+Longitude of the request,Open requests in the same community when submitted,-0.2140,66523,
+Duplicate of an earlier report (has a parent request) (1 = yes),"Still open on Dec 18, 2026 (1 = yes)",0.2065,66558,

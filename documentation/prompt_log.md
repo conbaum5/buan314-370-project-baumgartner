@@ -51,6 +51,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 45 | 2026-12-20 | "Fill in what you expect for every row in the thing" | Filled in "What I expect" for all 12 sub-questions; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
 | 46 | 2026-12-20 | See Prompt 46 below (exploration script) | Computed one summary table for each of the 12 sub-questions, with counts and small groups flagged; no interpretation or charts | scripts/08_explore.R, output/tables/eda_q01 to eda_q12 and eda_index.csv, documentation/prompt_log.md |
 | 47 | 2026-12-20 | "For each subquestion, write an interpretation. Give me three strongest alternative explanations for each pattern you find. Consider a third variable driving both, how rows came to be in the data, small groups, a few extreme values, and how the variable was measured. For each, name one check on my data that would tell the explanations apart." | Added an interpretation for each of the 12 sub-questions, each with three alternative explanations and a check; no checks run. Numbers rechecked afterwards: five descriptions corrected and an extreme-values explanation added to Q1 | documentation/eda_interpretation.md, documentation/prompt_log.md |
+| 48 | 2026-12-20 | "what do i put in these blanks" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 49 | 2026-12-20 | See Prompt 49 below (correlation matrix) | Added the correlation matrix, heat map, list of pairs at 0.2 or more and the comparison with Prompt 2.3 to the exploration script; wrote the coding of each 0/1 variable in the codebook | scripts/08_explore.R, scripts/06_codebook.R, documentation/codebook.md, output/tables/eda_correlation_*.csv (4 files), output/figures/eda_correlation_heatmap.png, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -278,4 +280,16 @@ Ask: Write the exploration script. For each sub-question it computes the summary
 Constraints: Numbers only; no interpretation and no charts yet. Show the count behind every mean, median and percentage. Flag any group with fewer than 30 rows. Use the variable labels from the codebook in the table headings.
 
 Verify: For two tables of my choosing, show me how to recompute one cell by filtering the processed data in a spreadsheet.
+```
+
+### Prompt 49
+
+```text
+Context: The processed data and codebook are complete. My numeric target is days_to_close (days from submission to closing, with open requests counted to Dec 18, 2026). My yes-or-no target is open_over_30, coded 1 for open more than 30 days and 0 otherwise.
+
+Ask: Add to the exploration script the correlation matrix of every numeric variable in the processed data, including my yes-or-no target and any other two-category variable coded 0 and 1. Save it in output/tables. Draw it as a heat map with the value printed in each cell and save that in output/figures. Then list the pairs with a correlation of 0.2 or more in absolute value, strongest first.
+
+Constraints: Use the codebook labels on the heat map and a color scale centered on zero, so positive and negative are told apart. Record in the codebook how each 0 and 1 variable is coded. State the number of rows used. No causal wording.
+
+Verify: Compare this matrix with the one from Prompt 2.3. List any correlation that changed by more than 0.05 after cleaning, and the cleaning step responsible.
 ```

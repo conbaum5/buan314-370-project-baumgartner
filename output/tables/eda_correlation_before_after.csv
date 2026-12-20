@@ -1,0 +1,7 @@
+Variable 1,Variable 2,Before cleaning (Prompt 2.3),n before,After cleaning,n after,Change,Changed by more than 0.05
+"Days from submission to closing (open: to Dec 18, 2026)",Open more than 30 days (1 = yes),0.7095,66562,0.7095,66558,-0.000004,No
+"Days from submission to closing (open: to Dec 18, 2026)",Latitude of the request,0.0958,66560,0.0958,66556,-0.000004,No
+"Days from submission to closing (open: to Dec 18, 2026)",Longitude of the request,-0.0862,66560,-0.0862,66556,-0.000001,No
+Open more than 30 days (1 = yes),Latitude of the request,0.0839,66560,0.0839,66556,-0.000006,No
+Open more than 30 days (1 = yes),Longitude of the request,-0.0845,66560,-0.0845,66556,0.000000,No
+Latitude of the request,Longitude of the request,-0.3369,66560,-0.3369,66556,0.000010,No

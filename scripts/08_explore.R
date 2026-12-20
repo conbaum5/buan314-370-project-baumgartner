@@ -1,9 +1,12 @@
 # 08_explore.R
 # Computes one summary table for each of the 12 sub-questions in
 # documentation/eda_plan.md and saves it in output/tables as eda_q01_... to
-# eda_q12_.... Numbers only: no interpretation and no charts.
+# eda_q12_.... Then computes the correlation matrix of the numeric variables,
+# draws it as a heat map in output/figures, lists the stronger pairs, and
+# compares it with the matrix from before cleaning. No interpretation.
 #
-# Reads: data/processed/get_it_done_clean.rds and documentation/codebook_labels.csv
+# Reads: data/processed/get_it_done_clean.rds, documentation/codebook_labels.csv
+#        and, for the comparison only, data/processed/get_it_done_combined.rds
 #
 # Rules followed:
 # - Every mean, median and percentage has the number of requests (n) beside it.
@@ -22,6 +25,7 @@ if (!file.exists("CLAUDE.md")) {
 }
 
 library(readr)
+library(ggplot2)
 
 in_path    <- file.path("data", "processed", "get_it_done_clean.rds")
 label_path <- file.path("documentation", "codebook_labels.csv")
@@ -189,4 +193,110 @@ names(t12) <- c(lab("community"), n_name, "Closed or referred after more than 30
 save_table(12, "community_still_open", t12, nrow(has_community), no_community)
 
 write_csv(index, file.path(out_dir, "eda_index.csv"))
-message("Saved eda_index.csv, the list of tables. No data was changed.")
+message("Saved eda_index.csv, the list of tables.")
+
+# ---- Correlation matrix ---------------------------------------------------
+# Every numeric column of the clean file, which includes every 0/1 column.
+# Left out: request IDs, dates, and categories (council district is a label,
+# not a quantity). Pearson correlations; each pair uses the rows where both
+# variables are present.
+first    <- c("days_to_close", "open_over_30")  # the two targets come first
+numeric  <- names(d)[vapply(d, is.numeric, TRUE)]
+vars     <- c(first, setdiff(numeric, first))
+two_only <- names(d)[vapply(d, function(x) length(unique(x[!is.na(x)])) == 2, TRUE)]
+flags    <- vars[vapply(d[vars], function(x) all(x %in% c(0, 1, NA)), TRUE)]
+if (!setequal(two_only, flags)) stop("A two-category variable is not coded 0 and 1: ", paste(setdiff(two_only, flags), collapse = ", "))
+constant <- vars[vapply(d[vars], function(x) var(x, na.rm = TRUE) == 0, TRUE)]
+if (length(constant)) stop("These variables never change, so they have no correlation: ", paste(constant, collapse = ", "))
+
+m <- as.matrix(d[vars])
+r <- cor(m, use = "pairwise.complete.obs")
+n <- crossprod(!is.na(m))  # rows behind each correlation
+
+save_matrix <- function(x, file) {
+  out <- data.frame(Variable = lab(vars), x, check.names = FALSE)
+  names(out)[-1] <- lab(vars)
+  write_csv(out, file.path(out_dir, file))
+}
+fixed <- function(x, digits) sub("^-(0\\.0+)$", "\\1", formatC(x, format = "f", digits = digits))  # no 1e-5 and no -0.00
+r_text <- r
+r_text[] <- fixed(r, 4)
+save_matrix(r_text, "eda_correlation_matrix.csv")
+save_matrix(n, "eda_correlation_n.csv")
+message("Correlation matrix: ", length(vars), " variables, ", format(nrow(d), big.mark = ","), " rows; rows per pair from ",
+        format(min(n), big.mark = ","), " to ", format(max(n), big.mark = ","))
+
+# ---- Heat map -------------------------------------------------------------
+# Wraps a label without splitting "(1 = yes)" over two lines
+wrap <- function(x, width) vapply(gsub("(1 = yes)", "(1_=_yes)", x, fixed = TRUE), function(s) {
+  gsub("_", " ", paste(strwrap(s, width), collapse = "\n"), fixed = TRUE)
+}, "", USE.NAMES = FALSE)
+cells  <- expand.grid(row = seq_along(vars), column = seq_along(vars))
+cells$r    <- r[cbind(cells$row, cells$column)]
+cells$text <- fixed(cells$r, 2)
+cells$ink  <- ifelse(abs(cells$r) > 0.75, "white", "#1a1a1a")
+heat <- ggplot(cells, aes(column, row, fill = r)) +
+  geom_tile(color = "white", linewidth = 0.8) +
+  geom_text(aes(label = text, color = ink), size = 3.9) +
+  scale_color_identity() +
+  scale_fill_gradient2(low = "#1f5fae", mid = "#efefef", high = "#c2302f", midpoint = 0, limits = c(-1, 1),
+                       breaks = c(-1, -0.5, 0, 0.5, 1), name = "Correlation") +
+  scale_x_continuous(breaks = seq_along(vars), labels = wrap(lab(vars), 16), position = "top", expand = c(0, 0)) +
+  scale_y_reverse(breaks = seq_along(vars), labels = wrap(lab(vars), 30), expand = c(0, 0)) +
+  labs(title = "Correlations between the numeric variables",
+       subtitle = paste0("n = ", format(nrow(d), big.mark = ","), " requests. Each pair uses the rows where both values are present (",
+                         format(min(n), big.mark = ","), " or more)."),
+       caption = "Pearson correlations. Pothole, graffiti and streetlight requests submitted to the City of San Diego in 2025.",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 12) +
+  theme(panel.grid = element_blank(), axis.text = element_text(color = "#333333"), axis.text.x.top = element_text(size = 9, vjust = 0, lineheight = 0.95),
+        axis.text.y = element_text(size = 10, lineheight = 0.95), plot.title = element_text(face = "bold", size = 16),
+        plot.title.position = "plot", plot.caption = element_text(color = "#555555", hjust = 0), plot.caption.position = "plot",
+        legend.key.height = unit(1.6, "cm"), plot.background = element_rect(fill = "white", color = NA))
+ggsave(file.path("output", "figures", "eda_correlation_heatmap.png"), heat, width = 14, height = 9.5, dpi = 200)
+
+# ---- Pairs of 0.2 or more in absolute value -------------------------------
+# Some pairs are linked by how the variables are defined, so they are marked
+linked <- list(c("days_to_close", "open_over_30", "open_over_30 is calculated from days_to_close"),
+               c("days_to_close", "days_to_close_published", "Two versions of the same number"),
+               c("open_over_30", "days_to_close_published", "open_over_30 is calculated from days_to_close, which matches the published number"),
+               c("days_to_close", "is_open", "Open requests are counted to Dec 18, 2026, so each has at least 352 days"),
+               c("days_to_close_published", "is_open", "Open requests are counted to Dec 18, 2026, so each has at least 352 days"),
+               c("open_over_30", "is_open", "Every open request is past 30 days, because of the counting date"),
+               c("was_referred", "is_open", "Both come from status, and a request has one status"))
+if (min(d$days_to_close[d$is_open == 1]) < 352) stop("An open request has fewer than 352 days. Update the note in this script.")
+at    <- which(upper.tri(r) & abs(r) >= 0.2, arr.ind = TRUE)
+pairs <- data.frame(a = vars[at[, 1]], b = vars[at[, 2]], r = r[at], n = n[at])
+pairs <- pairs[order(-abs(pairs$r)), ]
+pairs$note <- vapply(seq_len(nrow(pairs)), function(i) {
+  hit <- vapply(linked, function(k) setequal(k[1:2], c(pairs$a[i], pairs$b[i])), TRUE)
+  if (any(hit)) linked[[which(hit)]][3] else ""
+}, "")
+write_csv(data.frame(`Variable 1` = lab(pairs$a), `Variable 2` = lab(pairs$b), Correlation = fixed(pairs$r, 4),
+                     `n (requests)` = pairs$n, `Linked by definition` = pairs$note, check.names = FALSE),
+          file.path(out_dir, "eda_correlation_pairs.csv"), na = "")
+message("Pairs of 0.2 or more in absolute value: ", nrow(pairs), " of ", choose(length(vars), 2))
+
+# ---- Comparison with the matrix from before cleaning (Prompt 2.3) ---------
+# Prompt 2.3 used four variables on the 66,562 requests in scope before
+# cleaning, and saved nothing. It is rebuilt here from the combined file and
+# must match the values printed at the time.
+before <- as.data.frame(readRDS(file.path("data", "processed", "get_it_done_combined.rds")))
+before <- before[substr(before$date_requested, 1, 4) == "2025" & grepl("^(Pothole|Graffiti|Street Light)", before$service_name), ]
+old <- data.frame(days_to_close = as.numeric(before$case_age_days), latitude = as.numeric(before$lat), longitude = as.numeric(before$lng))
+old$open_over_30 <- as.integer(old$days_to_close > 30)
+compare <- data.frame(a = c("days_to_close", "days_to_close", "days_to_close", "open_over_30", "open_over_30", "latitude"),
+                      b = c("open_over_30", "latitude", "longitude", "latitude", "longitude", "longitude"),
+                      printed = c(0.7095, 0.0958, -0.0862, 0.0839, -0.0845, -0.3369))
+r_old <- cor(as.matrix(old), use = "pairwise.complete.obs")
+n_old <- crossprod(!is.na(as.matrix(old)))
+key   <- cbind(compare$a, compare$b)
+if (nrow(old) != 66562 || any(round(r_old[key], 4) != compare$printed)) stop("The rebuilt matrix does not match the one from Prompt 2.3.")
+change <- r[key] - r_old[key]
+write_csv(data.frame(`Variable 1` = lab(compare$a), `Variable 2` = lab(compare$b), `Before cleaning (Prompt 2.3)` = fixed(r_old[key], 4),
+                     `n before` = n_old[key], `After cleaning` = fixed(r[key], 4), `n after` = n[key], Change = fixed(change, 6),
+                     `Changed by more than 0.05` = ifelse(abs(change) > 0.05, "Yes", "No"), check.names = FALSE),
+          file.path(out_dir, "eda_correlation_before_after.csv"))
+message("Compared with Prompt 2.3: ", length(change), " pairs, ", sum(abs(change) > 0.05), " changed by more than 0.05; largest change ",
+        format(max(abs(change)), digits = 2, scientific = FALSE), "; not in Prompt 2.3: ", paste(setdiff(vars, names(old)), collapse = ", "))
+message("No data was changed.")
