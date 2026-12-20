@@ -1,0 +1,4 @@
+case,request_type,council_district,channel_group,backlog_same_type_at_submission,submit_month,predicted_days,predicted_probability_over_30,backlog_min_all,backlog_max_all,backlog_min_type,backlog_max_type,n_type_channel_district,n_type_month,n_all_four_categories,outside_range,impossible_prediction,few_similar
+1,Pothole,4,Mobile,100,March,2.3812,0.192816,0,2541,0,576,1294,3883,244,no,no,no
+2,Street Light Maintenance,5,Web,50,July,371.5085,0.828478,0,2541,0,2541,375,556,20,no,no,no
+3,Graffiti - Code Enforcement,8,Phone,75,October,95.4632,0.450658,0,2541,0,1073,8,575,0,no,no,FLAG: fewer than 30 similar requests

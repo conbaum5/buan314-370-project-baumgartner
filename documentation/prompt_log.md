@@ -100,6 +100,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 94 | 2026-12-20 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 95 | 2026-12-20 | See Prompt 95 below (linear regression of days to close) | Fitted an ordinary linear regression of days to close on the five chosen predictors with 66,504 rows, and saved the estimates, fit, equation, two figures and three worked examples; no interpretation | scripts/13_model_days.R, output/tables/model_days_estimates.csv and model_days_fit.csv, output/figures/fig_model_days_pred_vs_actual and fig_model_days_residuals (.png, .pdf), documentation/model_days.md, documentation/model_plan.md, documentation/prompt_log.md |
 | 96 | 2026-12-20 | See Prompt 96 below (linear probability model of open more than 30 days) | Fitted a linear probability model of open more than 30 days on the same five predictors and 66,504 rows, and saved the estimates, fit, equation, two-by-two table and figure; no interpretation | scripts/14_model_over30.R, scripts/06_codebook.R, output/tables/model_over30_estimates.csv and model_over30_fit.csv, output/figures/fig_model_over30_pred_by_actual (.png, .pdf), documentation/model_over30.md, documentation/codebook.md, documentation/model_plan.md, documentation/prompt_log.md |
+| 97 | 2026-12-20 | "what do i put for this" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 98 | 2026-12-20 | See Prompt 98 below (predictions for three cases) | Predicted days to close and the probability of more than 30 days for three cases, checked each against the range of the data, and worked out case 1 step by step; no interpretation | scripts/15_model_cases.R, output/tables/model_cases.csv, documentation/model_cases.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -458,4 +460,16 @@ Ask: In the modeling script, create the 0 and 1 target and record its coding in 
 Constraints: Linear regression only; no other kind of model. Do not trim, round or cap the predicted probabilities. Keep the cutoff at 0.5. The rules on rows and predictors are the same as for the numeric model.
 
 Verify: Show the share of yes rows in the data next to the average predicted probability. In a linear regression the two should be equal.
+```
+
+### Prompt 98
+
+```text
+Context: Both models are fitted. Three cases my decision-maker would ask about, each with a value for every predictor: [CASE 1]: a pothole reported by mobile app in District 4 in March, with a same-type backlog of 100 (the spring pothole surge). [CASE 2]: a streetlight reported on the web in District 5 in July, with a same-type backlog of 50 (the slowest type). [CASE 3]: a Code Enforcement graffiti request reported by phone in District 8 in October, with a same-type backlog of 75 (the slow graffiti service).
+
+Ask: Give the prediction from each model for each case in one table: the numeric target in its units, and the yes-or-no target as a probability. Save the table in output/tables.
+
+Constraints: Flag any case in which a predictor value lies outside the range seen in the data; that prediction reaches beyond the data. Do not adjust any prediction.
+
+Verify: For one case, show the arithmetic from the fitted equation.
 ```
