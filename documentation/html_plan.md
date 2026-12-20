@@ -4,7 +4,7 @@ The plan for the figures in the interactive report, `docs/index.html`. Nothing h
 
 | Figure | What it shows | Interaction | Reason | Status |
 |---|---|---|---|---|
-| 3 | Days to close by request type | To decide | To decide | To decide |
+| 3 | Days to close by request type | A button splits graffiti into its three services (Code Enforcement, Private, Public). Hovering over a box shows the request count, the median, the middle half, the share open more than 30 days and the share still open | Answers sub-question 3, "How do median days and the share over 30 days differ by request type?", within graffiti, which the static figure cannot. Also deals with problem 3.3 in `documentation/figure_review.md` | Chosen 2026-12-20, not built |
 | 8 | Slowest communities within each request type | A control ranks the communities by median days or by share open more than 30 days. Hovering over a dot shows the community, its median days, its request count and its share open more than 30 days | Answers sub-question 8, "Within each request type, which communities wait longest?", by either measure. The static figure shows only the ranking by median | Chosen 2026-12-20, not built |
 | 9 | Share open more than 30 days by month and request type | To decide | To decide | To decide |
 | 11 | Headline numbers by which requests are included | To decide | To decide | To decide |
@@ -13,5 +13,5 @@ The plan for the figures in the interactive report, `docs/index.html`. Nothing h
 
 ## Notes
 
-- The plotly trial of Figure 8 in the scratch folder is not used in the report. It was only for deciding on the interaction.
+- The plotly trials in the scratch folder are not used in the report. They are only for deciding on the interactions.
 - When Figure 8 is switched to the share, it picks a new top 10 for each request type from all communities with at least 30 requests of that type. Ties for 10th place are kept, as in the static figure.
