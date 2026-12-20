@@ -37,6 +37,26 @@ These expectations were written after the exploration, so they are not blind pre
 - **District 5 also has the most streetlights.** They are 30.4% of its usable requests (n = 2,452), against 16.5% in district 3 (n = 17,791). With request type in the model, its gap may shrink.
 - **All 12,076 crew-logged requests are graffiti,** so that result says nothing about potholes or streetlights.
 
+## Results that differed from what I expected: backlog and phone
+
+Added after fitting. The numbers are from the data. The possible reasons are ideas only, and none of them has been tested.
+
+### Same-type backlog
+
+- **Expected:** a larger backlog goes with more days and a higher chance of being open more than 30 days.
+- **Result:** each extra open request goes with 0.0236 fewer days, but a 0.0022 percentage point higher chance of being open more than 30 days, holding the other predictors fixed.
+- **What the data show:** streetlights have both the largest backlogs (average 704, n = 8,488, against 60 for potholes, n = 18,291) and the longest waits. The expectation came from a comparison that did not hold request type fixed (correlation with days 0.24, n = 66,523). Within streetlights alone, the correlation with days is -0.16 (n = 8,488), while it is positive for potholes and graffiti.
+- **Possible reasons, not tested:** a large backlog may mark busy periods when crews clear many requests together, so most close quickly while those left behind wait a long time. Very long waits may also pull on the days model more than on the yes/no model.
+- **A check that could be run:** compare the backlog estimate for each request type separately.
+
+### Phone requests
+
+- **Expected:** phone requests are slightly slower than mobile ones.
+- **Result:** phone goes with 18.6 fewer days and a chance of being open more than 30 days that is 5.4 percentage points lower than mobile, holding the other predictors fixed.
+- **What the data show:** phone has the higher plain average (105.6 days, n = 1,414, against 80.1 for mobile, n = 43,510), which is where the expectation came from. But 32.2% of phone requests are streetlights (455 of 1,414), against 12.8% of mobile ones (5,557 of 43,510). Among streetlights alone, phone averages 273.6 days (n = 455) and mobile 330.4 (n = 5,557).
+- **Possible reasons, not tested:** phone requests may be more urgent, or better described because the caller talks to a person. Mobile reports are easier to send, so they may include more low-priority or duplicate requests.
+- **A check that could be run:** compare the share of duplicate reports (`is_duplicate_report`) by channel within each request type.
+
 ## Rows used
 
 | | Requests |

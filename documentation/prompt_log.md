@@ -106,6 +106,12 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 100 | 2026-12-20 | "dont put it in the git hub just tell it to me here" | Gave the interpretation in chat and kept it out of GitHub | documentation/prompt_log.md |
 | 101 | 2026-12-20 | "delete the draft, and then condense that interpretation you just gave me into a smaller version, one thats much smaller" | Deleted the interpretation draft from the scratch folder; condensed interpretation given in chat only | documentation/prompt_log.md |
 | 102 | 2026-12-20 | See Prompt 102 below (check of the interpretation sentences) | Checked the owner's interpretation sentences in chat; no file saved (owner's earlier request) | documentation/prompt_log.md |
+| 103 | 2026-12-20 | Chose on a card: "Keep it, the log is word for word" (question: "Keep your interpretation sentences in the public prompt log?") | Prompt 102 stays as written | None |
+| 104 | 2026-12-20 | "Done?" | Question in the project's main chat; no files changed | None |
+| 105 | 2026-12-20 | See Prompt 105 below (modeling checkpoint) | Checkpoint discussed in the project's main chat; no files changed | None |
+| 106 | 2026-12-20 | "Good?" | Question in the project's main chat; no files changed | None |
+| 107 | 2026-12-20 | "does it say i there why backlog and phone came out differently than expected" | Question in the project's main chat; no files changed | None |
+| 108 | 2026-12-20 | "Can you mention that somewhere" | Added to the model plan what the data show about the backlog and phone results, and possible reasons marked as not tested | documentation/model_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -488,4 +494,17 @@ Ask: Check each of my sentences against the estimates. List every place where I 
 Constraints: List problems only. Do not rewrite my sentences.
 
 Verify: Quote the estimate each of my sentences depends on.
+```
+
+### Prompt 105
+
+```text
+Checkpoint
+
+* Both models are fitted by the modeling script, and their estimates, equations, fit measures and figures are saved.
+* Before fitting, you wrote the direction you expected for each slope, and you can explain any that came out the other way.
+* The predictions worked out from the equations match the script's.
+* For the yes-or-no model you have reported the share of predictions outside 0 to 1, and the share classified correctly next to the always-guess-the-majority share.
+* Three scenario predictions are saved, with any that reach beyond the data flagged.
+* The interpretation is in your words, speaks of association, and says that fit was measured on the rows used to fit.
 ```
