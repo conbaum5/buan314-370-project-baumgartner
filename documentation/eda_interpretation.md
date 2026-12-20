@@ -13,7 +13,7 @@ n = number of requests. ">30" = open more than 30 days (open requests counted to
 |---|---|---|
 | The tail is mostly streetlights, not slow service across the board | Third variable (request type) | Recompute the Q1 statistics for each repair_group, and for all requests without streetlights |
 | Many zeros are crew-logged records closed when they are created, not fast repairs | How rows came to be in the data | Share of 0-day closes with and without is_crew_reported |
-| "Closed" can mean referred or merged as a duplicate, so short times may be paperwork | How the variable was measured | Median days by status and by is_duplicate_report |
+| A few very long waits (e.g. streetlights open over a year) pull the mean up, so the mean overstates a typical wait | A few extreme values | Count requests over 365 days and their share of all days waited; recompute the mean without the top 1% of days_to_close |
 
 ## Q2. What share waited more than 30 days, and how many are still open?
 
@@ -33,13 +33,13 @@ n = number of requests. ">30" = open more than 30 days (open requests counted to
 
 | Alternative explanation | Kind | Check |
 |---|---|---|
-| Public graffiti looks fast because it holds the 12,076 crew-logged same-day records | Third variable (report channel) | Public graffiti median and share over 30 without crew-logged requests |
+| Public graffiti looks fast because it holds 12,073 of the 12,076 crew-logged records, 12,051 of which closed the same day | Third variable (report channel) | Public graffiti median and share over 30 without crew-logged requests |
 | Code Enforcement and private graffiti follow a notice process with waiting periods, so the clock measures a process, not crew speed | How the variable was measured | Histogram of days for those types: clustering at fixed day counts would point to a process |
 | Streetlight requests may be closed in batches, so close dates reflect paperwork cycles | How the variable was measured | Count streetlight closures per calendar date; spikes on a few dates point to batch closing |
 
 ## Q4. Community
 
-**Pattern:** slowest medians are in northern communities: Black Mountain Ranch 455.5 days (n = 144, 68.8% >30), Sabre Springs 186 (95, 58.9%), Carmel Valley 53 (407, 55.3%), plus several with fewer than 30 requests. Large central and southern communities sit at a median of 1 (e.g. Southeastern San Diego, n = 5,353, 15.9%).
+**Pattern:** slowest medians are in northern communities: Black Mountain Ranch 455.5 days (n = 144, 68.8% >30), Sabre Springs 186 (95, 58.9%), Carmel Valley 53 (407, 55.3%), plus several with fewer than 30 requests. Of the 11 communities with 2,000 or more requests, two sit at a median of 1 (Southeastern San Diego, n = 5,353, 15.9% >30; Mid-City: Eastern Area, n = 3,538, 15.1%); the rest range from 2 to 9 days (Downtown 5).
 **Interpretation:** on these numbers, outlying northern communities wait longest.
 
 | Alternative explanation | Kind | Check |
@@ -72,12 +72,12 @@ n = number of requests. ">30" = open more than 30 days (open requests counted to
 
 ## Q7. Month submitted
 
-**Pattern:** share over 30 highest for February (32.8%), March (33.8%) and December (34.7%); lowest July–August (about 21–23%). Each month has 4,126 to 8,382 requests.
+**Pattern:** share over 30 highest for February (32.8%), March (33.8%) and December (34.7%); lowest for August (20.8%) and April (21.6%). Each month has 4,126 to 8,382 requests.
 **Interpretation:** requests submitted in late winter and December wait longer.
 
 | Alternative explanation | Kind | Check |
 |---|---|---|
-| Pothole reports surge in February–March (1,997 and 3,890 vs. about 1,000 in other months) and those are often slow | Third variable (request type) | Month pattern within each type (Q9) |
+| Pothole reports surge in February–March (1,997 and 3,890 vs. 853 to 2,371 in other months, the 2,371 being April) and those are often slow | Third variable (request type) | Month pattern within each type (Q9) |
 | Higher volume creates backlogs | Third variable (workload) | backlog_at_submission by month, and share over 30 by backlog level within each type |
 | December holidays reduce staffing | Third variable (calendar) | Share over 30 by submit_week around late December |
 
@@ -127,8 +127,8 @@ n = number of requests. ">30" = open more than 30 days (open requests counted to
 
 ## Q12. Still open vs. closed late
 
-**Pattern:** in the slowest communities most over-30s are still open (Black Mountain Ranch 66.7% of 99; Carmel Valley 70.2% of 225; Balboa Park 82.1% of 257; Mission Beach 74.5% of 141), while in Downtown (25.2% of 2,758) and La Jolla (20.5% of 576) most were closed late.
-**Interpretation:** where waits are longest, much of the problem is requests that were never finished rather than requests finished late.
+**Pattern:** in several of the slowest communities most over-30s are still open (Black Mountain Ranch 66.7% of 99; Carmel Valley 70.2% of 225; Balboa Park 82.1% of 257; Mission Beach 74.5% of 141), but not in all of them (Tierrasanta 38.5% of 156; Miramar Ranch North 29.5% of 95; Scripps Miramar Ranch 26.9% of 171). In Downtown (25.2% of 2,758) and La Jolla (20.5% of 576) most were closed late.
+**Interpretation:** in some of the slowest areas, much of the problem is requests that were never finished rather than finished late; in others it is late closings.
 
 | Alternative explanation | Kind | Check |
 |---|---|---|
