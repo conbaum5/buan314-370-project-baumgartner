@@ -102,6 +102,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 96 | 2026-12-20 | See Prompt 96 below (linear probability model of open more than 30 days) | Fitted a linear probability model of open more than 30 days on the same five predictors and 66,504 rows, and saved the estimates, fit, equation, two-by-two table and figure; no interpretation | scripts/14_model_over30.R, scripts/06_codebook.R, output/tables/model_over30_estimates.csv and model_over30_fit.csv, output/figures/fig_model_over30_pred_by_actual (.png, .pdf), documentation/model_over30.md, documentation/codebook.md, documentation/model_plan.md, documentation/prompt_log.md |
 | 97 | 2026-12-20 | "what do i put for this" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 98 | 2026-12-20 | See Prompt 98 below (predictions for three cases) | Predicted days to close and the probability of more than 30 days for three cases, checked each against the range of the data, and worked out case 1 step by step; no interpretation | scripts/15_model_cases.R, output/tables/model_cases.csv, documentation/model_cases.md, documentation/prompt_log.md |
+| 99 | 2026-12-20 | "make an interpretation of the estimates for both models" | Interpretation given in chat only, not on GitHub (owner's request in Prompt 100); the models did not change | documentation/prompt_log.md |
+| 100 | 2026-12-20 | "dont put it in the git hub just tell it to me here" | Gave the interpretation in chat and kept it out of GitHub | documentation/prompt_log.md |
 
 ## Prompts as written
 
