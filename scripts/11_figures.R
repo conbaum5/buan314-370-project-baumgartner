@@ -7,6 +7,7 @@
 #         scripts/figure_style.R (look and colors)
 # Writes: output/figures/figNN_....png and .pdf, for these figures:
 #           3  days to close by request type (box plot)
+#           8  slowest communities for each request type (dot plot)
 #           9  share open more than 30 days by month and type (line chart)
 #         output/tables/figNN_summary.csv, the numbers behind each figure
 #
@@ -36,6 +37,13 @@ save_table <- function(x, name) {
   write_csv(x, file.path("output", "tables", paste0(name, "_summary.csv")))
   cat("\n", name, "\n", sep = "")
   print(x, row.names = FALSE)
+}
+# Community names are in capitals in the data. This changes only how they are
+# written on a figure.
+community_name <- function(x) {
+  x <- gsub("\\b([a-z])", "\\U\\1", tolower(x), perl = TRUE)
+  x <- sub(":", ": ", x, fixed = TRUE)
+  sub("Reserve Area-Not A Community Plan", "Reserve area (no community plan)", x, fixed = TRUE)
 }
 # n, median days and share over 30 days for one set of requests
 headline <- function(g) {
@@ -87,6 +95,51 @@ fig03 <- ggplot(d, aes(type, days_to_close)) +
   theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 10)),
                axis.text.x = element_text(size = 11, face = "bold"))
 save_figure(fig03, "fig03_days_to_close_by_type", width = 6.5, height = 5.8)
+
+# ---- Figure 8: slowest communities for each request type ------------------
+fig08_title <- "The slowest communities differ by request type: San Ysidro and La Jolla for potholes, Clairemont Mesa for graffiti, and Black Mountain Ranch for streetlights."
+
+located <- d[!is.na(d$community), ]
+groups  <- split(located, list(located$repair_group, located$community), drop = TRUE)
+fig08_all <- do.call(rbind, lapply(groups, function(g) {
+  data.frame(repair_group = g$repair_group[1], community = as.character(g$community[1]), headline(g))
+}))
+fig08_small <- fig08_all[fig08_all$n < 30, ]
+# The 10 highest medians in each type among groups of 30 or more, with any ties for 10th
+fig08_table <- do.call(rbind, lapply(split(fig08_all[fig08_all$n >= 30, ], ~repair_group), function(g) {
+  g <- g[order(-g$median_days, -g$over_30_percent), ]
+  g[g$median_days >= g$median_days[10], ]
+}))
+citywide <- tapply(d$days_to_close, d$repair_group, median)
+fig08_table$citywide_median <- as.numeric(citywide[as.character(fig08_table$repair_group)])
+save_table(fig08_table, "fig08")
+top <- function(type, k) fig08_table$community[fig08_table$repair_group == type][seq_len(k)]
+stopifnot(top("Pothole", 2) == c("SAN YSIDRO", "LA JOLLA"), top("Graffiti", 1) == "CLAIREMONT MESA",
+          top("Streetlight", 1) == "BLACK MOUNTAIN RANCH")
+
+fig08_table$row <- paste(fig08_table$repair_group, fig08_table$community, sep = "|")
+fig08_table$row <- factor(fig08_table$row, levels = rev(fig08_table$row))
+fig08_table$label_at <- fig08_table$median_days + 0.04 * ave(fig08_table$median_days, fig08_table$repair_group, FUN = max)
+panel_name <- function(type) paste0(type, " (citywide median: ", citywide[type], ifelse(citywide[type] == 1, " day)", " days)"))
+fig08 <- ggplot(fig08_table, aes(median_days, row)) +
+  geom_vline(aes(xintercept = citywide_median), linetype = "dashed", color = col_base[["text-secondary"]], linewidth = 0.4) +
+  geom_point(aes(size = n, color = repair_group)) +
+  geom_text(aes(x = label_at, label = median_days), hjust = 0, size = 3, color = col_base[["text"]]) +
+  facet_wrap(vars(repair_group), ncol = 1, scales = "free", labeller = as_labeller(panel_name)) +
+  scale_color_type(guide = "none") +
+  scale_size_area(max_size = 5.5, breaks = c(100, 1000, 4000), labels = comma, name = "Number of requests",
+                  guide = guide_legend(override.aes = list(color = col_base[["text-secondary"]]))) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0.02, 0.09))) +
+  scale_y_discrete(labels = function(x) community_name(sub(".*\\|", "", x)), expand = expansion(add = 0.8)) +
+  labs(title = wrap(fig08_title, 68), x = wrap(paste0(sub("Days", "Median days", label("days_to_close"), fixed = TRUE), ". Each panel has its own scale."), 54),
+       y = label("community"),
+       caption = wrap(caption_project(sum(fig08_table$n), paste0(
+         "Dashed lines mark the citywide median for each type. Shown are the 10 communities with the highest median for each type, plus ties for 10th. Left out of the ranking: ", nrow(fig08_small),
+         " community and type groups with fewer than 30 requests (", comma(sum(fig08_small$n)), " requests), and ",
+         comma(sum(is.na(d$community))), " requests with no community recorded.")), 108)) +
+  theme_report(legend.position = "top", legend.justification = "left", strip.text = element_text(face = "bold", size = 10, hjust = 0),
+               axis.text.y = element_text(size = 9), axis.title = element_text(size = 10), legend.title = element_text(size = 10))
+save_figure(fig08, "fig08_slowest_communities_by_type", width = 6.5, height = 8.6)
 
 # ---- Figure 9: share open more than 30 days by month and type -------------
 fig09_title <- "Potholes submitted in February and March were open more than 30 days 42% of the time, versus 2.1% or less from May to November; streetlights stayed above 79% all year."

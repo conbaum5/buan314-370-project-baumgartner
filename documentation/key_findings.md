@@ -32,7 +32,7 @@ _Each finding is written for San Diego's Chief Operating Officer (COO) and will 
 - **Small groups:** 35 of the 165 community and type groups have fewer than 30 requests and are left out of the ranking.
 - **Use for the COO:** a single ranking of communities would hide these differences. The rule that each council district gets at least one expedited request works by district, not community, so it needs its own district numbers.
 - **Source:** `output/tables/eda_q08_community_by_type.csv`
-- **Planned figure:** dot plot of community medians within each type, with groups under 30 hidden and noted
+- **Figure 8:** dot plot of the slowest community medians, one panel per type, groups under 30 left out and noted: `output/figures/fig08_slowest_communities_by_type.png`
 
 ## 4. In some slow communities most late requests are still open; in others most were closed late
 
