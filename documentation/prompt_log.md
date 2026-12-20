@@ -83,6 +83,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 77 | 2026-12-20 | "ok" (approved the Figure 9 trial) | Recorded the measure switch and hover for Figure 9 in the HTML report plan; made a quick interactive trial of Figure 11 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before Figure 12 | documentation/html_plan.md, documentation/prompt_log.md |
 | 78 | 2026-12-20 | "ok" (approved the Figure 11 trial) | Recorded the explorer for Figure 11 in the HTML report plan; made a quick interactive trial of Figure 12 in the scratch folder, which Git ignores; no project figure changed; waiting for approval before the heat map | documentation/html_plan.md, documentation/prompt_log.md |
 | 79 | 2026-12-20 | "ok" (approved the Figure 12 trial) | Recorded the hover and switch for Figure 12 in the HTML report plan; made a quick interactive trial of the correlation heat map in the scratch folder, which Git ignores; no project figure changed | documentation/html_plan.md, documentation/prompt_log.md |
+| 80 | 2026-12-20 | "what do i put for these" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 81 | 2026-12-20 | See Prompt 81 below (interactive plan for the HTML report) | Wrote the interactive plan with a row for every saved report figure and the explorer; recorded the heat map choice; nothing built | documentation/interactive_plan.md, documentation/html_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -381,4 +383,16 @@ Ask: Make a quick trial version with whatever interactive plotting library is fa
 Constraints: This is a trial, not a deliverable: save it in the scratch folder that Git ignores, and do not polish it. Tell me in two sentences what the interaction lets a reader learn that the static figure does not.
 
 Verify: Name one question from my exploration plan that the interaction answers faster than the static figure. If you cannot, say so.
+```
+
+### Prompt 81
+
+```text
+Context: My HTML report must show the same visualizations as my LaTeX report, each rebuilt in the page's own CSS and JavaScript. At least three must be interactive, and the page needs one explorer in which at least two controls change a chart and a summary number or table. My decision-maker is San Diego's Chief Operating Officer (COO). The interactions I found worth building are Figure 3, a button that splits graffiti into its three services; Figure 8, a switch to rank communities by median days or by share over 30 days; Figure 9, a switch between share over 30 days and number of requests; Figure 12, hover showing the request types in each segment plus a counts switch; the correlation heat map, hover explaining each pair plus a button to hide pairs linked by definition; and Figure 11 as the explorer, with a request-type menu and checkboxes to leave out referred, duplicate and crew-logged requests, updating both panels and a summary line. All interactive figures also show details on hover..
+
+Ask: Write a plan as a table in documentation/interactive_plan.md with one row for every figure in the report, plus the explorer: the sub-question it serves, whether it will be static or interactive in the page, what the reader can do, what changes on screen, and exactly which rows or summary tables of the processed data it needs. For the explorer, name the two controls, their starting values, and the summary that updates.
+
+Constraints: Plan only; build nothing. Each view may need at most about 5,000 data points; where the data are larger, propose a summary or a sample and say what is lost.
+
+Verify: For each interactive view, state the reason for the interaction in one sentence. Flag any view where the same thing could be shown as well without it. Confirm that no report figure is missing from the plan.
 ```

@@ -1,5 +1,7 @@
 # HTML report plan
 
+The full plan, with the data each view needs, is in `documentation/interactive_plan.md`. This page is the short record of which interactions were chosen and when.
+
 The plan for the figures in the interactive report, `docs/index.html`. Nothing has been built yet. Each figure is rebuilt in the page's own CSS and JavaScript, with no image files and no outside libraries.
 
 | Figure | What it shows | Interaction | Reason | Status |
@@ -9,7 +11,7 @@ The plan for the figures in the interactive report, `docs/index.html`. Nothing h
 | 9 | Share open more than 30 days by month and request type | A switch between the share open more than 30 days and the number of requests submitted, one at a time on the axis. Hovering over a point shows the type, the month, the share and the counts behind it. No clicking on a legend: the lines are named at their ends | Shows how many requests came in each month, which the static figure does not. Also deals with problem 9.1 in `documentation/figure_review.md` | Chosen 2026-12-20, not built |
 | 11 | Headline numbers by which requests are included | The report's explorer. A menu picks the request type (All, Pothole, Graffiti, Streetlight), and three checkboxes leave out referred, duplicate or crew-logged requests. Two panels (median days and share open more than 30 days) and a summary line with n update together. The crew-logged checkbox is grayed out for potholes and streetlights, because all 12,076 crew-logged requests are graffiti | Answers sub-question 11, "How much do referred, duplicate and crew-logged requests change the headline numbers?", for one request type and for any combination of the three groups, which the static figure cannot | Chosen 2026-12-20, not built |
 | 12 | Late requests still open or closed, by community | Hovering over a segment shows the community, still open or closed, the count, the share, and how many are potholes, graffiti and streetlights. A switch changes the bars between the share and the number of requests; the share is the starting view | Shows which request types are behind each segment and how much larger Downtown is, which the static figure does not show or shows only as small numbers. Also deals with problems 12.2 and 12.3 in `documentation/figure_review.md` | Chosen 2026-12-20, not built |
-| Heat map | Correlations between the numeric variables | To decide | To decide | To decide |
+| Heat map | Correlations between the numeric variables | Hovering over a cell shows both variables, the correlation and n, and explains any pair linked by definition. A button hides those pairs. Each pair is shown once | Deals with problems H.2 and H.4 in `documentation/figure_review.md` | Chosen 2026-12-20, not built |
 
 ## Notes
 
