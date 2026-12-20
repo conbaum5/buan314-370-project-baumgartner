@@ -37,6 +37,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 31 | 2026-12-19 | See Prompt 31 below (data audit) | Profiled all 25 columns and listed the problems found, with counts and examples; report only, no data changed | scripts/04_audit.R, scripts/functions_city_boundary.R, scripts/03_provenance_checks.R, documentation/data_audit.md, documentation/prompt_log.md |
 | 32 | 2026-12-19 | "What goes in these two" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 33 | 2026-12-19 | See Prompt 33 below (cleaning plan) | Proposed a 22-step cleaning plan with options, counts and a blank decision column; no step carried out | documentation/cleaning_plan.md, documentation/prompt_log.md |
+| 34 | 2026-12-19 | See Prompt 34 below (cleaning script) | Carried out the 22 approved cleaning steps: 865,037 rows to 66,558, every count as predicted | scripts/05_clean.R, documentation/cleaning_plan.md, documentation/wrangling_log.md, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -193,4 +194,16 @@ Ask: Propose a numbered cleaning plan as a table: the problem, the evidence, at 
 Constraints: Do not carry out any step. For missing or implausible values, always include the option of keeping the row and marking the value as missing, next to the option of dropping the row.
 
 Verify: Add a last column, "My decision," left blank for me to fill in.
+```
+
+### Prompt 34
+
+```text
+Continue with the cleaning plan, and carry through with whatever your recommendation is. fill out the my decision column with what your answer is.
+
+Ask: Write the cleaning script. It reads the raw file, applies only the steps I approved, in order, and writes the result to data/processed. After each step it reports rows before and after. Add one row per step to documentation/wrangling_log.md. Run it.
+
+Constraints: No step that is not in the approved plan. No silent changes: if a step affects a different number of rows than the plan predicted, stop and tell me.
+
+Verify: Show the accounting: rows in the raw file, minus rows removed at each step, equals rows in the processed file.
 ```
