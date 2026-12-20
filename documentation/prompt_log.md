@@ -48,6 +48,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 42 | 2026-12-19 | Chose on a card: "Fix the codebook range" (question: "How should we handle the 12 requests located outside the city?") | Changed the stated range of latitude and longitude to allow marked outside-city requests; no data changed, and validation now passes | scripts/06_codebook.R, scripts/07_validate.R, documentation/codebook.md, documentation/prompt_log.md |
 | 43 | 2026-12-19 | See Prompt 43 below (checkpoint) | Checkpoint in the project's main chat; no files changed | None |
 | 44 | 2026-12-19 | See Prompt 44 below (EDA plan) | Added a plan with 12 sub-questions, each tied to words in the problem statement; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
+| 45 | 2026-12-20 | "Fill in what you expect for every row in the thing" | Filled in "What I expect" for all 12 sub-questions; no analysis run | documentation/eda_plan.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
