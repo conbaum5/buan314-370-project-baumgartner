@@ -45,6 +45,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 39 | 2026-12-19 | "what do i need to do" | Question in the project's main chat; no files changed | None |
 | 40 | 2026-12-19 | "just do all of your recommendations" | Added Claude's suggested labels for the 15 created columns to the codebook | documentation/codebook_labels.csv, documentation/codebook.md, documentation/prompt_log.md |
 | 41 | 2026-12-19 | See Prompt 41 below (validation script) | Wrote and ran 33 checks: 30 passed, 2 failed (latitude and longitude, 12 requests outside the city) and 1 skipped (community) | scripts/07_validate.R, documentation/prompt_log.md |
+| 42 | 2026-12-19 | Chose on a card: "Fix the codebook range" (question: "How should we handle the 12 requests located outside the city?") | Changed the stated range of latitude and longitude to allow marked outside-city requests; no data changed, and validation now passes | scripts/06_codebook.R, scripts/07_validate.R, documentation/codebook.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

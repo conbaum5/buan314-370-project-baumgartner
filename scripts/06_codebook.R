@@ -20,6 +20,7 @@ if (!file.exists("CLAUDE.md")) {
 }
 
 library(readr)
+source(file.path("scripts", "functions_city_boundary.R"), local = TRUE)
 
 in_path    <- file.path("data", "processed", "get_it_done_clean.rds")
 dic_path   <- file.path("data", "raw", "get_it_done_requests_dictionary_datasd.csv")
@@ -44,6 +45,11 @@ end_2025  <- as.Date("2025-12-31")
 last_day  <- as.Date("2026-12-18")
 types5 <- c("Pothole", "Graffiti - Public", "Graffiti - Private", "Graffiti - Code Enforcement", "Street Light Maintenance")
 yes_no <- function(x) x %in% c(0, 1)
+# Worked out again from the coordinates, so a wrong or missing mark is caught
+has_location      <- !is.na(d$latitude) & !is.na(d$longitude)
+in_city_or_marked <- d$outside_city %in% 1
+in_city_or_marked[has_location] <- in_city_or_marked[has_location] |
+  inside_city(d$longitude[has_location], d$latitude[has_location])
 whole  <- function(x, lo, hi = Inf) x >= lo & x <= hi & x == round(x)
 row <- function(variable, dict, units, stated, ok, raw, how, notes = "") {
   list(variable = variable, dict = dict, units = units, stated = stated, ok = ok, raw = raw, how = how, notes = notes)
@@ -70,10 +76,10 @@ items <- list(
   row("status", "status", "None", "Closed, Referred, In Process, New (City's tips article; see `data_provenance.md`)",
       d$status %in% c("Closed", "Referred", "In Process", "New"),
       "status", "Text to category (step 19)", "The dictionary does not define each status"),
-  row("latitude", "lat", "Degrees", "Inside the City of San Diego boundary, tested together with longitude (plan step 11)",
-      d$outside_city == 0, "lat", "Renamed (step 18); text to number (step 19)", "Observed range is rounded to two decimals"),
-  row("longitude", "lng", "Degrees", "Inside the City of San Diego boundary, tested together with latitude (plan step 11)",
-      d$outside_city == 0, "lng", "Renamed (step 18); text to number (step 19)", "Observed range is rounded to two decimals"),
+  row("latitude", "lat", "Degrees", "Inside the City of San Diego boundary, or marked in `outside_city` (plan step 11; tested together with longitude)",
+      in_city_or_marked, "lat", "Renamed (step 18); text to number (step 19)", "Observed range is rounded to two decimals"),
+  row("longitude", "lng", "Degrees", "Inside the City of San Diego boundary, or marked in `outside_city` (plan step 11; tested together with latitude)",
+      in_city_or_marked, "lng", "Renamed (step 18); text to number (step 19)", "Observed range is rounded to two decimals"),
   row("council_district", "council_district", "None", "1 to 9 (City's dataset page; see `data_provenance.md`)",
       d$council_district %in% as.character(1:9),
       "council_district", "Text to category (step 19)", "A label, not a quantity"),

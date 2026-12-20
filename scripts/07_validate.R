@@ -89,10 +89,14 @@ dates_in <- function(s) as.Date(regmatches(s, gregexpr(ymd, s))[[1]])
 # if the stated range cannot be read
 outside_range <- function(v, s) {
   x <- d[[v]]
-  if (grepl("^Inside the City of San Diego boundary", s)) {
+  # The stated range was first "inside the boundary", which did not allow for the
+  # 12 outside requests that cleaning step 11 kept and marked. On 2026-12-19 the
+  # owner decided to correct the codebook range. An outside location that is not
+  # marked still fails.
+  if (grepl("^Inside the City of San Diego boundary, or marked in `outside_city`", s)) {
     has <- !is.na(d$latitude) & !is.na(d$longitude)
     bad <- rep(FALSE, nrow(d))
-    bad[has] <- !inside_city(d$longitude[has], d$latitude[has])
+    bad[has] <- !inside_city(d$longitude[has], d$latitude[has]) & !d$outside_city[has] %in% 1
     return(bad)
   }
   if (inherits(x, "POSIXct")) x <- as.Date(format(x, "%Y-%m-%d"))
