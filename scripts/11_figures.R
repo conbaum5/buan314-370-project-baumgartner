@@ -5,8 +5,10 @@
 # Reads:  data/processed/get_it_done_clean.rds
 #         documentation/codebook_labels.csv (axis labels)
 #         scripts/figure_style.R (look and colors)
-# Writes: output/figures/fig03_days_to_close_by_type.png and .pdf
-#         output/tables/fig03_summary.csv   the numbers behind Figure 3
+# Writes: output/figures/figNN_....png and .pdf, for these figures:
+#           3  days to close by request type (box plot)
+#           9  share open more than 30 days by month and type (line chart)
+#         output/tables/figNN_summary.csv, the numbers behind each figure
 #
 # Run from the project folder (the one that holds CLAUDE.md).
 
@@ -22,6 +24,24 @@ labels <- read_csv(file.path("documentation", "codebook_labels.csv"), show_col_t
 label  <- function(v) labels[[2]][match(v, labels[[1]])]  # a variable's label in the codebook
 comma  <- function(x) format(x, big.mark = ",", trim = TRUE)
 wrap   <- function(x, width) paste(strwrap(x, width), collapse = "\n")
+no_code <- function(x) sub(" (1 = yes)", "", x, fixed = TRUE)  # drops the 0/1 note from a label
+
+# Text sizes for a figure 6.5 inches wide
+theme_report <- function(...) {
+  theme_project(base_size = 11) +
+    theme(plot.title = element_text(size = 12, lineheight = 1.05, margin = margin(b = 8)), ...)
+}
+# Saves the table behind a figure and prints it
+save_table <- function(x, name) {
+  write_csv(x, file.path("output", "tables", paste0(name, "_summary.csv")))
+  cat("\n", name, "\n", sep = "")
+  print(x, row.names = FALSE)
+}
+# n, median days and share over 30 days for one set of requests
+headline <- function(g) {
+  data.frame(n = nrow(g), median_days = median(g$days_to_close), over_30_count = sum(g$open_over_30),
+             over_30_percent = round(100 * mean(g$open_over_30), 1))
+}
 
 # ---- Figure 3: days to close by request type ------------------------------
 fig03_title <- "Streetlight requests took a median of 370 days to close and 86% were open more than 30 days, compared with 5 days and 16% for potholes and 1 day and 19% for graffiti."
@@ -33,8 +53,7 @@ fig03_table <- do.call(rbind, lapply(split(d, d$repair_group), function(g) {
              over_30_percent = round(100 * mean(g$open_over_30), 1), still_open_count = sum(g$is_open))
 }))
 fig03_table <- fig03_table[order(-fig03_table$median_days), ]  # slowest type first
-write_csv(fig03_table, file.path("output", "tables", "fig03_summary.csv"))
-print(fig03_table, row.names = FALSE)
+save_table(fig03_table, "fig03")
 
 # Stop if the numbers typed in the title no longer match the data
 in_title <- fig03_table[match(c("Streetlight", "Pothole", "Graffiti"), fig03_table$repair_group), ]
@@ -65,8 +84,35 @@ fig03 <- ggplot(d, aes(type, days_to_close)) +
          "The vertical axis is the log of days + 1, so requests closed in 0 days can be shown.",
          "Boxes show the middle half of requests and the line is the median; whiskers reach up to 1.5 box lengths on this scale, and points are requests beyond them.",
          "Days for the", comma(sum(d$is_open)), "requests still open are counted to Dec 18, 2026.")), 108)) +
-  theme_project(base_size = 11) +
-  theme(plot.title = element_text(size = 12, lineheight = 1.05, margin = margin(b = 8)), panel.grid.major.x = element_blank(),
-        axis.title.y = element_text(size = 10, margin = margin(r = 10)),
-        axis.text.x = element_text(size = 11, face = "bold"))
+  theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 10)),
+               axis.text.x = element_text(size = 11, face = "bold"))
 save_figure(fig03, "fig03_days_to_close_by_type", width = 6.5, height = 5.8)
+
+# ---- Figure 9: share open more than 30 days by month and type -------------
+fig09_title <- "Potholes submitted in February and March were open more than 30 days 42% of the time, versus 2.1% or less from May to November; streetlights stayed above 79% all year."
+
+fig09_table <- do.call(rbind, lapply(split(d, list(d$submit_month, d$repair_group)), function(g) {
+  data.frame(repair_group = g$repair_group[1], submit_month = g$submit_month[1], headline(g))
+}))
+save_table(fig09_table, "fig09")
+fig09_table$share <- 100 * fig09_table$over_30_count / fig09_table$n
+pothole_share <- fig09_table$share[fig09_table$repair_group == "Pothole"]
+stopifnot(round(pothole_share[2:3]) == 42, round(pothole_share[5:11], 1) <= 2.1,
+          fig09_table$share[fig09_table$repair_group == "Streetlight"] > 79)
+
+fig09_peaks <- fig09_table[fig09_table$repair_group == "Pothole" & fig09_table$submit_month %in% c("February", "March"), ]
+fig09 <- ggplot(fig09_table, aes(submit_month, share, color = repair_group, group = repair_group)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.2) +
+  geom_text(data = fig09_table[fig09_table$submit_month == "December", ], aes(label = repair_group), hjust = 0, nudge_x = 0.25,
+            size = 3.7, fontface = "bold", color = col_base[["text"]]) +
+  geom_text(data = fig09_peaks, aes(label = sprintf("%.0f%%", share)), vjust = -0.9, size = 3.5, color = col_base[["text"]]) +
+  scale_color_type(guide = "none") +
+  scale_x_discrete(labels = function(x) substr(x, 1, 3), expand = expansion(add = c(0.4, 2.3))) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 25), labels = function(x) paste0(x, "%"), expand = expansion(mult = c(0.02, 0.02))) +
+  labs(title = wrap(fig09_title, 68), x = paste(label("submit_month"), "(2025)"),
+       y = paste(no_code(label("open_over_30")), "(% of requests)"),
+       caption = wrap(caption_project(nrow(d), paste0("Each point is one type in one month and stands for ", comma(min(fig09_table$n)), " to ",
+                                                      comma(max(fig09_table$n)), " requests.")), 108)) +
+  theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 8)))
+save_figure(fig09, "fig09_over_30_by_month_and_type", width = 6.5, height = 5)

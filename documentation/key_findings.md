@@ -23,7 +23,7 @@ _Each finding is written for San Diego's Chief Operating Officer (COO) and will 
 - **Other months:** January 2.0% (n = 976), April 5.7% (n = 2,371), December 14.4% (n = 1,332).
 - **Other types:** graffiti ranged from 14.4% to 25.6% by month, and streetlights from 79.2% to 92.0%.
 - **Source:** `output/tables/eda_q09_month_by_type.csv`
-- **Planned figure:** line chart of the share over 30 days by month, one line per type
+- **Figure 9:** line chart of the share over 30 days by month, one line per type: `output/figures/fig09_over_30_by_month_and_type.png`
 
 ## 3. Which communities are slowest depends on the type of request
 
