@@ -25,7 +25,7 @@ You need only R and RStudio to start.
 1. On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
 2. Get the raw data, shared privately with the instructor as `buan314_raw_data_2026-12-19.zip` _[link to come]_. Unzip it and move its four data files into the project's `data/raw/` folder. See [The data](#the-data) for why a new download from the City will not work.
 3. Open `buan314-370-project-baumgartner.Rproj` in RStudio.
-4. In the RStudio console, run `install.packages("renv")` and then `renv::restore()`, choosing to activate the project if it asks. This installs the exact package versions this project used, and is needed only once.
+4. In the RStudio console, run `install.packages("renv")` and then `renv::restore()`, choosing to activate the project if it asks. This installs the exact package versions this project used, and is needed only once. If renv later says the project is "out-of-sync", you can ignore it.
 5. Run `source("scripts/00_run_all.R")`. It reports each step as it finishes. The results are in `output/`.
 
 **Expected run time:** about 2 to 3 minutes. The last full run took 2 min 14 s on an Apple M1 Mac, with the data already in place.
