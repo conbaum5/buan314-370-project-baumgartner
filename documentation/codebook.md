@@ -2,7 +2,7 @@
 
 _Written by `scripts/06_codebook.R`. To change a label, edit `documentation/codebook_labels.csv` and run the script again._
 
-- **File described:** `data/processed/get_it_done_clean.rds`, 66,558 rows (one per request) and 27 columns.
+- **File described:** `data/processed/get_it_done_clean.rds`, 66,558 rows (one per request) and 28 columns.
 - **Computed from that file:** type, observed values and missing shares.
 - **Definitions:** quoted from the publisher's data dictionary, `data/raw/get_it_done_requests_dictionary_datasd.csv`. UNDOCUMENTED means the dictionary does not cover it.
 - **Stated ranges:** the dictionary lists no allowed values for any column, so each range names its source.
@@ -39,12 +39,13 @@ _Written by `scripts/06_codebook.R`. To change a label, edit `documentation/code
 | `submit_weekday` | Day of week submitted | UNDOCUMENTED (not in the dictionary) | Category | None | Monday to Sunday (plan step 20) | Monday (11,014); Tuesday (10,413); Wednesday (11,141); Thursday (10,586); Friday (10,324); Saturday (6,787); Sunday (6,293) | 0 (0.0%) | date_requested | Day of the week of `submit_date` (step 20) |  |
 | `submit_week` | Week submitted | UNDOCUMENTED (not in the dictionary) | Date | Date | Mondays from 2024-12-30 to 2025-12-29 (plan steps 1 and 20) | 2024-12-30 to 2025-12-29 | 0 (0.0%) | date_requested | The Monday that starts the week of `submit_date` (step 20) | The first and last weeks are partial |
 | `backlog_at_submission` | Open requests in the same community when submitted | UNDOCUMENTED (not in the dictionary) | Whole number | Requests | Whole number, 0 or more (script 05, step 21) | 0 to 3,268 | 35 (<0.1%) | date_requested, date_closed, comm_plan_code, comm_plan_name, service_name, service_request_id | Number of pothole, graffiti and streetlight requests in the same community submitted before the submission day and not yet closed when that day began (step 21) | Includes requests submitted before 2025 and duplicate reports. Missing when there is no community |
+| `backlog_same_type_at_submission` | Open requests of the same type in the same community when submitted | UNDOCUMENTED (not in the dictionary) | Whole number | Requests | Whole number, 0 or more (script 05, step 23) | 0 to 2,541 | 35 (<0.1%) | date_requested, date_closed, comm_plan_code, comm_plan_name, service_name, service_request_id | Same count as `backlog_at_submission`, but only requests in the same `repair_group` (step 23) | Never larger than `backlog_at_submission`. Includes requests submitted before 2025 and duplicate reports. Missing when there is no community |
 
 ## Checks
 
-- **Rows and columns:** 27 codebook rows, 27 columns in the clean file.
+- **Rows and columns:** 28 codebook rows, 28 columns in the clean file.
 - **Labels still UNDOCUMENTED:** 0.
-- **Ranges:** 26 variables checked; 0 have values outside the stated range. Missing values are not counted as outside. Not checked, because no range is stated: `community`.
+- **Ranges:** 27 variables checked; 0 have values outside the stated range. Missing values are not counted as outside. Not checked, because no range is stated: `community`.
 
 **Does not match its definition:** the dictionary defines `case_age_days` as the days between submission and closure, but 4,807 open requests also have a value in `days_to_close_published`.
 

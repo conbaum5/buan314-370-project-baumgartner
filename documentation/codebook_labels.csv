@@ -26,3 +26,4 @@ submit_month,Month submitted
 submit_weekday,Day of week submitted
 submit_week,Week submitted
 backlog_at_submission,Open requests in the same community when submitted
+backlog_same_type_at_submission,Open requests of the same type in the same community when submitted

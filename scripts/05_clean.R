@@ -28,6 +28,7 @@
 # 20 A  add the new columns
 # 21 B  add the backlog in the request's own community
 # 22 B  the models use every row, open requests included (no extra file)
+# 23    add the backlog of the same type in the same community (approved 2026-12-20)
 #
 # Every step is compared with the count the plan predicted. If any count is
 # different, the script stops and saves nothing.
@@ -225,15 +226,20 @@ past_out[is.na(past_out)] <- as.Date("9999-12-31")           # still open
 ok        <- past_out >= past_in                             # leaves out closed-before-submitted rows
 code      <- combined$comm_plan_code[match(d$community, combined$comm_plan_name)]
 day       <- as.integer(d$submit_date)
-d$backlog_at_submission <- NA_integer_
-for (k in unique(code[!is.na(code)])) {
-  mine <- which(code == k)
-  p    <- ok & past$comm_plan_code == k
-  came <- sort(as.integer(past_in[p]))
-  left <- sort(as.integer(past_out[p]))
-  d$backlog_at_submission[mine] <- findInterval(day[mine] - 1L, came) - findInterval(day[mine] - 1L, left)
+# mine_group and past_group say which earlier requests count for each request
+count_open <- function(mine_group, past_group) {
+  out <- rep(NA_integer_, length(mine_group))
+  for (k in unique(mine_group[!is.na(mine_group)])) {
+    mine <- which(mine_group == k)
+    p    <- ok & past_group == k
+    came <- sort(as.integer(past_in[p]))
+    left <- sort(as.integer(past_out[p]))
+    out[mine] <- findInterval(day[mine] - 1L, came) - findInterval(day[mine] - 1L, left)
+  }
+  if (any(out < 0, na.rm = TRUE)) stop("A backlog is below zero. Nothing was saved.")
+  out
 }
-if (any(d$backlog_at_submission < 0, na.rm = TRUE)) stop("A backlog is below zero. Nothing was saved.")
+d$backlog_at_submission <- count_open(code, past$comm_plan_code)
 same_rows(21, c("values filled" = sum(!is.na(d$backlog_at_submission)), "missing" = sum(is.na(d$backlog_at_submission))),
           c("values filled" = 66523, "missing" = 35))
 
@@ -242,10 +248,19 @@ same_rows(21, c("values filled" = sum(!is.na(d$backlog_at_submission)), "missing
 same_rows(22, c("rows for the models" = nrow(d), "open requests among them" = sum(d$is_open)),
           c("rows for the models" = 66558, "open requests among them" = 4807))
 
+# ---- 23. Backlog of the same type in the same community --------------------
+# Counted exactly as in step 21, but only requests in the same repair_group
+past_type <- ifelse(past$service_name == "Pothole", "Pothole",
+                    ifelse(past$service_name == "Street Light Maintenance", "Streetlight", "Graffiti"))
+d$backlog_same_type_at_submission <- count_open(ifelse(is.na(code), NA, paste(code, d$repair_group)), paste(past$comm_plan_code, past_type))
+same_rows(23, c("values filled" = sum(!is.na(d$backlog_same_type_at_submission)), "missing" = sum(is.na(d$backlog_same_type_at_submission)),
+                "larger than the step 21 backlog" = sum(d$backlog_same_type_at_submission > d$backlog_at_submission, na.rm = TRUE)),
+          c("values filled" = 66523, "missing" = 35, "larger than the step 21 backlog" = 0))
+
 # ---- Final checks, then save ----------------------------------------------
 rownames(d) <- NULL
 accounted <- nrow(combined) - sum(removed_log) == nrow(d)
-if (!accounted || nrow(d) != 66558 || ncol(d) != 27 || anyDuplicated(d$request_id) ||
+if (!accounted || nrow(d) != 66558 || ncol(d) != 28 || anyDuplicated(d$request_id) ||
     any(c("street_address", "public_description") %in% names(d))) {
   stop("The final checks failed. Nothing was saved.")
 }

@@ -253,7 +253,7 @@ heat <- ggplot(cells, aes(column, row, fill = r)) +
         axis.text.y = element_text(size = 10, lineheight = 0.95), plot.title = element_text(face = "bold", size = 16),
         plot.title.position = "plot", plot.caption = element_text(color = "#555555", hjust = 0), plot.caption.position = "plot",
         legend.key.height = unit(1.6, "cm"), plot.background = element_rect(fill = "white", color = NA))
-ggsave(file.path("output", "figures", "eda_correlation_heatmap.png"), heat, width = 14, height = 9.5, dpi = 200)
+ggsave(file.path("output", "figures", "eda_correlation_heatmap.png"), heat, width = 15, height = 10, dpi = 200)
 
 # ---- Pairs of 0.2 or more in absolute value -------------------------------
 # Some pairs are linked by how the variables are defined, so they are marked
@@ -263,6 +263,7 @@ linked <- list(c("days_to_close", "open_over_30", "open_over_30 is calculated fr
                c("days_to_close", "is_open", "Open requests are counted to Dec 18, 2026, so each has at least 352 days"),
                c("days_to_close_published", "is_open", "Open requests are counted to Dec 18, 2026, so each has at least 352 days"),
                c("open_over_30", "is_open", "Every open request is past 30 days, because of the counting date"),
+               c("backlog_at_submission", "backlog_same_type_at_submission", "The backlog of all types includes the backlog of the same type"),
                c("was_referred", "is_open", "Both come from status, and a request has one status"))
 if (min(d$days_to_close[d$is_open == 1]) < 352) stop("An open request has fewer than 352 days. Update the note in this script.")
 at    <- which(upper.tri(r) & abs(r) >= 0.2, arr.ind = TRUE)

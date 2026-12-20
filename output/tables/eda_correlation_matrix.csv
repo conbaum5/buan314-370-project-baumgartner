@@ -1,12 +1,13 @@
-Variable,"Days from submission to closing (open: to Dec 18, 2026)",Open more than 30 days (1 = yes),"Days from submission to closing, as published",Latitude of the request,Longitude of the request,"Status is ""Referred"" (1 = yes)",Duplicate of an earlier report (has a parent request) (1 = yes),Location outside city limits (1 = yes),"Report channel is ""Crew/Self Generated"" (1 = yes)","Still open on Dec 18, 2026 (1 = yes)",Open requests in the same community when submitted
-"Days from submission to closing (open: to Dec 18, 2026)",1.0000,0.7095,1.0000,0.0958,-0.0862,-0.1246,0.2669,0.0064,-0.2159,0.7959,0.0899
-Open more than 30 days (1 = yes),0.7095,1.0000,0.7095,0.0839,-0.0845,-0.1465,0.2863,0.0070,-0.2858,0.4591,0.1076
-"Days from submission to closing, as published",1.0000,0.7095,1.0000,0.0958,-0.0862,-0.1246,0.2669,0.0064,-0.2159,0.7959,0.0899
-Latitude of the request,0.0958,0.0839,0.0958,1.0000,-0.3369,-0.0430,0.1247,0.0051,-0.1928,0.0799,-0.1927
-Longitude of the request,-0.0862,-0.0845,-0.0862,-0.3369,1.0000,-0.0010,-0.0584,0.0009,0.0531,-0.0818,-0.2140
-"Status is ""Referred"" (1 = yes)",-0.1246,-0.1465,-0.1246,-0.0430,-0.0010,1.0000,-0.1069,-0.0013,-0.1692,-0.1002,0.0175
-Duplicate of an earlier report (has a parent request) (1 = yes),0.2669,0.2863,0.2669,0.1247,-0.0584,-0.1069,1.0000,0.0008,-0.1934,0.2065,-0.0147
-Location outside city limits (1 = yes),0.0064,0.0070,0.0064,0.0051,0.0009,-0.0013,0.0008,1.0000,-0.0063,0.0049,-0.0028
-"Report channel is ""Crew/Self Generated"" (1 = yes)",-0.2159,-0.2858,-0.2159,-0.1928,0.0531,-0.1692,-0.1934,-0.0063,1.0000,-0.1314,0.0765
-"Still open on Dec 18, 2026 (1 = yes)",0.7959,0.4591,0.7959,0.0799,-0.0818,-0.1002,0.2065,0.0049,-0.1314,1.0000,0.0119
-Open requests in the same community when submitted,0.0899,0.1076,0.0899,-0.1927,-0.2140,0.0175,-0.0147,-0.0028,0.0765,0.0119,1.0000
+Variable,"Days from submission to closing (open: to Dec 18, 2026)",Open more than 30 days (1 = yes),"Days from submission to closing, as published",Latitude of the request,Longitude of the request,"Status is ""Referred"" (1 = yes)",Duplicate of an earlier report (has a parent request) (1 = yes),Location outside city limits (1 = yes),"Report channel is ""Crew/Self Generated"" (1 = yes)","Still open on Dec 18, 2026 (1 = yes)",Open requests in the same community when submitted,Open requests of the same type in the same community when submitted
+"Days from submission to closing (open: to Dec 18, 2026)",1.0000,0.7095,1.0000,0.0958,-0.0862,-0.1246,0.2669,0.0064,-0.2159,0.7959,0.0899,0.2378
+Open more than 30 days (1 = yes),0.7095,1.0000,0.7095,0.0839,-0.0845,-0.1465,0.2863,0.0070,-0.2858,0.4591,0.1076,0.2508
+"Days from submission to closing, as published",1.0000,0.7095,1.0000,0.0958,-0.0862,-0.1246,0.2669,0.0064,-0.2159,0.7959,0.0899,0.2378
+Latitude of the request,0.0958,0.0839,0.0958,1.0000,-0.3369,-0.0430,0.1247,0.0051,-0.1928,0.0799,-0.1927,-0.1616
+Longitude of the request,-0.0862,-0.0845,-0.0862,-0.3369,1.0000,-0.0010,-0.0584,0.0009,0.0531,-0.0818,-0.2140,-0.0920
+"Status is ""Referred"" (1 = yes)",-0.1246,-0.1465,-0.1246,-0.0430,-0.0010,1.0000,-0.1069,-0.0013,-0.1692,-0.1002,0.0175,-0.0007
+Duplicate of an earlier report (has a parent request) (1 = yes),0.2669,0.2863,0.2669,0.1247,-0.0584,-0.1069,1.0000,0.0008,-0.1934,0.2065,-0.0147,0.0683
+Location outside city limits (1 = yes),0.0064,0.0070,0.0064,0.0051,0.0009,-0.0013,0.0008,1.0000,-0.0063,0.0049,-0.0028,-0.0027
+"Report channel is ""Crew/Self Generated"" (1 = yes)",-0.2159,-0.2858,-0.2159,-0.1928,0.0531,-0.1692,-0.1934,-0.0063,1.0000,-0.1314,0.0765,0.0049
+"Still open on Dec 18, 2026 (1 = yes)",0.7959,0.4591,0.7959,0.0799,-0.0818,-0.1002,0.2065,0.0049,-0.1314,1.0000,0.0119,0.1329
+Open requests in the same community when submitted,0.0899,0.1076,0.0899,-0.1927,-0.2140,0.0175,-0.0147,-0.0028,0.0765,0.0119,1.0000,0.7134
+Open requests of the same type in the same community when submitted,0.2378,0.2508,0.2378,-0.1616,-0.0920,-0.0007,0.0683,-0.0027,0.0049,0.1329,0.7134,1.0000

@@ -126,7 +126,11 @@ items <- list(
   row("backlog_at_submission", NA, "Requests", "Whole number, 0 or more (script 05, step 21)", whole(d$backlog_at_submission, 0),
       "date_requested, date_closed, comm_plan_code, comm_plan_name, service_name, service_request_id",
       "Number of pothole, graffiti and streetlight requests in the same community submitted before the submission day and not yet closed when that day began (step 21)",
-      "Includes requests submitted before 2025 and duplicate reports. Missing when there is no community")
+      "Includes requests submitted before 2025 and duplicate reports. Missing when there is no community"),
+  row("backlog_same_type_at_submission", NA, "Requests", "Whole number, 0 or more (script 05, step 23)", whole(d$backlog_same_type_at_submission, 0),
+      "date_requested, date_closed, comm_plan_code, comm_plan_name, service_name, service_request_id",
+      "Same count as `backlog_at_submission`, but only requests in the same `repair_group` (step 23)",
+      "Never larger than `backlog_at_submission`. Includes requests submitted before 2025 and duplicate reports. Missing when there is no community")
 )
 
 # ---- One row per column, or stop ------------------------------------------

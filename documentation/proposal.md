@@ -38,7 +38,7 @@ Data source: City of San Diego, Get It Done (data.sandiego.gov/datasets/get-it-d
 | Granularity | Pass | One row is one request; only 4 repeated IDs among 66,562 rows | |
 | Size | Pass | 66,562 rows in scope, against a 500-row minimum | |
 | Variable mix | Pass | Three numeric variables (days, latitude, longitude) plus many categorical ones; "open more than 30 days" gives a yes/no variable | |
-| Correlation | Pass | After 0/1 columns and a backlog predictor: is streetlight 0.65 with days and 0.51 with open over 30; backlog 0.24 and 0.25 | Most of the signal is request type; leave one type column out of each regression |
+| Correlation | Pass | After 0/1 columns and a backlog predictor: is streetlight 0.65 with days and 0.51 with open over 30; backlog of the same type in the same community (`backlog_same_type_at_submission`) 0.24 and 0.25 | Most of the signal is request type; leave one type column out of each regression |
 | Documentation | Concern | All 23 columns defined, but "possible_values" is blank for every one; channel values such as "Crew/Self Generated" (closes same day) are undocumented | Ask pandatech@sandiego.gov what the channel values mean |
 | Provenance | Pass | Published by the City department that runs the portal | |
 | Privacy and ethics | Concern | 397 descriptions contain what looks like a phone number and 25 an email address; 65,726 rows have a street address | Leave public_description and street_address out of charts, the web page and shared files |
