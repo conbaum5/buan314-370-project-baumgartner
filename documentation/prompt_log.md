@@ -68,6 +68,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 62 | 2026-12-20 | "wait me to approve after you finish this next one to move onto the next one" | Stopped after Figure 9 | documentation/prompt_log.md |
 | 63 | 2026-12-20 | "good work, onto the next" | Drew Figure 8, a dot plot of the slowest communities for each request type, with its summary table | scripts/11_figures.R, output/figures/fig08_slowest_communities_by_type (.png, .pdf), output/tables/fig08_summary.csv, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 | 64 | 2026-12-20 | "good continue" | Drew Figure 12, stacked bars of late requests still open or closed in the nine slowest communities, with its summary table | scripts/11_figures.R, output/figures/fig12_late_requests_still_open (.png, .pdf), output/tables/fig12_summary.csv, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
+| 65 | 2026-12-20 | "wait hang on, are we doing the data from 2025 or 2026?" | Question in the project's main chat; no files changed | None |
+| 66 | 2026-12-20 | "got it. continue to the next one" | Drew Figure 11, bars of the share open more than 30 days with and without referred, duplicate and crew-logged requests, with its summary table; added one neutral bar color to the style | scripts/11_figures.R, scripts/figure_style.R, output/figures/fig11_headline_by_records_included (.png, .pdf), output/tables/fig11_summary.csv, output/figures/palette.json, docs/palette.css, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 
 ## Prompts as written
 

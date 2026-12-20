@@ -1,0 +1,6 @@
+requests_included,n,median_days,over_30_count,over_30_percent
+All requests,66558,3,17950,27
+Without referred,58948,5,17275,29.3
+Without duplicates,56945,2,12385,21.7
+Without crew-logged,54482,7,17947,32.9
+Without all three,37562,7,11842,31.5

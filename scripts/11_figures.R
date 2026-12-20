@@ -9,6 +9,7 @@
 #           3  days to close by request type (box plot)
 #           8  slowest communities for each request type (dot plot)
 #           9  share open more than 30 days by month and type (line chart)
+#          11  headline numbers with and without some records (bar chart)
 #          12  late requests still open or closed, by community (stacked bars)
 #         output/tables/figNN_summary.csv, the numbers behind each figure
 #
@@ -170,6 +171,30 @@ fig09 <- ggplot(fig09_table, aes(submit_month, share, color = repair_group, grou
                                                       comma(max(fig09_table$n)), " requests.")), 108)) +
   theme_report(panel.grid.major.x = element_blank(), axis.title.y = element_text(size = 10, margin = margin(r = 8)))
 save_figure(fig09, "fig09_over_30_by_month_and_type", width = 6.5, height = 5)
+
+# ---- Figure 11: headline numbers with and without some records ------------
+fig11_title <- "Leaving out referred, duplicate and crew-logged requests raises the median from 3 to 7 days and the share open more than 30 days from 27.0% to 31.5%."
+
+sets <- list("All requests" = rep(TRUE, nrow(d)), "Without referred" = d$was_referred == 0,
+             "Without duplicates" = d$is_duplicate_report == 0, "Without crew-logged" = d$is_crew_reported == 0)
+sets[["Without all three"]] <- Reduce(`&`, sets)
+fig11_table <- do.call(rbind, lapply(names(sets), function(s) data.frame(requests_included = s, headline(d[sets[[s]], ]))))
+save_table(fig11_table, "fig11")
+stopifnot(fig11_table$median_days[c(1, 5)] == c(3, 7), fig11_table$over_30_percent[c(1, 5)] == c(27.0, 31.5))
+
+fig11_table$set   <- factor(fig11_table$requests_included, levels = rev(names(sets)))
+fig11_table$share <- 100 * fig11_table$over_30_count / fig11_table$n
+fig11 <- ggplot(fig11_table, aes(share, set)) +
+  geom_col(width = 0.68, fill = col_base[["neutral-bar"]]) +
+  geom_text(aes(x = 0.6, label = paste0("Median ", median_days, " days, n = ", comma(n))), hjust = 0, size = 3.3, color = col_base[["background"]]) +
+  geom_label(aes(x = share + 0.3, label = sprintf("%.1f%%", share)), hjust = 0, size = 3.7, fontface = "bold", color = col_base[["text"]],
+             fill = col_base[["background"]], linewidth = 0, label.padding = unit(1.5, "pt")) +
+  scale_x_continuous(limits = c(0, 38), breaks = seq(0, 30, 10), labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
+  labs(title = wrap(fig11_title, 68), x = paste(no_code(label("open_over_30")), "(% of requests)"), y = "Requests included",
+       caption = wrap(caption_project(nrow(d), "The top bar uses all of them; the bars below leave some out, and each bar shows its own n."), 108)) +
+  theme_report(panel.grid.major.y = element_blank(), axis.title = element_text(size = 10),
+               axis.title.y = element_text(size = 10, margin = margin(r = 10)))
+save_figure(fig11, "fig11_headline_by_records_included", width = 6.5, height = 4.4)
 
 # ---- Figure 12: late requests still open or closed, by community ----------
 fig12_title <- "In five of the nine slowest communities, most requests open more than 30 days are still open; in the other four, most were closed late."
