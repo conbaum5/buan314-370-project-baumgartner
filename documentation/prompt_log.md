@@ -105,6 +105,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 99 | 2026-12-20 | "make an interpretation of the estimates for both models" | Interpretation given in chat only, not on GitHub (owner's request in Prompt 100); the models did not change | documentation/prompt_log.md |
 | 100 | 2026-12-20 | "dont put it in the git hub just tell it to me here" | Gave the interpretation in chat and kept it out of GitHub | documentation/prompt_log.md |
 | 101 | 2026-12-20 | "delete the draft, and then condense that interpretation you just gave me into a smaller version, one thats much smaller" | Deleted the interpretation draft from the scratch folder; condensed interpretation given in chat only | documentation/prompt_log.md |
+| 102 | 2026-12-20 | See Prompt 102 below (check of the interpretation sentences) | Checked the owner's interpretation sentences in chat; no file saved (owner's earlier request) | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -475,4 +476,16 @@ Ask: Give the prediction from each model for each case in one table: the numeric
 Constraints: Flag any case in which a predictor value lies outside the range seen in the data; that prediction reaches beyond the data. Do not adjust any prediction.
 
 Verify: For one case, show the arithmetic from the fitted equation.
+```
+
+### Prompt 102
+
+```text
+Context: The estimates for both models are in output/tables. Here is what my interpretation of the data is, given some of your help: Holding the other predictors fixed, request type matters most. Compared with potholes, streetlights take about 335 more days and are 71 points more likely to be open over 30 days, and Code Enforcement graffiti takes about 128 more days and is 43 points more likely. District, channel, backlog and month make much smaller differences, at most a few weeks or a few points each. Together the predictors explain about half the variation in both models. These are associations, not causes, and the fit doesn't show how well the models would predict new requests.
+
+Ask: Check each of my sentences against the estimates. List every place where I state a slope in the wrong units, read a percentage-point change as a percent change, forget "holding the other predictors fixed," treat an association as a cause, or claim the model will predict new cases as well as it fits these.
+
+Constraints: List problems only. Do not rewrite my sentences.
+
+Verify: Quote the estimate each of my sentences depends on.
 ```
