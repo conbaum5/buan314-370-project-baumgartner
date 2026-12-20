@@ -31,6 +31,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 25 | 2026-12-19 | "so all these things are done?" (sent with a screenshot of the Part 4 checkpoint) | Question in the project's main chat; no files changed | None |
 | 26 | 2026-12-19 | "lets deal with the rest of the unverified ones" | Proposed an answer for each of the 5 items still open; see row 27 | None |
 | 27 | 2026-12-19 | "approve" (approving the 5 proposed answers) | Recorded the 5 answers as the owner's decisions, so no item is left UNVERIFIED; added `case_origin` to the codebook | documentation/data_provenance.md, documentation/codebook.md, documentation/prompt_log.md |
+| 28 | 2026-12-19 | "sure if it gets rid of it being open" (approving a README note about the raw data) | Added the README sections on data versions and how to run the project; the download script now says when a new download differs from the recorded version | README.md, scripts/01_download_data.R, documentation/prompt_log.md |
 
 ## Prompts as written
 

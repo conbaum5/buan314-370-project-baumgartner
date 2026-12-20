@@ -104,6 +104,15 @@ for (i in seq_len(nrow(files))) {
   unlink(tmp)
   files$downloaded[i] <- format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")
   files$action[i]     <- "downloaded"
+  if (nrow(rec) == 1) {
+    if (identical(rec$md5, unname(tools::md5sum(dest)))) {
+      message("  Same file as the version recorded in ", provenance_path, ".")
+    } else {
+      files$action[i] <- "downloaded; DIFFERENT from the recorded version"
+      message("  NOTE: ", files$file[i], " is DIFFERENT from the version this project recorded ",
+              "(downloaded ", rec$downloaded, ", MD5 ", rec$md5, "). Results may differ.")
+    }
+  }
 }
 
 # ---- Size, checksum, rows and columns -------------------------------------
