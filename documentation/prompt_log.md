@@ -71,6 +71,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 65 | 2026-12-20 | "wait hang on, are we doing the data from 2025 or 2026?" | Question in the project's main chat; no files changed | None |
 | 66 | 2026-12-20 | "got it. continue to the next one" | Drew Figure 11, bars of the share open more than 30 days with and without referred, duplicate and crew-logged requests, with its summary table; added one neutral bar color to the style | scripts/11_figures.R, scripts/figure_style.R, output/figures/fig11_headline_by_records_included (.png, .pdf), output/tables/fig11_summary.csv, output/figures/palette.json, docs/palette.css, documentation/eda_plan.md, documentation/key_findings.md, documentation/prompt_log.md |
 | 67 | 2026-12-20 | "1. Yes, 2. No its fine, 3. Yes." | Figure 11 approved; heat map left at its current size; deleted the early figure drafts in the scratch folder | documentation/prompt_log.md |
+| 68 | 2026-12-20 | "let me see the heat map" | Question in the project's main chat; no files changed | None |
+| 69 | 2026-12-20 | See Prompt 69 below (critical review of the figures) | Reviewed all six saved figures against the four course questions and listed numbered problems; no figure changed | documentation/figure_review.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -345,4 +347,16 @@ Ask: Make a figure that shows request type (repair_group), days to close (days_t
 Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
 
 Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
+```
+
+### Prompt 69
+
+```text
+Context: All the figures should be saved in output/figures. My course's standards for figures, and the four questions it asks of every figure, are: 1. Did you map variables to the axes appropriately? The outcome usually belongs on the vertical axis and the variable you think is related to it on the horizontal axis; time runs left to right. Two numeric variables make a scatter plot. A categorical variable on an axis calls for bars, boxes or points per category, placed in a meaningful order. 2. Did you use color, size and shape appropriately to build a more complex figure? Each one can add another variable to the two on the axes. Color suits categories and numeric scales. Shape suits only a handful of categories. Size suits numeric variables. If a figure that uses all three cannot be read at a glance, take one away. 3. Does the comparison call for facet wrapping or for visual overlay? Overlay the groups in one panel when the reader must compare them directly on the same scale and they do not hide one another. Wrap them into separate panels when they overlap, when there are many of them, or when each group has a pattern of its own worth seeing. 4. What type is each variable you mapped, and does the mapping respect it? Numeric or categorical, ordered or unordered, continuous or a few distinct values. A category stored as a number should not be drawn as a continuous scale. An ordered category should keep its order. A numeric variable should not be chopped into a few colors unless the cut points mean something..
+
+Ask: Look at the saved image and review it as a critical reader. First answer the four questions for this figure: the mapping to the axes; the use of color, size and shape; panels against overlay; and whether each mapping suits the type of its variable. Then list up to five problems, most serious first, and for each say what the reader would misread or miss.
+
+Constraints: Change nothing yet. Say whether a different chart form would make my intended comparison easier, and why.
+
+Verify: After I choose which problems to fix, show the old and new versions side by side.
 ```
