@@ -1,0 +1,4 @@
+repair_group,n,min_days,q1_days,median_days,q3_days,max_days,mean_days,over_30_count,over_30_percent,still_open_count
+Streetlight,8493,0,114,370,511,716,333.2,7312,86.1,3776
+Pothole,18302,0,1,5,18,699,14.1,2901,15.9,27
+Graffiti,39763,0,0,1,15,715,41.4,7737,19.5,1004

@@ -62,6 +62,8 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 56 | 2026-12-20 | "Take note of this for the next upcoming prompt" (sent with 3 attachments) | Note in the project's main chat; no files changed | None |
 | 57 | 2026-12-20 | "what goes in this blank" (sent with an attachment) | Question in the project's main chat; no files changed | None |
 | 58 | 2026-12-20 | See Prompt 58 below (figure style and colors) | Added one figure style and a fixed, tested color for every category, with color files for the HTML report and a sample figure; moved the heat map onto the same style | scripts/figure_style.R, scripts/10_palette_sample.R, scripts/08_explore.R, output/figures/palette_sample (.png, .pdf), output/figures/eda_correlation_heatmap (.png, .pdf), output/figures/palette.json, output/tables/palette_check.csv, docs/palette.css, README.md, documentation/prompt_log.md |
+| 59 | 2026-12-20 | "what do i put for 7.2" (sent with an attachment) | Question in the project's main chat; no files changed | None |
+| 60 | 2026-12-20 | See Prompt 60 below (Figure 3, days to close by request type) | Started the figures script and drew Figure 3, a box plot of days to close by request type on a log scale, with its summary table | scripts/11_figures.R, output/figures/fig03_days_to_close_by_type (.png, .pdf), output/tables/fig03_summary.csv, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -324,4 +326,16 @@ Ask: Create one script that defines the figure style for the project and a fixed
 Constraints: White background, light gridlines, text large enough for a slide. Colors must be distinguishable under the common forms of color-vision deficiency. A category keeps its color everywhere.
 
 Verify: Save a sample figure showing every category in its color, and tell me how you checked the palette for color-vision deficiency.
+```
+
+### Prompt 60
+
+```text
+Context: Sub-question 3: How do median days to close and the share open more than 30 days differ by request type?. The finding, in my words: Streetlight requests took a median of 370 days to close and 86% were open more than 30 days, compared with 5 days and 16% for potholes and 1 day and 19% for graffiti.. The comparison the reader should see first is streetlights against potholes and graffiti.
+
+Ask: Make a figure that shows request type (repair_group), days to close (days_to_close) and open more than 30 days (open_over_30) as a box plot of days to close by request type on a log scale, labeled with each type's share over 30 days. Add it to the figures script and save it in output/figures as both PNG and PDF, 6.5 inches wide, numbered to match the sub-question.
+
+Constraints: Use my finding sentence as the title. Take axis labels and units from the codebook. Add a caption with the source and the number of rows. Load the project style. Draw from the processed data only.
+
+Verify: Print the summary table behind the figure so I can check the picture against the numbers. List which variable is mapped to each axis, color, size, shape and panel, and the type of each variable.
 ```
