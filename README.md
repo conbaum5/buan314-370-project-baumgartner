@@ -25,7 +25,7 @@ You need only R and RStudio to start.
 1. On this GitHub page, click **Code**, then **Download ZIP**, and unzip it.
 2. Get the raw data, shared privately with the instructor as `buan314_raw_data_2026-12-19.zip` _[link to come]_. Unzip it and move its four data files into the project's `data/raw/` folder. See [The data](#the-data) for why a new download from the City will not work.
 3. Open `buan314-370-project-baumgartner.Rproj` in RStudio.
-4. In the RStudio console, install the packages (needed only once): `install.packages(c("dplyr", "ggplot2", "jsonlite", "ragg", "readr", "scales"))`
+4. In the RStudio console, run `install.packages("renv")` and then `renv::restore()`, choosing to activate the project if it asks. This installs the exact package versions this project used, and is needed only once.
 5. Run `source("scripts/00_run_all.R")`. It reports each step as it finishes. The results are in `output/`.
 
 **Expected run time:** about 2 to 3 minutes. The last full run took 2 min 14 s on an Apple M1 Mac, with the data already in place.
@@ -55,7 +55,11 @@ If a step fails, the master script stops, names the step and shows its message. 
 | readr | 2.2.0 |
 | scales | 1.4.0 |
 
-The master script checks that the packages are installed and prints their versions. Other versions have not been tested.
+The last six are the packages the scripts load. The master script checks that they are installed and prints their versions.
+
+- **`renv.lock`** records the version of R, of these six packages and of the 35 others they need. Step 4 above installs from it, using a dated copy of CRAN (November 7, 2026) that has all of these versions ready-built.
+- **[documentation/software_versions.txt](documentation/software_versions.txt)** is a plain-text copy with instructions.
+- **If step 4 does not work,** install the same versions without renv: `install.packages(c("dplyr", "ggplot2", "jsonlite", "ragg", "readr", "scales"), repos = "https://packagemanager.posit.co/cran/2026-11-07")`. This goes into your usual R library, so it can replace newer versions you already have.
 
 ## Folders
 
@@ -70,6 +74,7 @@ The master script checks that the packages are installed and prints their versio
 | `report/static/` | The static report's LaTeX source and PDF (still empty) |
 | `docs/` | The interactive report (`index.html`, still a placeholder) and its colors |
 | `presentation/` | The presentation document (still empty) |
+| `renv.lock` | The exact R and package versions |
 | `CLAUDE.md` | The project rules that Claude Code follows |
 
 ## Scripts
@@ -94,7 +99,7 @@ The master script checks that the packages are installed and prints their versio
 | `14_model_over30.R` | Fits the linear probability model of open more than 30 days | `data/processed/get_it_done_clean.rds`, `figure_style.R` | `model_over30...` files in `output/tables/` and `output/figures/`, `documentation/model_over30.md` | 1.4 |
 | `15_model_cases.R` | Predicts three example cases with both models | `data/processed/get_it_done_clean.rds`, the two estimate tables in `output/tables/` | `output/tables/model_cases.csv`, `documentation/model_cases.md` | 0.7 |
 
-Two helper files have no number because they make nothing themselves. `figure_style.R` sets the look and colors of every figure, and `functions_city_boundary.R` checks whether a location is inside the city.
+Three other files have no number because they are not steps. `figure_style.R` sets the look and colors of every figure, and `functions_city_boundary.R` checks whether a location is inside the city. `record_versions.R` writes the version records, and should be run only on the computer that produced the results.
 
 ## AI-use statement
 

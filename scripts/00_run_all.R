@@ -26,7 +26,7 @@ scripts <- setdiff(scripts, "00_run_all.R")
 # ---- Packages -----------------------------------------------------------------
 # Found by reading the scripts: library(name) and name::. ragg is added because
 # ggplot2 uses it to save the PNG figures without naming it in a script.
-code  <- unlist(lapply(setdiff(list.files("scripts", pattern = "\\.R$", full.names = TRUE), file.path("scripts", "00_run_all.R")), readLines, warn = FALSE))
+code  <- unlist(lapply(setdiff(list.files("scripts", pattern = "\\.R$", full.names = TRUE), file.path("scripts", c("00_run_all.R", "record_versions.R"))), readLines, warn = FALSE))
 code  <- sub("^\\s*#.*$", "", code)
 found <- c(unlist(regmatches(code, gregexpr("(?<=library\\()[A-Za-z0-9.]+", code, perl = TRUE))),
            unlist(regmatches(code, gregexpr("[A-Za-z][A-Za-z0-9.]*(?=::)", code, perl = TRUE))))

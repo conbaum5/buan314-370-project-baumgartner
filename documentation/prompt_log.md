@@ -116,6 +116,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 110 | 2026-12-20 | See Prompt 110 below (master script and README) | Rewrote the master script to run each step in a new R session, time it and list the files written; rewrote the README for someone reproducing the project; a full run took 2 min 14 s | scripts/00_run_all.R, README.md, buan314-370-project-baumgartner.Rproj, output/tables/run_log.csv and run_files.csv, scripts/functions_city_boundary.R (comment only), documentation/prompt_log.md |
 | 111 | 2026-12-20 | Chose on a card: "Zip them for private sharing" (question: "How should readers get the exact raw data files you used?"; the choice read: "I zip the 3 data files + boundary map outside the project; you upload to university cloud storage for your instructor and send me the link for the README.") | Made the zip file outside the project folder and updated the README; the link is still to come | README.md, documentation/prompt_log.md; outside the repository: buan314_raw_data_2026-12-19.zip |
 | 112 | 2026-12-20 | "There will not be a presentation for this project, or at least a recording of one, so forget about that. There will likely just be a presentation document, no recording, so if you need to change anything with that information then please do so." | Replaced the recording with a presentation document in the README | README.md, documentation/prompt_log.md |
+| 113 | 2026-12-20 | See Prompt 113 below (software versions) | Recorded the versions of R, the 6 packages the scripts load and the 35 others they need, with a plain-text copy and instructions for restoring them; nothing was installed | renv.lock, documentation/software_versions.txt, scripts/record_versions.R, scripts/00_run_all.R, README.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -523,4 +524,16 @@ Ask: Write a master script that runs every numbered script in order from a clean
 Constraints: The run instructions must fit in five steps and assume the reader has only R and R Studio installed. Build the script table by reading the scripts, not from memory.
 
 Verify: Run the master script from a clean session and show me the time it took and the list of files it wrote.
+```
+
+### Prompt 113
+
+```text
+Context: Package updates can change results. A reader needs the versions I used.
+
+Ask: Record the version of R and of every package the scripts load, in a form that can be used to reinstall the same versions, and save a plain-text copy in the documentation folder.
+
+Constraints: Include only packages the project uses. Explain in two sentences how a reader would restore them.
+
+Verify: List any package the scripts load that is missing from the record.
 ```
