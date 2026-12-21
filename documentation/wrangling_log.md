@@ -26,3 +26,18 @@
 | 22 | 2026-12-19 | 05_clean.R | Plan step 21: Added the number of requests already open in the same community; 35 missing because they have no community | Backlog predictor named in the scorecard | 66,558 | 66,558 | 1 added: `backlog_at_submission` |
 | 23 | 2026-12-19 | 05_clean.R | Plan step 22: Kept all rows for the models, including 4,807 open requests counted to December 18, 2026; 0 rows removed | The owner chose to include open requests | 66,558 | 66,558 | None |
 | 24 | 2026-12-20 | 05_clean.R | Plan step 23: Added the number of requests of the same type already open in the same community; 35 missing because they have no community | The owner chose this so the scorecard's backlog numbers match a column in the data; the step 21 column is kept | 66,558 | 66,558 | 1 added: `backlog_same_type_at_submission` |
+
+## Summaries for the interactive page
+
+These steps change no data. `scripts/17_page_data.R` summarizes `data/processed/get_it_done_clean.rds` (66,558 rows) into `docs/data/page_data.json`, one part per view in `documentation/interactive_plan.md`. Nothing is sampled. No part has one row per request, so the file holds no request numbers, dates, addresses, descriptions or coordinates.
+
+| View | Date | Script | How it summarizes | How it rounds | Rows in | Records out |
+|---|---|---|---|---|---|---|
+| Heat map | 2026-12-21 | 17_page_data.R | Pearson correlation and row count for each pair of the 12 numeric columns, each pair once, with the reason for the 8 pairs linked by definition (as in 08_explore.R) | Correlations to 4 decimals | 66,558 | 66 |
+| Figure 3 | 2026-12-21 | 17_page_data.R | For each request type and graffiti service: count, median, quartiles, share over 30 days, share still open, and box and whisker positions worked out on the log of days + 1 (as in 11_figures.R); requests beyond the whiskers grouped by their number of days, with a count | Shares to 1 decimal; box and whisker positions to 2 decimals of a day; medians and quartiles exact | 66,558 | 6 boxes, 259 day values standing for 1,589 requests |
+| Figure 8 | 2026-12-21 | 17_page_data.R | Count, median and share over 30 days for every community with at least 30 requests of a type, and citywide for each type; the 35 requests with no community and 35 community and type groups under 30 requests are left out | Shares to 1 decimal; medians exact | 66,523 | 130 communities, 3 citywide |
+| Figure 9 | 2026-12-21 | 17_page_data.R | Count, median and share over 30 days for each type and month | Shares to 1 decimal | 66,558 | 36 |
+| Figure 11 | 2026-12-21 | 17_page_data.R | Count, median and share over 30 days with all requests and with referred, duplicate, crew-logged or all three left out | Shares to 1 decimal | 66,558 | 5 |
+| Explorer | 2026-12-21 | 17_page_data.R | The same measures for each of 4 type choices and 8 combinations of the three leave-out boxes | Shares to 1 decimal | 66,558 | 32 |
+| Figure 12 | 2026-12-21 | 17_page_data.R | For the 9 communities with at least 30 requests and more than 40% over 30 days: late requests still open and closed late, and how many of each are potholes, graffiti and streetlights | Shares to 1 decimal | 66,523 | 9 communities, 54 type counts |
+

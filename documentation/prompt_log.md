@@ -130,6 +130,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 124 | 2026-12-21 | See Prompt 124 below (Overleaf PDF) | Saved the PDF Overleaf compiled from report/static (18 pages, no errors; owner did not edit in Overleaf) as report/static_report.pdf, checked its checksum, and linked it in the README | report/static_report.pdf, README.md, documentation/prompt_log.md |
 | 125 | 2026-12-21 | fix it | Gave the three unsourced report numbers a source table written by a numbered script (dashboard_comparison.csv from 03, processed_data_shape.csv from 06, model_days_bands.csv and model_days_misses.csv from 13); the band edges are now computed, which changed five printed values; reran everything and the independent audit | scripts/03_provenance_checks.R, scripts/06_codebook.R, scripts/13_model_days.R, scripts/16_report_inputs.R, output/tables/ (4 new files, run files), report/static/numbers.tex, report/static/sections/05_predictive_models.tex, README.md, documentation/prompt_log.md |
 | 126 | 2026-12-21 | [sent the recompiled Overleaf PDF] | Replaced report/static_report.pdf with the new Overleaf compile (18 pages, with the sourced band numbers) after checking its checksum and text | report/static_report.pdf, documentation/prompt_log.md |
+| 127 | 2026-12-21 | See Prompt 127 below (page data) | Wrote scripts/17_page_data.R, which builds one summary per view in the interactive plan into docs/data/page_data.json (58 KB, no row per request, codebook labels); added it to the master script, recorded each summary in the wrangling log, and checked a number per view against output/tables | scripts/17_page_data.R, docs/data/page_data.json, documentation/wrangling_log.md, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -616,4 +617,16 @@ Do this
 2. Press Recompile. If it fails, copy the first error from the log into Prompt 10.4.
 3. Fix problems in your project folder, make a new zip, and upload again. If you edit in Overleaf directly, download the source afterwards and put it back into `report/static`. Your repository must always hold the latest version.
 4. Download the PDF, save it in `report/`, then commit and push.     can you do this? it didnt give me an error
+```
+
+### Prompt 127
+
+```text
+Context: documentation/interactive_plan.md lists every figure and view the page will show and the data each one needs. The processed data and the summary tables are in this project.
+
+Ask: Write a numbered script in R that builds, from the processed data, exactly the data each view needs and saves them as one data file for the page. Add it to the master script. Run it and report the size of the file and the number of records for each view.
+
+Constraints: Only what the views need. Use the codebook labels. No identifiers of people. Where you summarize, sample or round, record how in the wrangling log.
+
+Verify: For each view, show one total or average from the data file next to the same number in output/tables.
 ```
