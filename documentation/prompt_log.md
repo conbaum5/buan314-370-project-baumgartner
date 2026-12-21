@@ -144,6 +144,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 138 | 2026-12-21 | See Prompt 138 below (postmortem evidence) | Counted, from the prompt log, wrangling log and commit history only, the prompts, repeats and corrections, failed checkpoints, errors the owner caught and returns to earlier parts for each of the 15 tasks, with the date, row and commit behind each count; no ratings or explanations | documentation/postmortem_evidence.md, documentation/prompt_log.md |
 | 139 | 2026-12-21 | Here is the final postmortem. Save the postmortem as documentation/postmortem.md. (sent with postmortem_final.docx) | Saved the owner's postmortem word for word as documentation/postmortem.md (8,872 bytes, MD5 289ee43a302f1dcabb2c238b557dc58f), replacing the empty template from the first commit | documentation/postmortem.md, documentation/prompt_log.md |
 | 140 | 2026-12-21 | yes (approving: delete presentation/.gitkeep, removing the empty presentation/ folder, then commit and push) | Deleted presentation/.gitkeep, the only file in the presentation/ folder, so the empty folder is gone; nothing else refers to presentation/ | presentation/.gitkeep (deleted), documentation/prompt_log.md |
+| 141 | 2026-12-21 | See Prompt 141 below (record behind the postmortem) | List only, nothing else changed: for each rating in the postmortem's task table, listed the log entries that support it and any that point the other way, and listed every claim in the six answers with nothing in the record behind it; given in chat | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -724,4 +725,16 @@ Ask: For each task, count from the record: the prompts I gave; the times I had t
 Constraints: Report from the record only. Where the record is silent, write "no record." Do not rate yourself, do not explain anything away, and do not draft any part of my postmortem.
 
 Verify: Give the date of every log entry behind each count, so I can check three of them myself.
+```
+
+### Prompt 141
+
+```text
+Context: My postmortem is in documentation/postmortem.md. The evidence table is in documentation/postmortem_evidence.md.
+
+Ask: For each rating in my task table, list the log entries that support it and any that point the other way. Then list every claim in my six answers that has nothing in the record behind it.
+
+Constraints: List only. Do not rewrite my text, and do not argue for a better rating of your own work. Do not edit the file.
+
+Verify: Quote each log entry you cite, with its date.
 ```
