@@ -87,3 +87,4 @@
 "report/static/tables/key_variables.tex","16_report_inputs.R","same as before"
 "report/static/tables/wrangling_log.tex","16_report_inputs.R","same as before"
 "docs/data/page_data.json","17_page_data.R","same as before"
+"docs/index.html","17_page_data.R","same as before"

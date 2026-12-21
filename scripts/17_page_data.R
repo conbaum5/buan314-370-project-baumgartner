@@ -3,8 +3,12 @@
 # view in documentation/interactive_plan.md needs, saved as one file,
 # docs/data/page_data.json.
 #
-# Reads:  data/processed/get_it_done_clean.rds, documentation/codebook_labels.csv
-# Writes: docs/data/page_data.json
+# Reads:  data/processed/get_it_done_clean.rds, documentation/codebook_labels.csv,
+#         report/static/numbers.tex, docs/palette.css, docs/index.html
+# Writes: docs/data/page_data.json, and into docs/index.html:
+#           - the same data, between the PAGE DATA START and PAGE DATA END markers;
+#           - every number in the text (<span class="v" data-v="name">), from report/static/numbers.tex,
+#             which 16_report_inputs.R writes, so the page and the PDF print the same numbers.
 #
 # Every view is a summary; no view gets one row per request, so the file holds no
 # request numbers, dates, addresses, descriptions or coordinates. How each view
@@ -132,5 +136,35 @@ page <- list(
   heatmap = heatmap, fig03 = fig03, fig08 = fig08, fig09 = fig09, fig11 = fig11, explorer = explorer, fig12 = fig12)
 dir.create(file.path("docs", "data"), recursive = TRUE, showWarnings = FALSE)
 out <- file.path("docs", "data", "page_data.json")
-writeLines(toJSON(page, dataframe = "rows", na = "null", auto_unbox = TRUE, digits = NA), out, useBytes = TRUE)
+json <- as.character(toJSON(page, dataframe = "rows", na = "null", auto_unbox = TRUE, digits = NA))
+writeLines(json, out, useBytes = TRUE)
+
+# ---- Write the data and the text's numbers into the page ------------------------------------
+html_path <- file.path("docs", "index.html")
+html <- paste(readLines(html_path, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+start <- "<!-- PAGE DATA START -->"; end <- "<!-- PAGE DATA END -->"
+for (m in c(start, end)) if (lengths(regmatches(html, gregexpr(m, html, fixed = TRUE))) != 1) stop("docs/index.html must hold the marker ", m, " exactly once.")
+if (grepl("</", json, fixed = TRUE) || grepl("<!--", json, fixed = TRUE)) stop("The data hold '</' or '<!--', which would break the script block in the page.")
+before <- substr(html, 1, regexpr(start, html, fixed = TRUE) - 1)
+after  <- substr(html, regexpr(end, html, fixed = TRUE) + nchar(end), nchar(html))
+html   <- paste0(before, start, "\n<script id=\"page-data\" type=\"application/json\">", json, "</script>\n", end, after)
+
+tex  <- readLines(file.path("report", "static", "numbers.tex"), encoding = "UTF-8")
+defs <- regmatches(tex, regexec("^\\\\expandafter\\\\def\\\\csname val@(.+)\\\\endcsname\\{(.*)\\}$", tex))
+defs <- defs[lengths(defs) == 3]
+nums <- setNames(vapply(defs, `[`, "", 3), vapply(defs, `[`, "", 2))
+nums <- sub("^-", "\u2212", nums)                       # a true minus sign for negative numbers
+spans <- gregexpr('<span class="v" data-v="([^"]+)">[^<]*</span>', html)
+found <- regmatches(html, spans)[[1]]
+keys  <- sub('^<span class="v" data-v="([^"]+)">.*$', "\\1", found)
+if (!length(keys)) stop("docs/index.html has no numbers to fill in.")
+if (any(!keys %in% names(nums))) stop("These numbers in docs/index.html are not in report/static/numbers.tex: ", paste(unique(keys[!keys %in% names(nums)]), collapse = ", "))
+regmatches(html, spans) <- list(paste0('<span class="v" data-v="', keys, '">', nums[keys], "</span>"))
+
+# The page's colors must be the project palette (docs/palette.css, written from figure_style.R)
+pal <- regmatches(readLines(file.path("docs", "palette.css")), regexpr("--[a-z0-9-]+: #[0-9a-f]{6};", readLines(file.path("docs", "palette.css"))))
+if (!length(pal) || !all(vapply(pal, grepl, TRUE, x = html, fixed = TRUE))) stop("The colors in docs/index.html do not match docs/palette.css.")
+
+con <- file(html_path, open = "wb"); writeBin(charToRaw(enc2utf8(paste0(html, "\n"))), con); close(con)
+message("Wrote the data block and ", length(keys), " numbers (", length(unique(keys)), " different) into ", html_path)
 message("Saved ", out, " (", format(file.size(out), big.mark = ","), " bytes): ", paste(names(records), records, sep = " ", collapse = ", "))

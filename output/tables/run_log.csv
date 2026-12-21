@@ -1,8 +1,8 @@
 "step","seconds"
-"01_download_data.R",7.7
-"02_combine_files.R",22.5
-"03_provenance_checks.R",8.2
-"04_audit.R",38
+"01_download_data.R",8.2
+"02_combine_files.R",22.7
+"03_provenance_checks.R",7.9
+"04_audit.R",37.2
 "05_clean.R",19
 "06_codebook.R",1.6
 "07_validate.R",10.7
@@ -15,5 +15,5 @@
 "14_model_over30.R",1.4
 "15_model_cases.R",0.7
 "16_report_inputs.R",0.3
-"17_page_data.R",1.1
-"Total",135.6
+"17_page_data.R",1.2
+"Total",135.1

@@ -131,6 +131,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 125 | 2026-12-21 | fix it | Gave the three unsourced report numbers a source table written by a numbered script (dashboard_comparison.csv from 03, processed_data_shape.csv from 06, model_days_bands.csv and model_days_misses.csv from 13); the band edges are now computed, which changed five printed values; reran everything and the independent audit | scripts/03_provenance_checks.R, scripts/06_codebook.R, scripts/13_model_days.R, scripts/16_report_inputs.R, output/tables/ (4 new files, run files), report/static/numbers.tex, report/static/sections/05_predictive_models.tex, README.md, documentation/prompt_log.md |
 | 126 | 2026-12-21 | [sent the recompiled Overleaf PDF] | Replaced report/static_report.pdf with the new Overleaf compile (18 pages, with the sourced band numbers) after checking its checksum and text | report/static_report.pdf, documentation/prompt_log.md |
 | 127 | 2026-12-21 | See Prompt 127 below (page data) | Wrote scripts/17_page_data.R, which builds one summary per view in the interactive plan into docs/data/page_data.json (58 KB, no row per request, codebook labels); added it to the master script, recorded each summary in the wrangling log, and checked a number per view against output/tables | scripts/17_page_data.R, docs/data/page_data.json, documentation/wrangling_log.md, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
+| 128 | 2026-12-21 | See Prompt 128 below (interactive page) | Wrote docs/index.html by hand: the report's sections in its own words, a table of contents, labeled placeholders for Figures 1-9, Tables 1-4, the two equations and the explorer, the project colors and a phone-width layout; script 17 now writes the page data and every number in the text into the page; checked that the page loads nothing from the internet | docs/index.html, scripts/17_page_data.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -629,4 +630,26 @@ Ask: Write a numbered script in R that builds, from the processed data, exactly 
 Constraints: Only what the views need. Use the codebook labels. No identifiers of people. Where you summarize, sample or round, record how in the wrangling log.
 
 Verify: For each view, show one total or average from the data file next to the same number in output/tables.
+```
+
+### Prompt 128
+
+```text
+Context: My static report text is in report/static. My course requires the interactive report to be one hand-written HTML file with its own CSS and JavaScript: What the page must be
+
+* One file. The styling sits in the file, the JavaScript sits in the file, and the data the figures need sit in the file. Nothing else has to travel with it.
+* Self-sufficient. It opens by double-clicking and works with no internet connection: no libraries, fonts or images loaded from the web, and no server behind it.
+* The same visualizations. Every figure in the static report (the correlation matrix, the distribution plots and the rest) appears in the page, rebuilt with the page's own CSS and JavaScript. No image files exported from R or Python.
+* Interactive for a reason. At least three of those figures are interactive, and the page includes the explorer, as you planned in Part 7.
+* Consistent. Same findings, same numbers, same colors as the static report. The figure standards from Part 7 apply.
+* Reproducible. The data inside the page are written there by a script from your processed data, never typed or pasted by hand.
+* Readable. It works on a phone-sized screen, and it shows no analysis code to the reader.
+
+Suggested sections: the problem and the three statements; the data in brief; findings, one per sub-question, each with its figure and your interpretation; the two models; the explorer; limitations and next steps; the AI-use statement; links to the repository and the PDF report..
+
+Ask: Write docs/index.html by hand. Put in the sections, my wording, a table of contents, and an empty, labeled placeholder where each figure and the explorer will go. Put the styling in the file. Make the script that exports the page data also write those data into a marked block inside the file, so the page is rebuilt whenever the data change.
+
+Constraints: One file. No page generator, no template, no library, font or image loaded from the web. Use my wording from the static report, shortened only where I mark it. Use the project's colors. It must read well at phone width.
+
+Verify: Open the file in my browser. List every address the page tries to load from the internet; the list should be empty.
 ```

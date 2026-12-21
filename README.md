@@ -73,7 +73,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log. `figure_review_images/` holds the old and new figures compared in the figure review, made once and not rebuilt by any script |
 | `report/static_report.pdf` | The static report as compiled in Overleaf from `report/static/` |
 | `report/static/` | The static report's LaTeX project for Overleaf: `main.tex`, one file per section in `sections/`, and `numbers.tex`, `tables/`, `figures/` and `references.bib`, which `16_report_inputs.R` writes from the results |
-| `docs/` | The interactive report (`index.html`, still a placeholder), its colors and its data (`data/page_data.json`, written by `17_page_data.R`) |
+| `docs/` | The interactive report (`index.html`: hand-written, with its styling, script and data inside it; the figures are still placeholders), its colors and its data (`data/page_data.json`, written by `17_page_data.R`, which also writes the same data and the text's numbers into `index.html`) |
 | `presentation/` | The presentation document (still empty) |
 | `renv.lock` | The exact R and package versions |
 | `CLAUDE.md` | The project rules that Claude Code follows |
@@ -100,7 +100,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `14_model_over30.R` | Fits the linear probability model of open more than 30 days | `data/processed/get_it_done_clean.rds`, `figure_style.R` | `model_over30...` files in `output/tables/` and `output/figures/`, `documentation/model_over30.md` | 1.4 |
 | `15_model_cases.R` | Predicts three example cases with both models | `data/processed/get_it_done_clean.rds`, the two estimate tables in `output/tables/` | `output/tables/model_cases.csv`, `documentation/model_cases.md` | 0.7 |
 | `16_report_inputs.R` | Builds what the static report takes from the results: every number in its text, its tables and fitted equations, its appendix tables, its bibliography and copies of its figures | `output/tables/`, `output/figures/`, `documentation/wrangling_log.md`, `documentation/codebook.md`, `documentation/software_versions.txt` | `report/static/numbers.tex`, `report/static/tables/`, `report/static/figures/`, `report/static/references.bib` | 0.3 |
-| `17_page_data.R` | Builds the data for the interactive report: a summary for each view in `documentation/interactive_plan.md`, with codebook labels and no row per request | `data/processed/get_it_done_clean.rds`, `documentation/codebook_labels.csv` | `docs/data/page_data.json` | 1.0 |
+| `17_page_data.R` | Builds the data for the interactive report: a summary for each view in `documentation/interactive_plan.md`, with codebook labels and no row per request | `data/processed/get_it_done_clean.rds`, `documentation/codebook_labels.csv`, `report/static/numbers.tex`, `docs/index.html` | `docs/data/page_data.json`; the data block and the text's numbers in `docs/index.html` | 1.0 |
 
 Three other files have no number because they are not steps. `figure_style.R` sets the look and colors of every figure, and `functions_city_boundary.R` checks whether a location is inside the city. `record_versions.R` writes the version records, and should be run only on the computer that produced the results.
 
