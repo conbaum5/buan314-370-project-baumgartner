@@ -1,0 +1,17 @@
+\section{Findings and recommendations}
+\label{sec:findings}
+% CR: [owner to review] This section is a cautious draft for Conrad to reword.
+
+% CR: "about a year", "weeks" and "four in ten" are in words, rounded from Section 4 (370 days; 42.2% and 42.4%); they are not macros.
+\textbf{Answer to the descriptive question.} Requests are slowest to close for streetlights, which typically wait about a year, and for private-property and Code Enforcement graffiti, which wait weeks. Potholes are usually fast, except after the February--March surge, when four in ten waited over a month. Where service is slowest depends on type: San Ysidro and La Jolla for potholes, Clairemont Mesa for graffiti, Black Mountain Ranch and Peninsula for streetlights. In Balboa Park, Mission Beach and Carmel Valley most late requests are still open; in Downtown most were closed late.
+
+\textbf{What the models add.} Request type matters most even with district, channel, backlog and month taken into account; the other differences are a few weeks between districts and \val{m2-feb0} to \val{m2-mar0} points more risk for February and March. On arrival day, the yes-or-no model would flag \val{m2-caught}\% of the requests that end up waiting over a month, but it cannot tell which request within a type will be slow.
+
+% CR: "one false alarm in every three or four flags" is in words, from 28.5% of flagged requests not being slow (Table 3); it is not a macro.
+\textbf{What the COO should do or look at next.}
+\begin{enumerate}
+\item \textbf{Review the streetlight backlog}, which supplies \val{sl-share-of-late}\% of all requests open more than 30 days.
+\item \textbf{Plan pothole capacity before February}: the share waiting over a month jumps from about \val{ph-maynov-max0}\% to \val{ph-mar-pct0}\% after the winter surge.
+\item \textbf{Look at still-open requests} where most late requests were never finished, starting with Balboa Park, Mission Beach and Carmel Valley.
+\item \textbf{Test day-one flags}: sending requests scored 0.5 or more to a supervisor would reach most slow requests, with about one false alarm in every three or four flags. Test this on new requests before using it.
+\end{enumerate}

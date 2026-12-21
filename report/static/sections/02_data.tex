@@ -1,0 +1,10 @@
+\section{Data}
+\label{sec:data}
+
+\textbf{Source and provenance.} The data are the City of San Diego's published Get It Done requests (Performance \& Analytics Department, open data portal): three files of requests closed in 2025, closed in 2026 and still open, downloaded on December 19, 2026 with the City's data dictionary, under the Open Data Commons Public Domain Dedication and Licence \citep{sd_getitdone}. Each file's checksum is recorded with the project, because the City replaces the files daily. A SanGIS map of city boundaries was used to mark requests located outside the city \citep{sangis_boundary}.
+
+\textbf{What one row is.} One service request: a single report of a pothole, graffiti or a broken streetlight, submitted between January 1 and December 31, 2025.
+
+\textbf{Size and coverage.} The files hold \val{rows-combined} requests of every type and year; \val{n-all} are in scope. Of these, \val{open-n} (\val{open-pct}\%) were still open on December 18, 2026, the last day in the files, and their days are counted to that date, so each has at least \val{open-min-days} days. All \val{districts-word} council districts are covered; \val{no-community} requests have no community and \val{no-district} no district. Table~\ref{tab:vars} lists the key variables.
+
+\input{tables/key_variables}

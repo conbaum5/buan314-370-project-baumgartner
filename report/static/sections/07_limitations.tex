@@ -1,0 +1,10 @@
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{Coverage.} Only requests submitted in 2025, and five of the many request types. The City's dashboard counts \val{dashboard-2025} requests submitted in 2025, \val{dashboard-gap} (\val{dashboard-gap-pct}\%) more than the files hold, without saying why \citep{sd_dashboard}.
+\item \textbf{Who is missing.} Problems nobody reported, and neighborhoods that report less readily. \val{outside-word-cap} requests fall outside the city boundary.
+\item \textbf{Measurement.} ``Closed'' is not ``fixed''; referred requests close when passed on. Open requests are counted to December 18, 2026, so their true wait is longer, and later 2025 requests had less time to build up days. The City does not define its report channels.
+\item \textbf{What description cannot establish.} Section~\ref{sec:eda} shows where and when requests wait, not why; a slow community may simply have more streetlight requests.
+\item \textbf{How the models were judged.} Each model was judged on the same \val{m-used} requests used to fit it, so accuracy on new requests is likely lower. Many predictions fall below 0 days or outside 0 to 1, and \val{m-left} requests were left out.
+\end{itemize}

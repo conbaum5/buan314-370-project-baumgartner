@@ -84,7 +84,7 @@ check_raw <- function() {
 }
 
 # ---- Run each step ------------------------------------------------------------------
-folders  <- c("data", "output", "documentation", "docs")
+folders  <- c("data", "output", "documentation", "docs", "report")
 own      <- c("output/run_all.log", status_file, "output/tables/run_log.csv", "output/tables/run_files.csv")  # this script's own files
 look     <- function() { f <- setdiff(list.files(folders, recursive = TRUE, full.names = TRUE), own); data.frame(file = f, time = as.numeric(file.mtime(f)), size = file.size(f)) }
 before   <- look()

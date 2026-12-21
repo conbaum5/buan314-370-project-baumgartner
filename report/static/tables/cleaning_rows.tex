@@ -1,0 +1,19 @@
+% Written by scripts/16_report_inputs.R. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cleaning steps that changed the row count}
+\label{tab:rows}
+\begin{tabular}{>{\raggedright}p{6.3cm} >{\raggedright}p{5.4cm} r}
+\toprule
+Decision & Reason & Rows after \\
+\midrule
+Stack the three City files & One table for analysis & 865,037 \\
+Keep requests submitted in 2025 & The study period & 389,972 \\
+Keep the five pothole, graffiti and streetlight types & The problems in the problem statements & 66,562 \\
+For 4 requests listed in two files, keep the newer row & One row per request, in its latest state & 66,558 \\
+\midrule
+Leave out 54 requests missing a predictor (models only) & A regression cannot use a missing value & 66,504 \\
+\bottomrule
+\end{tabular}
+\end{table}

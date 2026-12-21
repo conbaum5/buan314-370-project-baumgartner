@@ -1,0 +1,11 @@
+\section*{Executive summary}
+
+San Diego's Chief Operating Officer (COO) wants to know where city repair requests wait longest, and whether a slow request can be spotted the day it arrives. This report studies all \val{n-all} pothole, graffiti and streetlight requests submitted to the City's Get It Done service in 2025, with requests still open counted up to December 18, 2026. The median request closed in \val{median-all} days, but \val{over30-n} (\val{over30-pct}\%) stayed open more than 30 days.
+
+Three findings stand out. First, request type is the biggest divider: streetlight requests had a median of \val{sl-median} days, and \val{sl-pct}\% stayed open more than 30 days, against \val{ph-median} days and \val{ph-pct}\% for potholes. Second, potholes reported in February and March fell behind: \val{ph-feb-pct}\% and \val{ph-mar-pct}\% stayed open more than 30 days, against \val{ph-maynov-min}\% to \val{ph-maynov-max}\% from May to November. Third, the slowest communities differ by request type, and in some of them most late requests were still open when the data ends.
+
+% CR: "about half" is in words, rounded from R-squared 0.503 and 0.456 (Section 5); it is not a macro.
+Two linear regressions use only what is known when a request arrives. They account for about half the variation in days to close and in staying open past 30 days, and they flag \val{m2-caught}\% of the slow requests. They mainly tell request types apart; their typical error is \val{m1-rmse0} days, and they were judged only on the requests used to fit them.
+
+% CR: [owner to review] Recommendations below are a draft.
+The COO should review the streetlight backlog, plan extra pothole capacity before February, and test day-one flags for supervisor review.

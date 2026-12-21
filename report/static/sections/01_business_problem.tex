@@ -1,0 +1,17 @@
+\section{Business problem}
+\label{sec:business}
+
+Residents report potholes, graffiti and broken streetlights through Get It Done, the City of San Diego's service for non-emergency problems. Each report becomes a request that the City routes to a crew and later closes. The decision-maker is the City's \textbf{Chief Operating Officer (COO)}, who oversees these departments and decides where crews and attention go. The project has three problem statements:
+
+% CR: the three problem statements are quoted from documentation/proposal.md. Their numbers (2025, December 18, 2026, 30 days, 7 days, 5%) are the study's definitions, not results, so they stay as written.
+{\small
+\begin{enumerate}
+\item \textbf{Descriptive.} San Diego's Chief Operating Officer needs to know where city repair service is slowest. Using every pothole, graffiti and streetlight ``Get It Done'' request submitted in 2025, with still-open requests counted as days open as of December 18, 2026, this study reports median days to close and the share of requests open more than 30 days. Results are broken out by community planning area, request type, report channel and month, so the COO can move crews to the areas that wait longest.
+
+\item \textbf{Predictive.} When a new pothole, graffiti or streetlight request is submitted, the COO needs to know whether it will be slow. Using each ``Get It Done'' request submitted in 2025, with still-open requests counted as days open through December 18, 2026, and only what is known at submission (request type, council district, report channel, month submitted, and the number of open requests of the same type in the same community), this study predicts (a) how many days the request will take to close, judged by average error in days, and (b) whether it will stay open more than 30 days, judged by the share of slow requests it catches. Slow requests flagged on day one can go to a supervisor right away, instead of after a month.
+
+\item \textbf{Prescriptive.} Each week the COO decides which newly submitted requests get expedited handling. Using each 2025 request as one row, grouped by the week it was submitted, along with the predictive model's estimates, this study chooses which requests to expedite so that as few requests as possible citywide stay open more than 30 days. It assumes an expedited request closes within 7 days and every other request takes its predicted days to close. At most 5\% of each week's new requests can be expedited, and every council district gets at least one. The result is fewer month-long waits without adding crews.
+\end{enumerate}
+}
+
+This report takes up the \textbf{descriptive} statement (Section~\ref{sec:eda}) and the \textbf{predictive} statement (Section~\ref{sec:models}); the prescriptive one is restated in Section~\ref{sec:next}. Because the data record when a request was closed, not when the problem was fixed, the report speaks of how long requests take to \emph{close}.

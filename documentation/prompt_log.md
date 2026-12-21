@@ -125,6 +125,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 119 | 2026-12-20 | See Prompt 119 below (static report) | Wrote the static report as LaTeX source in report/static/main.tex, with its nine figures copied from output/figures into report/static/figures; no TeX engine on this Mac, so it was not compiled | report/static/main.tex, report/static/figures/ (9 PDFs), documentation/prompt_log.md |
 | 120 | 2026-12-20 | Chose "Yes, commit it to GitHub" on the card "Can the report's LaTeX source go on your public GitHub?" (the card said: "report/main.tex and its figures are committed and pushed, including the model interpretation sentences.") | Committed and pushed the report source and figures (in report/static/, the project's folder for the static report) | report/static/main.tex, report/static/figures/, documentation/prompt_log.md |
 | 121 | 2026-12-20 | Just put in appendix C: artificial intelligence was used to assist with the project. | Put the sentence in Appendix C of the static report and in the README's AI-use statement, replacing the placeholders | report/static/main.tex, README.md, documentation/prompt_log.md |
+| 122 | 2026-12-21 | See Prompt 122 below (LaTeX project) | Split the static report into a main file and one file per section, with every result number, table, equation, appendix table and the bibliography written by the new script 16_report_inputs.R from output/tables; sentences unchanged, unclear points marked with % CR: comments | report/static/main.tex, report/static/sections/, report/static/numbers.tex, report/static/tables/, report/static/references.bib, report/static/figures/, scripts/16_report_inputs.R, scripts/00_run_all.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -576,4 +577,16 @@ Executive summary	At most 250 words: the problem, the data, your three main find
 8. Next steps	How the predictions could be tested and improved in BUAN 381. The prescriptive statement again: the decision, the objective, the constraint, and what further data it would need.
 References	The data citation and anything else you relied on.
 Appendices	A: codebook. B: wrangling log. C: AI-use statement. Heading for each section by the way
+```
+
+### Prompt 122
+
+```text
+Context: My draft of the report text is in that file, with a heading for each required section. The figures are in output/figures and the tables in output/tables.
+
+Ask: Build a LaTeX project in report/static: a main file, one file per section, a bibliography file with the data citation, and copies of the figures it uses. Number and caption every figure and table and refer to each one in the text where I mention it. Build the tables directly from the files in output/tables. Put the codebook and wrangling log in the appendices.
+
+Constraints: Use my sentences as written. Mark anything you think is unclear with a comment for me; do not rewrite it. Type no number by hand. Use only packages available on Overleaf. No code listings anywhere in the report.
+
+Verify: List every figure and table with the place in the text that refers to it, and anything in my draft you could not place.
 ```

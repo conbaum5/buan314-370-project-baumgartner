@@ -1,0 +1,71 @@
+\section{Predictive models}
+\label{sec:models}
+
+\subsection{Set-up}
+\label{sec:setup}
+
+The \textbf{regression problem} predicts days to close; the \textbf{classification problem} predicts whether a request stays open more than 30 days (1 = yes, 0 = no). Both are ordinary linear regressions; the yes-or-no one is a \emph{linear probability model}, whose prediction reads as a probability. Both use five predictors known the moment a request is submitted: \textbf{request type}, the biggest divider in Section~\ref{sec:eda}; \textbf{council district}, which places the request and matches the district rule in the prescriptive plan (community was left out because it carries much the same information); \textbf{report channel}, since crew-logged requests close at once and web requests ran slow; \textbf{same-type backlog}, a sign of how busy crews are; and \textbf{month submitted}, for the February--March pothole surge. Day of week was left out: it went with under \val{weekday-under}\% of the variation in either target. Categories are compared with \textbf{pothole}, \textbf{District 3}, \textbf{mobile app} and \textbf{January}. The models use \val{m-used} requests; \val{m-left} (\val{m-left-pct}\%) lack the backlog (\val{m-miss-backlog}), district (\val{m-miss-district}) or channel (\val{m-miss-channel}), some more than one.
+
+\subsection{Model 1: days to close}
+\label{sec:model1}
+
+With each bracket equal to 1 if the request is in that group and 0 if not:
+
+{\small
+\input{tables/equation_days}
+}
+
+\textbf{What the slopes mean.} Each number is the difference in predicted days from the baseline, holding the other predictors fixed. The intercept, \val{m1-int} days, is the prediction for a pothole in District 3, reported by mobile in January, with no backlog. Compared with a pothole, a streetlight is predicted to take \val{m1-sl} more days (95\% range \val{m1-sl-lo} to \val{m1-sl-hi}), Code Enforcement graffiti \val{m1-ce} more and private graffiti \val{m1-pr} more. District 5 is \val{m1-d5} days slower than District 3 and District 4 \val{m1-d4-abs} days faster; phone requests are \val{m1-phone-abs} days faster than mobile. Each 100 open requests of the same type go with \val{m1-backlog100-abs} fewer days (95\% range \val{m1-backlog100-lo} to \val{m1-backlog100-hi}), against the longer-line expectation. February is \val{m1-feb} days slower than January; later months show fewer days, partly because they had less time to build up days before December 18, 2026. Districts 1 and 2, April, May and the ``other'' channel (\val{other-n} requests) are not clearly different from zero. These are associations, not causes.
+
+\textbf{How well it fits.} The model accounts for \val{m1-r2-pct}\% of the variation in days to close (R$^2$ = \val{m1-r2}, \val{m-used} requests); its root mean squared error, the typical miss, is \val{m1-rmse} days. \val{m1-below0} predictions (\val{m1-below0-pct}\%) are below 0 days, which a straight line can produce.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig_model_days_pred_vs_actual.pdf}
+\caption{Predicted against actual days to close, with the 45-degree line (\val{m-used} requests).}
+\label{fig:pred}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig_model_days_residuals.pdf}
+\caption{Prediction errors (actual minus predicted days) against predicted days.}
+\label{fig:resid}
+\end{minipage}
+\end{figure}
+
+% CR: no source file for these numbers: the band edges (about 100, 100 to 190, 270 to 400 days), "above 100" and "250 days or more" were read off Figures 7 and 8, not from a table in output/tables.
+% CR: unclear? "the straight lower edge of each band is requests that closed at once" may need a plainer wording.
+Figure~\ref{fig:pred} shows predictions bunched in three bands: below about 100 days, about 100 to 190 days, and about 270 to 400 days (streetlights), with actual waits spread widely within each. The model separates types well but says little about which request within a type will be slow. Figure~\ref{fig:resid} shows the errors widest above 100 predicted days, where misses of 250 days or more either way are common; the straight lower edge of each band is requests that closed at once.
+
+\subsection{Model 2: open more than 30 days}
+\label{sec:model2}
+
+The predicted probability of staying open more than 30 days is:
+
+{\small
+\input{tables/equation_over30}
+}
+
+\textbf{What the slopes mean.} Each number times 100 is a change in \emph{percentage points}, holding the other predictors fixed. The baseline request (pothole, District 3, mobile, January, no backlog) has a predicted \val{m2-int-pct}\% chance. Compared with a pothole, a streetlight is \val{m2-sl} points more likely (95\% range \val{m2-sl-lo} to \val{m2-sl-hi}), Code Enforcement graffiti \val{m2-ce} points more and public graffiti \val{m2-pu-abs} points less. March is \val{m2-mar} points more likely than January, February \val{m2-feb} and December \val{m2-dec}. District 1 is \val{m2-d1} points more likely than District 3, District 4 \val{m2-d4-abs} points less. Each 100 open requests of the same type add \val{m2-backlog100} points (95\% range \val{m2-backlog100-lo} to \val{m2-backlog100-hi}), the opposite direction to Model 1. District 5, web and ``other'' are not clearly different from their baselines. Again, associations, not causes.
+
+\textbf{How well it fits.} The model accounts for \val{m2-r2-pct}\% of the variation (R$^2$ = \val{m2-r2}). Its average prediction, \val{m2-avg-pct}\%, equals the share actually over 30 days, as it must. Predictions run from $\val{m2-min}$ to $\val{m2-max}$: \textbf{\val{m2-out} (\val{m2-out-pct}\%) fall outside 0 to 1}, \val{m2-below} below 0 and \val{m2-above} above 1, reported untrimmed. With a cutoff of 0.5, Table~\ref{tab:confusion} results.
+
+\input{tables/confusion}
+
+The model classifies \val{m2-acc}\% correctly, against \val{m2-base}\% for always guessing ``not slow'', and catches \val{m2-caught}\% of the requests actually over 30 days (\val{m2-tp} of \val{m2-actual-yes}), the measure in the problem statement; \val{m2-fp} of the \val{m2-flagged} flagged (\val{m2-fp-pct}\%) were not slow. Figure~\ref{fig:prob} shows the probabilities for each group.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_model_over30_pred_by_actual.pdf}
+\caption{Predicted probability of staying open more than 30 days, for requests that were and were not.}
+\label{fig:prob}
+\end{figure}
+
+\subsection{Predictions for three cases}
+\label{sec:cases}
+
+\input{tables/cases}
+
+Table~\ref{tab:cases} gives both models' predictions for three cases the COO would ask about. Every value lies within the range seen in the data, but only \val{case3-similar} requests in 2025 shared case 3's type, channel and district, so its prediction rests on patterns borrowed from other requests. In case 1, March adds \val{m1-mar} days but District 4 subtracts \val{m1-d4-abs}, so the predicted wait is only \val{case1-days} days.

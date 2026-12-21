@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 
-% Standard packages only, so Overleaf compiles this file as it is.
+% Standard packages only, so Overleaf compiles this project as it is.
+% Numbers, tables and the bibliography are written by scripts/16_report_inputs.R;
+% the text of each section is in sections/.
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[letterpaper, margin=1in]{geometry}
@@ -11,6 +13,7 @@
 \usepackage{amsmath}
 \usepackage{float}
 \usepackage[font=small, labelfont=bf]{caption}
+\usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 \graphicspath{{figures/}}
@@ -24,6 +27,7 @@
 \captionsetup{skip=4pt}
 \setlength{\parindent}{0pt}
 \newcommand{\todo}[1]{\textbf{[#1]}}
+\input{numbers}
 
 \begin{document}
 
@@ -51,408 +55,27 @@ Interactive report: & \todo{link to come} \\
 \end{titlepage}
 
 % ============================================================
-\section*{Executive summary}
-% ============================================================
-
-San Diego's Chief Operating Officer (COO) wants to know where city repair requests wait longest, and whether a slow request can be spotted the day it arrives. This report studies all 66,558 pothole, graffiti and streetlight requests submitted to the City's Get It Done service in 2025, with requests still open counted up to December 18, 2026. The median request closed in 3 days, but 17,950 (27.0\%) stayed open more than 30 days.
-
-Three findings stand out. First, request type is the biggest divider: streetlight requests had a median of 370 days, and 86.1\% stayed open more than 30 days, against 5 days and 15.9\% for potholes. Second, potholes reported in February and March fell behind: 42.2\% and 42.4\% stayed open more than 30 days, against 0.2\% to 2.1\% from May to November. Third, the slowest communities differ by request type, and in some of them most late requests were still open when the data ends.
-
-Two linear regressions use only what is known when a request arrives. They account for about half the variation in days to close and in staying open past 30 days, and they flag 69.1\% of the slow requests. They mainly tell request types apart; their typical error is 109 days, and they were judged only on the requests used to fit them.
-
-% [owner to review] Recommendations below are a draft.
-The COO should review the streetlight backlog, plan extra pothole capacity before February, and test day-one flags for supervisor review.
+\input{sections/00_executive_summary}
 
 \newpage
-\section{Business problem}
-
-Residents report potholes, graffiti and broken streetlights through Get It Done, the City of San Diego's service for non-emergency problems. Each report becomes a request that the City routes to a crew and later closes. The decision-maker is the City's \textbf{Chief Operating Officer (COO)}, who oversees these departments and decides where crews and attention go. The project has three problem statements:
-
-{\small
-\begin{enumerate}
-\item \textbf{Descriptive.} San Diego's Chief Operating Officer needs to know where city repair service is slowest. Using every pothole, graffiti and streetlight ``Get It Done'' request submitted in 2025, with still-open requests counted as days open as of December 18, 2026, this study reports median days to close and the share of requests open more than 30 days. Results are broken out by community planning area, request type, report channel and month, so the COO can move crews to the areas that wait longest.
-
-\item \textbf{Predictive.} When a new pothole, graffiti or streetlight request is submitted, the COO needs to know whether it will be slow. Using each ``Get It Done'' request submitted in 2025, with still-open requests counted as days open through December 18, 2026, and only what is known at submission (request type, council district, report channel, month submitted, and the number of open requests of the same type in the same community), this study predicts (a) how many days the request will take to close, judged by average error in days, and (b) whether it will stay open more than 30 days, judged by the share of slow requests it catches. Slow requests flagged on day one can go to a supervisor right away, instead of after a month.
-
-\item \textbf{Prescriptive.} Each week the COO decides which newly submitted requests get expedited handling. Using each 2025 request as one row, grouped by the week it was submitted, along with the predictive model's estimates, this study chooses which requests to expedite so that as few requests as possible citywide stay open more than 30 days. It assumes an expedited request closes within 7 days and every other request takes its predicted days to close. At most 5\% of each week's new requests can be expedited, and every council district gets at least one. The result is fewer month-long waits without adding crews.
-\end{enumerate}
-}
-
-This report takes up the \textbf{descriptive} statement (Section 4) and the \textbf{predictive} statement (Section 5); the prescriptive one is restated in Section 8. Because the data record when a request was closed, not when the problem was fixed, the report speaks of how long requests take to \emph{close}.
-
-\section{Data}
-
-\textbf{Source and provenance.} The data are the City of San Diego's published Get It Done requests (Performance \& Analytics Department, open data portal): three files of requests closed in 2025, closed in 2026 and still open, downloaded on December 19, 2026 with the City's data dictionary, under the Open Data Commons Public Domain Dedication and Licence. Each file's checksum is recorded with the project, because the City replaces the files daily. A SanGIS map of city boundaries was used to mark requests located outside the city.
-
-\textbf{What one row is.} One service request: a single report of a pothole, graffiti or a broken streetlight, submitted between January 1 and December 31, 2025.
-
-\textbf{Size and coverage.} The files hold 865,037 requests of every type and year; 66,558 are in scope. Of these, 4,807 (7.2\%) were still open on December 18, 2026, the last day in the files, and their days are counted to that date, so each has at least 352 days. All nine council districts are covered; 35 requests have no community and 18 no district. Table~\ref{tab:vars} lists the key variables.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Key variables (66,558 requests)}
-\label{tab:vars}
-\begin{tabular}{>{\raggedright}p{3.4cm} >{\raggedright}p{2.0cm} >{\raggedright\arraybackslash}p{9.4cm}}
-\toprule
-Variable & Kind & Values in the data \\
-\midrule
-Days to close & Number & 0 to 716 days; median 3, mean 71.1. Open requests counted to Dec 18, 2026 \\
-Open more than 30 days & Yes or no & Yes for 17,950 requests (27.0\%) \\
-Still open & Yes or no & Yes for 4,807 requests (7.2\%) \\
-Request type & Category & Pothole 18,302; Graffiti -- Public 25,488; Graffiti -- Code Enforcement 9,493; Graffiti -- Private 4,782; Streetlight 8,493 \\
-Council district & Category & Districts 1 to 9 \\
-Community planning area & Category & The City's planning areas (e.g. Downtown, 6,703 requests) \\
-Report channel & Category & Mobile app 43,542; crew-logged 12,076; web 9,505; phone 1,416; other 4; missing 15 \\
-Month submitted & Category & January to December 2025; 4,126 to 8,382 requests a month \\
-Same-type backlog & Number & Requests of the same type already open in the same community on arrival; 0 to 2,541 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Preparing the data}
-
-Numbered R scripts combined and cleaned the files, so every step can be repeated (full log in Appendix B). Table~\ref{tab:rows} shows the decisions that changed the row count.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Cleaning steps that changed the row count}
-\label{tab:rows}
-\begin{tabular}{>{\raggedright}p{6.3cm} >{\raggedright}p{5.4cm} r}
-\toprule
-Decision & Reason & Rows after \\
-\midrule
-Stack the three City files & One table for analysis & 865,037 \\
-Keep requests submitted in 2025 & The study period & 389,972 \\
-Keep the five pothole, graffiti and streetlight types & The problems in the problem statements & 66,562 \\
-For 4 requests listed in two files, keep the newer row & One row per request, in its latest state & 66,558 \\
-\midrule
-Leave out 54 requests missing a predictor (models only) & A regression cannot use a missing value & 66,504 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Other decisions removed no rows but matter for reading the results. \textbf{Open requests are kept} and counted to December 18, 2026; dropping them would hide the slowest requests. \textbf{Long waits are kept}: 6,034 requests waited over 365 days, which is what the study looks for. \textbf{Three kinds of records are marked, not removed}: 7,610 referred requests (passed to another agency, which closes the City's request), 9,613 duplicate reports and 12,076 crew-logged requests, all graffiti; Section 4.6 shows the headline without them. Days to close are worked out from the dates with one rule (4 differ by a day from the City's number), four rare-channel requests are grouped as ``other'', 12 requests outside the city are marked, and \textbf{street addresses and residents' descriptions were removed} as personal information. Two counts were added for the models: requests already open in the same community on arrival, overall and of the same type.
-
-\section{Exploratory analysis}
-
-This section answers the descriptive statement one sub-question at a time. ``Over 30 days'' means open more than 30 days, with open requests counted to December 18, 2026, and $n$ is the number of requests. These are patterns, not causes.
-
-\subsection{How long do requests take?}
-
-Most requests close quickly, but a long tail waits months. The median is 3 days and at least a quarter close the day they arrive, while the mean is 71.1 days and the longest wait 716 days ($n$ = 66,558), so this report uses the median as the typical wait. In all, 17,950 requests (27.0\%) were open more than 30 days: 13,143 closed late and 4,807 were still open.
-
-\subsection{Which request types wait longest?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.64\textwidth]{fig03_days_to_close_by_type.pdf}
-\caption{Days to close by request type (log scale), with the share open more than 30 days (66,558 requests).}
-\label{fig:type}
-\end{figure}
-
-Figure~\ref{fig:type} shows that request type is the biggest divider. Streetlights had a median of 370 days and 86.1\% over 30 days (7,312 of 8,493); potholes 5 days and 15.9\% (2,901 of 18,302). Graffiti as a whole had a median of 1 day and 19.5\% over 30 days (7,737 of 39,763), but its services differ: Code Enforcement graffiti 46 days and 56.5\% ($n$ = 9,493), private-property graffiti 21 days and 39.0\% ($n$ = 4,782), public graffiti 0 days and 2.0\% ($n$ = 25,488). Streetlights supply 7,312 of the 17,950 requests over 30 days (41\%).
-
-\subsection{Which communities wait longest, within each request type?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.56\textwidth]{fig08_slowest_communities_by_type.pdf}
-\caption{The slowest community planning areas within each request type, by median days to close. The 35 of 165 community and type groups with fewer than 30 requests are left out.}
-\label{fig:community}
-\end{figure}
-
-A single community ranking would mostly reflect each community's share of streetlights, so Figure~\ref{fig:community} ranks communities within each type. It shows that no community is slowest for everything. For potholes, San Ysidro (13 days, $n$ = 168) and La Jolla (11 days, $n$ = 1,201) are slowest, against 5 days citywide; for graffiti, Clairemont Mesa (5 days, $n$ = 1,353, against 1); for streetlights, Black Mountain Ranch (672 days, $n$ = 91, against 370) and Peninsula (519 days, $n$ = 278). La Jolla is among the slowest for both potholes and streetlights (473 days, $n$ = 137).
-
-\subsection{When in the year do requests fall behind?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{fig09_over_30_by_month_and_type.pdf}
-\caption{Share of requests open more than 30 days, by month submitted and request type (2025).}
-\label{fig:month}
-\end{figure}
-
-Figure~\ref{fig:month} shows that potholes reported in February and March fell far behind: 42.2\% (843 of 1,997) and 42.4\% (1,650 of 3,890) were open more than 30 days, against 0.2\% to 2.1\% from May to November and 14.4\% in December ($n$ = 1,332). Graffiti stayed between 14.4\% and 25.6\% every month and streetlights between 79.2\% and 92.0\%, so their slowness is year-round, not seasonal.
-
-\subsection{Does the report channel matter?}
-
-Crew-logged requests closed at once (median 0 days; 3 of 12,076 over 30 days), and all are graffiti. Among residents' channels, web requests waited longest (median 11 days, 37.7\% over 30 days, $n$ = 9,505), ahead of phone (7 days, 34.5\%, $n$ = 1,416) and the mobile app (7 days, 31.9\%, $n$ = 43,542). Much of the web gap reflects request type: 26\% of web requests are streetlights, against 13\% of mobile ones. Within potholes, channel medians are close (3 to 5 days); within streetlights, phone requests had a median of 211 days against 365 for mobile ($n$ = 457 phone requests).
-
-\subsection{In the slowest communities, are late requests still open or closed late?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.62\textwidth]{fig12_late_requests_still_open.pdf}
-\caption{The nine communities with at least 30 requests and over 40\% open more than 30 days: late requests still open and closed late.}
-\label{fig:stillopen}
-\end{figure}
-
-Figure~\ref{fig:stillopen} shows two kinds of slowness. In Balboa Park 82.1\% of the 257 late requests were still open, as were 74.5\% of 141 in Mission Beach and 70.2\% of 225 in Carmel Valley: requests never finished. In Scripps Miramar Ranch only 26.9\% of 171 were still open, and in Downtown (6,703 requests) 25.2\% of 2,758: requests closed, but late.
-
-\subsection{Does it matter which records are counted?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.66\textwidth]{fig11_headline_by_records_included.pdf}
-\caption{Median days to close and share open more than 30 days, with and without referred, duplicate and crew-logged requests.}
-\label{fig:scope}
-\end{figure}
-
-Figure~\ref{fig:scope} shows that the headline depends on which records count. With all 66,558 requests the median is 3 days and 27.0\% are over 30 days. Without the 12,076 crew-logged requests, the median rises to 7 days and the share to 32.9\%; without duplicates it falls to 2 days and 21.7\%; without all three groups (37,562 left) it is 7 days and 31.5\%. The report uses all requests, as the problem statement says.
-
-\subsection{Which variables move together?}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\textwidth]{eda_correlation_heatmap.pdf}
-\caption{Correlations between the numeric and yes-or-no variables, each pair shown once.}
-\label{fig:heat}
-\end{figure}
-
-Figure~\ref{fig:heat} ends the exploration. Correlations run from $-1$ to $+1$, and some strong pairs are linked by definition, such as days to close and being open more than 30 days (0.71). Leaving those out, being open more than 30 days goes most with being a duplicate report (0.29) and being crew-logged ($-0.29$), both over 66,558 requests. The same-type backlog goes with longer waits: 0.24 with days to close and 0.25 with being over 30 days ($n$ = 66,523), but within streetlights it is slightly negative with days ($-0.16$, $n$ = 8,488). No numeric variable comes close to request type as a divider.
-
-\section{Predictive models}
-
-\subsection{Set-up}
-
-The \textbf{regression problem} predicts days to close; the \textbf{classification problem} predicts whether a request stays open more than 30 days (1 = yes, 0 = no). Both are ordinary linear regressions; the yes-or-no one is a \emph{linear probability model}, whose prediction reads as a probability. Both use five predictors known the moment a request is submitted: \textbf{request type}, the biggest divider in Section 4; \textbf{council district}, which places the request and matches the district rule in the prescriptive plan (community was left out because it carries much the same information); \textbf{report channel}, since crew-logged requests close at once and web requests ran slow; \textbf{same-type backlog}, a sign of how busy crews are; and \textbf{month submitted}, for the February--March pothole surge. Day of week was left out: it went with under 0.5\% of the variation in either target. Categories are compared with \textbf{pothole}, \textbf{District 3}, \textbf{mobile app} and \textbf{January}. The models use 66,504 requests; 54 (0.08\%) lack the backlog (35), district (18) or channel (15), some more than one.
-
-\subsection{Model 1: days to close}
-
-With each bracket equal to 1 if the request is in that group and 0 if not:
-
-{\small
-\begin{align*}
-\text{Predicted days} = {} & 27.37 + 127.58\,[\text{Graffiti -- Code Enforcement}] \\
-& + 61.88\,[\text{Graffiti -- Private}] + 8.20\,[\text{Graffiti -- Public}] \\
-& + 335.08\,[\text{Streetlight}] + 3.67\,[\text{D1}] - 2.41\,[\text{D2}] - 27.79\,[\text{D4}] + 17.55\,[\text{D5}] \\
-& - 7.21\,[\text{D6}] - 24.62\,[\text{D7}] - 25.35\,[\text{D8}] - 19.31\,[\text{D9}] + 4.44\,[\text{Web}] \\
-& - 18.60\,[\text{Phone}] - 9.38\,[\text{Crew-logged}] - 61.15\,[\text{Other}] \\
-& - 0.0236 \times \text{Backlog} + 13.31\,[\text{Feb}] + 5.15\,[\text{Mar}] - 1.74\,[\text{Apr}] - 2.95\,[\text{May}] \\
-& - 5.42\,[\text{Jun}] - 11.75\,[\text{Jul}] - 14.42\,[\text{Aug}] - 17.02\,[\text{Sep}] - 13.77\,[\text{Oct}] \\
-& - 14.14\,[\text{Nov}] - 18.78\,[\text{Dec}]
-\end{align*}
-}
-
-\textbf{What the slopes mean.} Each number is the difference in predicted days from the baseline, holding the other predictors fixed. The intercept, 27.37 days, is the prediction for a pothole in District 3, reported by mobile in January, with no backlog. Compared with a pothole, a streetlight is predicted to take 335.08 more days (95\% range 331.8 to 338.3), Code Enforcement graffiti 127.58 more and private graffiti 61.88 more. District 5 is 17.55 days slower than District 3 and District 4 27.79 days faster; phone requests are 18.60 days faster than mobile. Each 100 open requests of the same type go with 2.36 fewer days (95\% range 2.09 to 2.62), against the longer-line expectation. February is 13.31 days slower than January; later months show fewer days, partly because they had less time to build up days before December 18, 2026. Districts 1 and 2, April, May and the ``other'' channel (4 requests) are not clearly different from zero. These are associations, not causes.
-
-\textbf{How well it fits.} The model accounts for 50.3\% of the variation in days to close (R$^2$ = 0.503, 66,504 requests); its root mean squared error, the typical miss, is 109.3 days. 13,968 predictions (21.0\%) are below 0 days, which a straight line can produce.
-
-\begin{figure}[htbp]
-\centering
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{fig_model_days_pred_vs_actual.pdf}
-\caption{Predicted against actual days to close, with the 45-degree line (66,504 requests).}
-\label{fig:pred}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\centering
-\includegraphics[width=\linewidth]{fig_model_days_residuals.pdf}
-\caption{Prediction errors (actual minus predicted days) against predicted days.}
-\label{fig:resid}
-\end{minipage}
-\end{figure}
-
-Figure~\ref{fig:pred} shows predictions bunched in three bands: below about 100 days, about 100 to 190 days, and about 270 to 400 days (streetlights), with actual waits spread widely within each. The model separates types well but says little about which request within a type will be slow. Figure~\ref{fig:resid} shows the errors widest above 100 predicted days, where misses of 250 days or more either way are common; the straight lower edge of each band is requests that closed at once.
-
-\subsection{Model 2: open more than 30 days}
-
-The predicted probability of staying open more than 30 days is:
-
-{\small
-\begin{align*}
-\text{Predicted probability} = {} & 0.0961 + 0.4343\,[\text{Graffiti -- Code Enforcement}] \\
-& + 0.2851\,[\text{Graffiti -- Private}] - 0.0926\,[\text{Graffiti -- Public}] \\
-& + 0.7104\,[\text{Streetlight}] + 0.0544\,[\text{D1}] - 0.0154\,[\text{D2}] - 0.0667\,[\text{D4}] \\
-& - 0.0076\,[\text{D5}] + 0.0490\,[\text{D6}] - 0.0628\,[\text{D7}] - 0.0639\,[\text{D8}] - 0.0445\,[\text{D9}] \\
-& + 0.0040\,[\text{Web}] - 0.0544\,[\text{Phone}] - 0.0293\,[\text{Crew-logged}] \\
-& - 0.0550\,[\text{Other}] + 0.0000222 \times \text{Backlog} + 0.1201\,[\text{Feb}] + 0.1612\,[\text{Mar}] \\
-& + 0.0316\,[\text{Apr}] + 0.0341\,[\text{May}] + 0.0422\,[\text{Jun}] + 0.0245\,[\text{Jul}] \\
-& + 0.0321\,[\text{Aug}] + 0.0376\,[\text{Sep}] + 0.0369\,[\text{Oct}] + 0.0213\,[\text{Nov}] \\
-& + 0.0740\,[\text{Dec}]
-\end{align*}
-}
-
-\textbf{What the slopes mean.} Each number times 100 is a change in \emph{percentage points}, holding the other predictors fixed. The baseline request (pothole, District 3, mobile, January, no backlog) has a predicted 9.6\% chance. Compared with a pothole, a streetlight is 71.0 points more likely (95\% range 70.1 to 72.0), Code Enforcement graffiti 43.4 points more and public graffiti 9.3 points less. March is 16.1 points more likely than January, February 12.0 and December 7.4. District 1 is 5.4 points more likely than District 3, District 4 6.7 points less. Each 100 open requests of the same type add 0.22 points (95\% range 0.14 to 0.30), the opposite direction to Model 1. District 5, web and ``other'' are not clearly different from their baselines. Again, associations, not causes.
-
-\textbf{How well it fits.} The model accounts for 45.6\% of the variation (R$^2$ = 0.456). Its average prediction, 27.0\%, equals the share actually over 30 days, as it must. Predictions run from $-0.114$ to $1.042$: \textbf{10,962 (16.5\%) fall outside 0 to 1}, 10,630 below 0 and 332 above 1, reported untrimmed. With a cutoff of 0.5, Table~\ref{tab:confusion} results.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Predicted against actual, with a cutoff of 0.5 (66,504 requests)}
-\label{tab:confusion}
-\begin{tabular}{lrrr}
-\toprule
- & Actually over 30 days & Actually not & Total \\
-\midrule
-Predicted yes & 12,401 & 4,955 & 17,356 \\
-Predicted no & 5,537 & 43,611 & 49,148 \\
-\midrule
-Total & 17,938 & 48,566 & 66,504 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The model classifies 84.2\% correctly, against 73.0\% for always guessing ``not slow'', and catches 69.1\% of the requests actually over 30 days (12,401 of 17,938), the measure in the problem statement; 4,955 of the 17,356 flagged (28.5\%) were not slow. Figure~\ref{fig:prob} shows the probabilities for each group.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.58\textwidth]{fig_model_over30_pred_by_actual.pdf}
-\caption{Predicted probability of staying open more than 30 days, for requests that were and were not.}
-\label{fig:prob}
-\end{figure}
-
-\subsection{Predictions for three cases}
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Predictions for three example requests}
-\label{tab:cases}
-\begin{tabular}{>{\raggedright}p{8.2cm} r r}
-\toprule
-Case & Predicted days & Chance over 30 days \\
-\midrule
-1. Pothole, mobile app, District 4, March, backlog of 100 & 2.4 & 19.3\% \\
-2. Streetlight, web, District 5, July, backlog of 50 & 371.5 & 82.8\% \\
-3. Code Enforcement graffiti, phone, District 8, October, backlog of 75 & 95.5 & 45.1\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:cases} gives both models' predictions for three cases the COO would ask about. Every value lies within the range seen in the data, but only 8 requests in 2025 shared case 3's type, channel and district, so its prediction rests on patterns borrowed from other requests. In case 1, March adds 5.15 days but District 4 subtracts 27.79, so the predicted wait is only 2.4 days.
-
-\section{Findings and recommendations}
-% [owner to review] This section is a cautious draft for Conrad to reword.
-
-\textbf{Answer to the descriptive question.} Requests are slowest to close for streetlights, which typically wait about a year, and for private-property and Code Enforcement graffiti, which wait weeks. Potholes are usually fast, except after the February--March surge, when four in ten waited over a month. Where service is slowest depends on type: San Ysidro and La Jolla for potholes, Clairemont Mesa for graffiti, Black Mountain Ranch and Peninsula for streetlights. In Balboa Park, Mission Beach and Carmel Valley most late requests are still open; in Downtown most were closed late.
-
-\textbf{What the models add.} Request type matters most even with district, channel, backlog and month taken into account; the other differences are a few weeks between districts and 12 to 16 points more risk for February and March. On arrival day, the yes-or-no model would flag 69.1\% of the requests that end up waiting over a month, but it cannot tell which request within a type will be slow.
-
-\textbf{What the COO should do or look at next.}
-\begin{enumerate}
-\item \textbf{Review the streetlight backlog}, which supplies 41\% of all requests open more than 30 days.
-\item \textbf{Plan pothole capacity before February}: the share waiting over a month jumps from about 2\% to 42\% after the winter surge.
-\item \textbf{Look at still-open requests} where most late requests were never finished, starting with Balboa Park, Mission Beach and Carmel Valley.
-\item \textbf{Test day-one flags}: sending requests scored 0.5 or more to a supervisor would reach most slow requests, with about one false alarm in every three or four flags. Test this on new requests before using it.
-\end{enumerate}
-
-\section{Limitations}
-
-\begin{itemize}
-\item \textbf{Coverage.} Only requests submitted in 2025, and five of the many request types. The City's dashboard counts 391,906 requests submitted in 2025, 1,934 (0.5\%) more than the files hold, without saying why.
-\item \textbf{Who is missing.} Problems nobody reported, and neighborhoods that report less readily. Twelve requests fall outside the city boundary.
-\item \textbf{Measurement.} ``Closed'' is not ``fixed''; referred requests close when passed on. Open requests are counted to December 18, 2026, so their true wait is longer, and later 2025 requests had less time to build up days. The City does not define its report channels.
-\item \textbf{What description cannot establish.} Section 4 shows where and when requests wait, not why; a slow community may simply have more streetlight requests.
-\item \textbf{How the models were judged.} Each model was judged on the same 66,504 requests used to fit it, so accuracy on new requests is likely lower. Many predictions fall below 0 days or outside 0 to 1, and 54 requests were left out.
-\end{itemize}
-
-\section{Next steps}
-
-\textbf{Testing and improving the predictions in BUAN 381.} Test the models on requests they have not seen, for example fitting on January to September and checking October to December, or fitting on 2025 and checking 2026. Improve them by letting month and backlog effects differ by request type, by modeling days on a scale suited to the long tail, and by methods that keep probabilities between 0 and 1.
-
-\textbf{The prescriptive statement again.} \emph{Decision:} each week, which newly submitted requests get expedited handling. \emph{Objective:} as few requests as possible citywide open more than 30 days. \emph{Constraint:} at most 5\% of each week's new requests can be expedited, and every council district gets at least one; an expedited request is assumed to close within 7 days and every other request to take its predicted days. \emph{Further data needed:} what expediting costs and how many requests crews can expedite each week, how long expedited requests really take, and when a problem was actually fixed.
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing_the_data}
+\input{sections/04_exploratory_analysis}
+\input{sections/05_predictive_models}
+\input{sections/06_findings_and_recommendations}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
 
 % ============================================================
-\section*{References}
-% ============================================================
-\addcontentsline{toc}{section}{References}
-
-City of San Diego, Performance \& Analytics Department. (2026). \emph{Get It Done requests} [Data set: requests closed in 2025, closed in 2026, open requests, and data dictionary]. City of San Diego Open Data Portal. Retrieved December 19, 2026, from \url{https://data.sandiego.gov/datasets/get-it-done-311/}. Released under the Open Data Commons Public Domain Dedication and Licence.
-
-City of San Diego. (2026). \emph{Get It Done 311 reports by year} [Dashboard]. Retrieved December 19, 2026, from \url{https://data.sandiego.gov/help/dashboards/getitdone-311-reports-by-year/}.
-
-SanGIS / SANDAG. (2026). \emph{Municipal boundaries} [Map file]. Retrieved December 19, 2026, from \url{https://data.sandiego.gov/datasets/gis-city-boundary/}.
-
-R Core Team. (2026). \emph{R: A language and environment for statistical computing} (Version 4.6.1). R Foundation for Statistical Computing. \url{https://www.R-project.org/}.
-
-R packages used: dplyr 1.2.1, ggplot2 4.0.3, jsonlite 2.0.0, ragg 1.5.2, readr 2.2.0 and scales 1.4.0, available from \url{https://cran.r-project.org/}.
+\nocite{*}
+\bibliographystyle{apalike}
+\bibliography{references}
 
 \newpage
 \appendix
-\section*{Appendix A: Codebook}
-\addcontentsline{toc}{section}{Appendix A: Codebook}
-
-The processed data have 66,558 rows, one per request, and 28 columns. Definitions in the full codebook are quoted from the City's data dictionary; this table gives each column's label, kind and values. File names are shortened: closed\_2025 stands for get\_it\_done\_requests\_closed\_2025\_datasd.csv, and so on. The full codebook, with definitions and sources, is \texttt{documentation/codebook.md} in the repository.
-
-{\footnotesize
-\begin{longtable}{>{\raggedright}p{3.3cm} >{\raggedright}p{4.1cm} >{\raggedright}p{1.6cm} >{\raggedright}p{4.6cm} >{\raggedright\arraybackslash}p{1.6cm}}
-\toprule Column & Label & Kind & Values in the data & Missing \\ \midrule \endhead
-request\_\allowbreak{}id & Request number & Text & 66,558 different values, 7 characters long & 0 (0.0\%) \\
-parent\_\allowbreak{}request\_\allowbreak{}id & Number of the original request this one duplicates & Text & 5,428 different values, 7 characters long & 56,945 (85.6\%) \\
-date\_\allowbreak{}submitted & Date and time the request was made & Date and time & 2025-01-01 00:21:00 to 2025-12-31 23:24:00 & 0 (0.0\%) \\
-date\_\allowbreak{}closed & Date the request was closed or referred & Date & 2025-01-01 to 2026-12-18 & 4,807 (7.2\%) \\
-days\_\allowbreak{}to\_\allowbreak{}close\_\allowbreak{}published & Days from submission to closing, as published & Number & 0 to 716 & 0 (0.0\%) \\
-request\_\allowbreak{}type & Type of service requested & Category & Graffiti - Public (25,488); Pothole (18,302); Graffiti - Code Enforcement (9,493); Street Light Maintenance (8,493) ... & 0 (0.0\%) \\
-status & Current state of the request & Category & Closed (54,141); Referred (7,610); In Process (4,488); New (319) & 0 (0.0\%) \\
-latitude & Latitude of the request & Number & 32.54 to 33.10 & 2 (\textless{}0.1\%) \\
-longitude & Longitude of the request & Number & -117.28 to -116.93 & 2 (\textless{}0.1\%) \\
-council\_\allowbreak{}district & Council district of the request & Category & 3 (17,803); 9 (11,583); 4 (8,169); 2 (7,471); 8 (7,043); 6 (4,399); 1 (4,319); 7 (3,301); 5 (2,452) & 18 (\textless{}0.1\%) \\
-community & Community of the request & Category & DOWNTOWN (6,703); MID-CITY:CITY HEIGHTS (5,458); SOUTHEASTERN SAN DIEGO (5,353); UPTOWN (4,701); MID-CITY:EASTERN AREA ... & 35 (\textless{}0.1\%) \\
-report\_\allowbreak{}channel & How the request was submitted & Category & Mobile (43,542); Crew/Self Generated (12,076); Web (9,505); Phone (1,416); CC Self Generate (3); Email (1) & 15 (\textless{}0.1\%) \\
-raw\_\allowbreak{}file & Which City file the request came from & Category & closed\_\allowbreak{}2025 (56,563); closed\_\allowbreak{}2026 (5,188) ... & 0 (0.0\%) \\
-was\_\allowbreak{}referred & Status is "Referred" (1 = yes) & Whole number & 0 (58,948); 1 (7,610) & 0 (0.0\%) \\
-is\_\allowbreak{}duplicate\_\allowbreak{}report & Duplicate of an earlier report (has a parent request) (1 = yes) & Whole number & 0 (56,945); 1 (9,613) & 0 (0.0\%) \\
-days\_\allowbreak{}to\_\allowbreak{}close & Days from submission to closing (open: to Dec 18, 2026) & Number & 0 to 716 & 0 (0.0\%) \\
-outside\_\allowbreak{}city & Location outside city limits (1 = yes) & Whole number & 0 (66,544); 1 (12) & 2 (\textless{}0.1\%) \\
-channel\_\allowbreak{}group & How it was reported, with rare channels grouped as Other & Category & Mobile (43,542); Crew/Self Generated (12,076); Web (9,505); Phone (1,416); Other (4) & 15 (\textless{}0.1\%) \\
-is\_\allowbreak{}crew\_\allowbreak{}reported & Report channel is "Crew/Self Generated" (1 = yes) & Whole number & 0 (54,482); 1 (12,076) & 0 (0.0\%) \\
-open\_\allowbreak{}over\_\allowbreak{}30 & Open more than 30 days (1 = yes) & Whole number & 0 (48,608); 1 (17,950) & 0 (0.0\%) \\
-is\_\allowbreak{}open & Still open on Dec 18, 2026 (1 = yes) & Whole number & 0 (61,751); 1 (4,807) & 0 (0.0\%) \\
-repair\_\allowbreak{}group & Request type: pothole, graffiti or streetlight & Category & Graffiti (39,763); Pothole (18,302); Streetlight (8,493) & 0 (0.0\%) \\
-submit\_\allowbreak{}date & Date submitted & Date & 2025-01-01 to 2025-12-31 & 0 (0.0\%) \\
-submit\_\allowbreak{}month & Month submitted & Category & January (5,885); February (5,802); March (8,382); April (6,482); May (5,580); June (4,999); July (5,717); August ... & 0 (0.0\%) \\
-submit\_\allowbreak{}weekday & Day of week submitted & Category & Monday (11,014); Tuesday (10,413); Wednesday (11,141); Thursday (10,586); Friday (10,324); Saturday (6,787); Sunday ... & 0 (0.0\%) \\
-submit\_\allowbreak{}week & Week submitted & Date & 2024-12-30 to 2025-12-29 & 0 (0.0\%) \\
-backlog\_\allowbreak{}at\_\allowbreak{}submission & Open requests in the same community when submitted & Whole number & 0 to 3,268 & 35 (\textless{}0.1\%) \\
-backlog\_\allowbreak{}same\_\allowbreak{}type\_\allowbreak{}at\_\allowbreak{}submission & Open requests of the same type in the same community when submitted & Whole number & 0 to 2,541 & 35 (\textless{}0.1\%) \\
-\bottomrule
-\end{longtable}
-}
-
-\section*{Appendix B: Wrangling log}
-\addcontentsline{toc}{section}{Appendix B: Wrangling log}
-
-Every change to the data, in the order it was made by the numbered scripts.
-
-{\footnotesize
-\begin{longtable}{r >{\raggedright}p{2.3cm} >{\raggedright}p{6.4cm} >{\raggedright}p{3.3cm} r}
-\toprule Step & Script & What was done & Why & Rows after \\ \midrule \endhead
-1 & 02\_\allowbreak{}combine\_\allowbreak{}files.R & Stacked the three raw files (closed 2025, closed 2026, open) into one table and added source\_\allowbreak{}file and id\_\allowbreak{}in\_\allowbreak{}multiple\_\allowbreak{}files; no rows dropped & One table for analysis; the 41 requests that appear in two files (82 rows) are kept and marked so the owner can decide about them in the cleaning step & 865,037 \\
-2 & 05\_\allowbreak{}clean.R & Plan step 1: Kept only requests submitted in 2025 (475,065 rows removed) & Study period in the problem statement & 389,972 \\
-3 & 05\_\allowbreak{}clean.R & Plan step 2: Kept five request types: Pothole, Graffiti - Public, Graffiti - Private, Graffiti - Code Enforcement, Street Light Maintenance (323,410 rows removed) & The pothole, graffiti and streetlight requests in the proposal & 66,562 \\
-4 & 05\_\allowbreak{}clean.R & Plan step 3: For 4 requests listed in two files, kept the newer row (4 rows removed) & One row per request, showing its latest state & 66,558 \\
-5 & 05\_\allowbreak{}clean.R & Plan step 4: Marked 7,610 referred requests; 0 rows removed & Results can be shown with and without them & 66,558 \\
-6 & 05\_\allowbreak{}clean.R & Plan step 5: Marked 9,613 duplicate reports (they have a parent ID); 0 rows removed & Results can be shown with and without them & 66,558 \\
-7 & 05\_\allowbreak{}clean.R & Plan step 6: Checked for requests closed before they were submitted: none in scope, 0 values changed & Safeguard if the files are downloaded again & 66,558 \\
-8 & 05\_\allowbreak{}clean.R & Plan step 7: Worked out days to close from the dates; 4 values differ from the published number by 1 day & One rule for every row & 66,558 \\
-9 & 05\_\allowbreak{}clean.R & Plan step 8: Counted days for 4,807 open requests up to December 18, 2026 & Last day in the files & 66,558 \\
-10 & 05\_\allowbreak{}clean.R & Plan step 9: Kept 6,034 waits over 365 days; 0 values changed & Long waits are what the study looks for & 66,558 \\
-11 & 05\_\allowbreak{}clean.R & Plan step 10: Kept 2 rows with no location; the location stays missing & They still count citywide & 66,558 \\
-12 & 05\_\allowbreak{}clean.R & Plan step 11: Marked 12 requests outside the city boundary; 0 rows removed & Their locations look real & 66,558 \\
-13 & 05\_\allowbreak{}clean.R & Plan step 12: Kept 35 rows with no community and 18 with no council district; the values stay missing & They still count citywide & 66,558 \\
-14 & 05\_\allowbreak{}clean.R & Plan step 13: Left community names as published; 0 values changed & No name in scope is spelled two ways & 66,558 \\
-15 & 05\_\allowbreak{}clean.R & Plan step 14: Put CC Self Generate (3) and Email (1) into "Other" in a new column; 15 blanks stay missing & Groups too small to compare & 66,558 \\
-16 & 05\_\allowbreak{}clean.R & Plan step 15: Marked 12,076 crew-logged requests; 0 rows removed & Results can be shown with and without them & 66,558 \\
-17 & 05\_\allowbreak{}clean.R & Plan step 16: Left untidy text alone; 0 values changed & It is only in columns removed in the next step & 66,558 \\
-18 & 05\_\allowbreak{}clean.R & Plan step 17: Removed 12 of the 25 combined-file columns and kept 13 & Personal information, or not needed & 66,558 \\
-19 & 05\_\allowbreak{}clean.R & Plan step 18: Renamed 10 columns & Clearer names & 66,558 \\
-20 & 05\_\allowbreak{}clean.R & Plan step 19: Set the type of 11 columns; 0 values failed to convert & Everything was stored as text & 66,558 \\
-21 & 05\_\allowbreak{}clean.R & Plan step 20: Added the remaining 7 of the 13 new columns & Needed for the breakdowns and the models & 66,558 \\
-22 & 05\_\allowbreak{}clean.R & Plan step 21: Added the number of requests already open in the same community; 35 missing because they have no community & Backlog predictor named in the scorecard & 66,558 \\
-23 & 05\_\allowbreak{}clean.R & Plan step 22: Kept all rows for the models, including 4,807 open requests counted to December 18, 2026; 0 rows removed & The owner chose to include open requests & 66,558 \\
-24 & 05\_\allowbreak{}clean.R & Plan step 23: Added the number of requests of the same type already open in the same community; 35 missing because they have no community & The owner chose this so the scorecard's backlog numbers match a column in the data; the step 21 column is kept & 66,558 \\
-\bottomrule
-\end{longtable}
-}
-
-\section*{Appendix C: AI-use statement}
-\addcontentsline{toc}{section}{Appendix C: AI-use statement}
-
-Artificial intelligence was used to assist with the project.
+\input{sections/A_codebook}
+\input{sections/B_wrangling_log}
+\input{sections/C_ai_use}
 
 \end{document}

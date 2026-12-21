@@ -71,7 +71,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `output/tables/` | Result tables, and the status, step times and file list of the last run |
 | `output/figures/` | Figures for the reports |
 | `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log. `figure_review_images/` holds the old and new figures compared in the figure review, made once and not rebuilt by any script |
-| `report/static/` | The static report's LaTeX source and PDF (still empty) |
+| `report/static/` | The static report's LaTeX project for Overleaf: `main.tex`, one file per section in `sections/`, and `numbers.tex`, `tables/`, `figures/` and `references.bib`, which `16_report_inputs.R` writes from the results |
 | `docs/` | The interactive report (`index.html`, still a placeholder) and its colors |
 | `presentation/` | The presentation document (still empty) |
 | `renv.lock` | The exact R and package versions |
@@ -98,6 +98,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `13_model_days.R` | Fits the linear regression of days to close | `data/processed/get_it_done_clean.rds`, `figure_style.R` | `model_days...` files in `output/tables/` and `output/figures/`, `documentation/model_days.md` | 4.0 |
 | `14_model_over30.R` | Fits the linear probability model of open more than 30 days | `data/processed/get_it_done_clean.rds`, `figure_style.R` | `model_over30...` files in `output/tables/` and `output/figures/`, `documentation/model_over30.md` | 1.4 |
 | `15_model_cases.R` | Predicts three example cases with both models | `data/processed/get_it_done_clean.rds`, the two estimate tables in `output/tables/` | `output/tables/model_cases.csv`, `documentation/model_cases.md` | 0.7 |
+| `16_report_inputs.R` | Builds what the static report takes from the results: every number in its text, its tables and fitted equations, its appendix tables, its bibliography and copies of its figures | `output/tables/`, `output/figures/`, `documentation/wrangling_log.md`, `documentation/codebook.md`, `documentation/data_provenance.md`, `documentation/software_versions.txt` | `report/static/numbers.tex`, `report/static/tables/`, `report/static/figures/`, `report/static/references.bib` | 0.3 |
 
 Three other files have no number because they are not steps. `figure_style.R` sets the look and colors of every figure, and `functions_city_boundary.R` checks whether a location is inside the city. `record_versions.R` writes the version records, and should be run only on the computer that produced the results.
 

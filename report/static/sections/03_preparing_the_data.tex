@@ -1,0 +1,9 @@
+\section{Preparing the data}
+\label{sec:prep}
+
+Numbered R scripts combined and cleaned the files, so every step can be repeated \citep{r_core} (full log in Appendix B, Table~\ref{tab:wrangling}). Table~\ref{tab:rows} shows the decisions that changed the row count.
+
+\input{tables/cleaning_rows}
+
+% CR: the draft said "Section 4.6" here, but the headline without these records is the next sub-section; the reference below now points to it.
+Other decisions removed no rows but matter for reading the results. \textbf{Open requests are kept} and counted to December 18, 2026; dropping them would hide the slowest requests. \textbf{Long waits are kept}: \val{long-waits} requests waited over 365 days, which is what the study looks for. \textbf{Three kinds of records are marked, not removed}: \val{referred-n} referred requests (passed to another agency, which closes the City's request), \val{duplicates-n} duplicate reports and \val{crew-n} crew-logged requests, all graffiti; Section~\ref{sec:scope} shows the headline without them. Days to close are worked out from the dates with one rule (\val{days-differ} differ by a day from the City's number), \val{other-n-word} rare-channel requests are grouped as ``other'', \val{outside-n} requests outside the city are marked, and \textbf{street addresses and residents' descriptions were removed} as personal information. Two counts were added for the models: requests already open in the same community on arrival, overall and of the same type.

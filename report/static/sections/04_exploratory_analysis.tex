@@ -1,0 +1,89 @@
+\section{Exploratory analysis}
+\label{sec:eda}
+
+This section answers the descriptive statement one sub-question at a time. ``Over 30 days'' means open more than 30 days, with open requests counted to December 18, 2026, and $n$ is the number of requests. These are patterns, not causes.
+
+\subsection{How long do requests take?}
+\label{sec:howlong}
+
+% CR: "at least a quarter" is in words: the first quartile of days to close is 0 (output/tables/eda_q01_days_spread.csv).
+Most requests close quickly, but a long tail waits months. The median is \val{median-all} days and at least a quarter close the day they arrive, while the mean is \val{mean-all} days and the longest wait \val{max-days} days ($n$ = \val{n-all}), so this report uses the median as the typical wait. In all, \val{over30-n} requests (\val{over30-pct}\%) were open more than 30 days: \val{late-closed-n} closed late and \val{open-n} were still open.
+
+\subsection{Which request types wait longest?}
+\label{sec:types}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.64\textwidth]{fig03_days_to_close_by_type.pdf}
+\caption{Days to close by request type (log scale), with the share open more than 30 days (\val{n-all} requests).}
+\label{fig:type}
+\end{figure}
+
+Figure~\ref{fig:type} shows that request type is the biggest divider. Streetlights had a median of \val{sl-median} days and \val{sl-pct}\% over 30 days (\val{sl-over} of \val{sl-n}); potholes \val{ph-median} days and \val{ph-pct}\% (\val{ph-over} of \val{ph-n}). Graffiti as a whole had a median of \val{gr-median} day and \val{gr-pct}\% over 30 days (\val{gr-over} of \val{gr-n}), but its services differ: Code Enforcement graffiti \val{ce-median} days and \val{ce-pct}\% ($n$ = \val{ce-n}), private-property graffiti \val{pr-median} days and \val{pr-pct}\% ($n$ = \val{pr-n}), public graffiti \val{pu-median} days and \val{pu-pct}\% ($n$ = \val{pu-n}). Streetlights supply \val{sl-over} of the \val{over30-n} requests over 30 days (\val{sl-share-of-late}\%).
+
+\subsection{Which communities wait longest, within each request type?}
+\label{sec:communities}
+
+% CR: the caption's rule of 30 requests is the figure's own threshold, not a result.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\textwidth]{fig08_slowest_communities_by_type.pdf}
+\caption{The slowest community planning areas within each request type, by median days to close. The \val{q08-small} of \val{q08-groups} community and type groups with fewer than 30 requests are left out.}
+\label{fig:community}
+\end{figure}
+
+A single community ranking would mostly reflect each community's share of streetlights, so Figure~\ref{fig:community} ranks communities within each type. It shows that no community is slowest for everything. For potholes, San Ysidro (\val{c-ph-sanysidro-median} days, $n$ = \val{c-ph-sanysidro-n}) and La Jolla (\val{c-ph-lajolla-median} days, $n$ = \val{c-ph-lajolla-n}) are slowest, against \val{c-ph-city} days citywide; for graffiti, Clairemont Mesa (\val{c-gr-clairemont-median} days, $n$ = \val{c-gr-clairemont-n}, against \val{c-gr-city}); for streetlights, Black Mountain Ranch (\val{c-sl-bmr-median} days, $n$ = \val{c-sl-bmr-n}, against \val{c-sl-city}) and Peninsula (\val{c-sl-peninsula-median} days, $n$ = \val{c-sl-peninsula-n}). La Jolla is among the slowest for both potholes and streetlights (\val{c-sl-lajolla-median} days, $n$ = \val{c-sl-lajolla-n}).
+
+\subsection{When in the year do requests fall behind?}
+\label{sec:month}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.66\textwidth]{fig09_over_30_by_month_and_type.pdf}
+\caption{Share of requests open more than 30 days, by month submitted and request type (2025).}
+\label{fig:month}
+\end{figure}
+
+Figure~\ref{fig:month} shows that potholes reported in February and March fell far behind: \val{ph-feb-pct}\% (\val{ph-feb-over} of \val{ph-feb-n}) and \val{ph-mar-pct}\% (\val{ph-mar-over} of \val{ph-mar-n}) were open more than 30 days, against \val{ph-maynov-min}\% to \val{ph-maynov-max}\% from May to November and \val{ph-dec-pct}\% in December ($n$ = \val{ph-dec-n}). Graffiti stayed between \val{gr-month-min}\% and \val{gr-month-max}\% every month and streetlights between \val{sl-month-min}\% and \val{sl-month-max}\%, so their slowness is year-round, not seasonal.
+
+\subsection{Does the report channel matter?}
+\label{sec:channel}
+
+Crew-logged requests closed at once (median \val{crew-median} days; \val{crew-over} of \val{crew-n} over 30 days), and all are graffiti. Among residents' channels, web requests waited longest (median \val{web-median} days, \val{web-pct}\% over 30 days, $n$ = \val{web-n}), ahead of phone (\val{phone-median} days, \val{phone-pct}\%, $n$ = \val{phone-n}) and the mobile app (\val{mobile-median} days, \val{mobile-pct}\%, $n$ = \val{mobile-n}). Much of the web gap reflects request type: \val{web-sl-share}\% of web requests are streetlights, against \val{mobile-sl-share}\% of mobile ones. Within potholes, channel medians are close (\val{ph-channel-min} to \val{ph-channel-max} days); within streetlights, phone requests had a median of \val{sl-phone-median} days against \val{sl-mobile-median} for mobile ($n$ = \val{sl-phone-n} phone requests).
+
+\subsection{In the slowest communities, are late requests still open or closed late?}
+\label{sec:stillopen}
+
+% CR: the caption's rules (at least 30 requests, over 40%) are the figure's own thresholds, not results.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\textwidth]{fig12_late_requests_still_open.pdf}
+\caption{The \val{f12-count-word} communities with at least 30 requests and over 40\% open more than 30 days: late requests still open and closed late.}
+\label{fig:stillopen}
+\end{figure}
+
+Figure~\ref{fig:stillopen} shows two kinds of slowness. In Balboa Park \val{so-balboa-pct}\% of the \val{so-balboa-late} late requests were still open, as were \val{so-missionbeach-pct}\% of \val{so-missionbeach-late} in Mission Beach and \val{so-carmel-pct}\% of \val{so-carmel-late} in Carmel Valley: requests never finished. In Scripps Miramar Ranch only \val{so-scripps-pct}\% of \val{so-scripps-late} were still open, and in Downtown (\val{so-downtown-n} requests) \val{so-downtown-pct}\% of \val{so-downtown-late}: requests closed, but late.
+
+\subsection{Does it matter which records are counted?}
+\label{sec:scope}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.66\textwidth]{fig11_headline_by_records_included.pdf}
+\caption{Median days to close and share open more than 30 days, with and without referred, duplicate and crew-logged requests.}
+\label{fig:scope}
+\end{figure}
+
+Figure~\ref{fig:scope} shows that the headline depends on which records count. With all \val{n-all} requests the median is \val{scope-all-median} days and \val{scope-all-pct}\% are over 30 days. Without the \val{scope-nocrew-removed} crew-logged requests, the median rises to \val{scope-nocrew-median} days and the share to \val{scope-nocrew-pct}\%; without duplicates it falls to \val{scope-nodup-median} days and \val{scope-nodup-pct}\%; without all three groups (\val{scope-none-left} left) it is \val{scope-none-median} days and \val{scope-none-pct}\%. The report uses all requests, as the problem statement says.
+
+\subsection{Which variables move together?}
+\label{sec:corr}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{eda_correlation_heatmap.pdf}
+\caption{Correlations between the numeric and yes-or-no variables, each pair shown once.}
+\label{fig:heat}
+\end{figure}
+
+Figure~\ref{fig:heat} ends the exploration. Correlations run from $-1$ to $+1$, and some strong pairs are linked by definition, such as days to close and being open more than 30 days (\val{r-days-over30}). Leaving those out, being open more than 30 days goes most with being a duplicate report (\val{r-over30-dup}) and being crew-logged ($\val{r-over30-crew}$), both over \val{n-all} requests. The same-type backlog goes with longer waits: \val{r-backlog-days} with days to close and \val{r-backlog-over30} with being over 30 days ($n$ = \val{r-backlog-n}), but within streetlights it is slightly negative with days ($\val{r-backlog-sl-days}$, $n$ = \val{r-backlog-sl-n}). No numeric variable comes close to request type as a divider.

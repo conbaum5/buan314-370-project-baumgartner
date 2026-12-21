@@ -1,0 +1,35 @@
+% Written by scripts/16_report_inputs.R. Do not edit by hand.
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{r >{\raggedright}p{2.2cm} >{\raggedright}p{6.2cm} >{\raggedright}p{3.2cm} r}
+\caption{Wrangling log: every change to the data, in order}\label{tab:wrangling}\\
+\toprule Step & Script & What was done & Why & Rows after \\ \midrule \endfirsthead
+\multicolumn{5}{l}{\emph{Table~\ref{tab:wrangling}, continued}} \\
+\toprule Step & Script & What was done & Why & Rows after \\ \midrule \endhead
+1 & 02\_\allowbreak{}combine\_\allowbreak{}files.R & Stacked the three raw files (closed 2025, closed 2026, open) into one table and added source\_\allowbreak{}file and id\_\allowbreak{}in\_\allowbreak{}multiple\_\allowbreak{}files; no rows dropped & One table for analysis; the 41 requests that appear in two files (82 rows) are kept and marked so the owner can decide about them in the cleaning step & 865,037 \\
+2 & 05\_\allowbreak{}clean.R & Plan step 1: Kept only requests submitted in 2025 (475,065 rows removed) & Study period in the problem statement & 389,972 \\
+3 & 05\_\allowbreak{}clean.R & Plan step 2: Kept five request types: Pothole, Graffiti - Public, Graffiti - Private, Graffiti - Code Enforcement, Street Light Maintenance (323,410 rows removed) & The pothole, graffiti and streetlight requests in the proposal & 66,562 \\
+4 & 05\_\allowbreak{}clean.R & Plan step 3: For 4 requests listed in two files, kept the newer row (4 rows removed) & One row per request, showing its latest state & 66,558 \\
+5 & 05\_\allowbreak{}clean.R & Plan step 4: Marked 7,610 referred requests; 0 rows removed & Results can be shown with and without them & 66,558 \\
+6 & 05\_\allowbreak{}clean.R & Plan step 5: Marked 9,613 duplicate reports (they have a parent ID); 0 rows removed & Results can be shown with and without them & 66,558 \\
+7 & 05\_\allowbreak{}clean.R & Plan step 6: Checked for requests closed before they were submitted: none in scope, 0 values changed & Safeguard if the files are downloaded again & 66,558 \\
+8 & 05\_\allowbreak{}clean.R & Plan step 7: Worked out days to close from the dates; 4 values differ from the published number by 1 day & One rule for every row & 66,558 \\
+9 & 05\_\allowbreak{}clean.R & Plan step 8: Counted days for 4,807 open requests up to December 18, 2026 & Last day in the files & 66,558 \\
+10 & 05\_\allowbreak{}clean.R & Plan step 9: Kept 6,034 waits over 365 days; 0 values changed & Long waits are what the study looks for & 66,558 \\
+11 & 05\_\allowbreak{}clean.R & Plan step 10: Kept 2 rows with no location; the location stays missing & They still count citywide & 66,558 \\
+12 & 05\_\allowbreak{}clean.R & Plan step 11: Marked 12 requests outside the city boundary; 0 rows removed & Their locations look real & 66,558 \\
+13 & 05\_\allowbreak{}clean.R & Plan step 12: Kept 35 rows with no community and 18 with no council district; the values stay missing & They still count citywide & 66,558 \\
+14 & 05\_\allowbreak{}clean.R & Plan step 13: Left community names as published; 0 values changed & No name in scope is spelled two ways & 66,558 \\
+15 & 05\_\allowbreak{}clean.R & Plan step 14: Put CC Self Generate (3) and Email (1) into "Other" in a new column; 15 blanks stay missing & Groups too small to compare & 66,558 \\
+16 & 05\_\allowbreak{}clean.R & Plan step 15: Marked 12,076 crew-logged requests; 0 rows removed & Results can be shown with and without them & 66,558 \\
+17 & 05\_\allowbreak{}clean.R & Plan step 16: Left untidy text alone; 0 values changed & It is only in columns removed in the next step & 66,558 \\
+18 & 05\_\allowbreak{}clean.R & Plan step 17: Removed 12 of the 25 combined-file columns and kept 13 & Personal information, or not needed & 66,558 \\
+19 & 05\_\allowbreak{}clean.R & Plan step 18: Renamed 10 columns & Clearer names & 66,558 \\
+20 & 05\_\allowbreak{}clean.R & Plan step 19: Set the type of 11 columns; 0 values failed to convert & Everything was stored as text & 66,558 \\
+21 & 05\_\allowbreak{}clean.R & Plan step 20: Added the remaining 7 of the 13 new columns & Needed for the breakdowns and the models & 66,558 \\
+22 & 05\_\allowbreak{}clean.R & Plan step 21: Added the number of requests already open in the same community; 35 missing because they have no community & Backlog predictor named in the scorecard & 66,558 \\
+23 & 05\_\allowbreak{}clean.R & Plan step 22: Kept all rows for the models, including 4,807 open requests counted to December 18, 2026; 0 rows removed & The owner chose to include open requests & 66,558 \\
+24 & 05\_\allowbreak{}clean.R & Plan step 23: Added the number of requests of the same type already open in the same community; 35 missing because they have no community & The owner chose this so the scorecard's backlog numbers match a column in the data; the step 21 column is kept & 66,558 \\
+\bottomrule
+\end{longtable}
+}

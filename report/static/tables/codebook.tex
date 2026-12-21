@@ -1,0 +1,39 @@
+% Written by scripts/16_report_inputs.R. Do not edit by hand.
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright}p{3.0cm} >{\raggedright}p{3.6cm} >{\raggedright}p{1.5cm} >{\raggedright}p{4.6cm} >{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Codebook of the processed data}\label{tab:codebook}\\
+\toprule Column & Label & Kind & Values in the data & Missing \\ \midrule \endfirsthead
+\multicolumn{5}{l}{\emph{Table~\ref{tab:codebook}, continued}} \\
+\toprule Column & Label & Kind & Values in the data & Missing \\ \midrule \endhead
+request\_\allowbreak{}id & Request number & Text & 66,558 different values, 7 characters long & 0 (0.0\%) \\
+parent\_\allowbreak{}request\_\allowbreak{}id & Number of the original request this one duplicates & Text & 5,428 different values, 7 characters long & 56,945 (85.6\%) \\
+date\_\allowbreak{}submitted & Date and time the request was made & Date and time & 2025-01-01 00:21:00 to 2025-12-31 23:24:00 & 0 (0.0\%) \\
+date\_\allowbreak{}closed & Date the request was closed or referred & Date & 2025-01-01 to 2026-12-18 & 4,807 (7.2\%) \\
+days\_\allowbreak{}to\_\allowbreak{}close\_\allowbreak{}published & Days from submission to closing, as published & Number & 0 to 716 & 0 (0.0\%) \\
+request\_\allowbreak{}type & Type of service requested & Category & Graffiti - Public (25,488); Pothole (18,302); Graffiti - Code Enforcement (9,493); Street Light Maintenance (8,493) ... & 0 (0.0\%) \\
+status & Current state of the request & Category & Closed (54,141); Referred (7,610); In Process (4,488); New (319) & 0 (0.0\%) \\
+latitude & Latitude of the request & Number & 32.54 to 33.10 & 2 (\textless{}0.1\%) \\
+longitude & Longitude of the request & Number & -117.28 to -116.93 & 2 (\textless{}0.1\%) \\
+council\_\allowbreak{}district & Council district of the request & Category & 3 (17,803); 9 (11,583); 4 (8,169); 2 (7,471); 8 (7,043); 6 (4,399); 1 (4,319); 7 (3,301); 5 (2,452) & 18 (\textless{}0.1\%) \\
+community & Community of the request & Category & DOWNTOWN (6,703); MID-CITY:CITY HEIGHTS (5,458); SOUTHEASTERN SAN DIEGO (5,353); UPTOWN (4,701); MID-CITY:EASTERN AREA ... & 35 (\textless{}0.1\%) \\
+report\_\allowbreak{}channel & How the request was submitted & Category & Mobile (43,542); Crew/Self Generated (12,076); Web (9,505); Phone (1,416); CC Self Generate (3); Email (1) & 15 (\textless{}0.1\%) \\
+raw\_\allowbreak{}file & Which City file the request came from & Category & closed\_\allowbreak{}2025 (56,563); closed\_\allowbreak{}2026 (5,188) ... & 0 (0.0\%) \\
+was\_\allowbreak{}referred & Status is "Referred" (1 = yes) & Whole number & 0 (58,948); 1 (7,610) & 0 (0.0\%) \\
+is\_\allowbreak{}duplicate\_\allowbreak{}report & Duplicate of an earlier report (has a parent request) (1 = yes) & Whole number & 0 (56,945); 1 (9,613) & 0 (0.0\%) \\
+days\_\allowbreak{}to\_\allowbreak{}close & Days from submission to closing (open: to Dec 18, 2026) & Number & 0 to 716 & 0 (0.0\%) \\
+outside\_\allowbreak{}city & Location outside city limits (1 = yes) & Whole number & 0 (66,544); 1 (12) & 2 (\textless{}0.1\%) \\
+channel\_\allowbreak{}group & How it was reported, with rare channels grouped as Other & Category & Mobile (43,542); Crew/Self Generated (12,076); Web (9,505); Phone (1,416); Other (4) & 15 (\textless{}0.1\%) \\
+is\_\allowbreak{}crew\_\allowbreak{}reported & Report channel is "Crew/Self Generated" (1 = yes) & Whole number & 0 (54,482); 1 (12,076) & 0 (0.0\%) \\
+open\_\allowbreak{}over\_\allowbreak{}30 & Open more than 30 days (1 = yes) & Whole number & 0 (48,608); 1 (17,950) & 0 (0.0\%) \\
+is\_\allowbreak{}open & Still open on Dec 18, 2026 (1 = yes) & Whole number & 0 (61,751); 1 (4,807) & 0 (0.0\%) \\
+repair\_\allowbreak{}group & Request type: pothole, graffiti or streetlight & Category & Graffiti (39,763); Pothole (18,302); Streetlight (8,493) & 0 (0.0\%) \\
+submit\_\allowbreak{}date & Date submitted & Date & 2025-01-01 to 2025-12-31 & 0 (0.0\%) \\
+submit\_\allowbreak{}month & Month submitted & Category & January (5,885); February (5,802); March (8,382); April (6,482); May (5,580); June (4,999); July (5,717); August ... & 0 (0.0\%) \\
+submit\_\allowbreak{}weekday & Day of week submitted & Category & Monday (11,014); Tuesday (10,413); Wednesday (11,141); Thursday (10,586); Friday (10,324); Saturday (6,787); Sunday ... & 0 (0.0\%) \\
+submit\_\allowbreak{}week & Week submitted & Date & 2024-12-30 to 2025-12-29 & 0 (0.0\%) \\
+backlog\_\allowbreak{}at\_\allowbreak{}submission & Open requests in the same community when submitted & Whole number & 0 to 3,268 & 35 (\textless{}0.1\%) \\
+backlog\_\allowbreak{}same\_\allowbreak{}type\_\allowbreak{}at\_\allowbreak{}submission & Open requests of the same type in the same community when submitted & Whole number & 0 to 2,541 & 35 (\textless{}0.1\%) \\
+\bottomrule
+\end{longtable}
+}
