@@ -127,6 +127,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 121 | 2026-12-20 | Just put in appendix C: artificial intelligence was used to assist with the project. | Put the sentence in Appendix C of the static report and in the README's AI-use statement, replacing the placeholders | report/static/main.tex, README.md, documentation/prompt_log.md |
 | 122 | 2026-12-21 | See Prompt 122 below (LaTeX project) | Split the static report into a main file and one file per section, with every result number, table, equation, appendix table and the bibliography written by the new script 16_report_inputs.R from output/tables; sentences unchanged, unclear points marked with % CR: comments | report/static/main.tex, report/static/sections/, report/static/numbers.tex, report/static/tables/, report/static/references.bib, report/static/figures/, scripts/16_report_inputs.R, scripts/00_run_all.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 | 123 | 2026-12-21 | See Prompt 123 below (number audit) | Checked every number in the report text, tables and equations against output/tables and the wrangling log with a throwaway script outside the project; changed nothing in the report | documentation/prompt_log.md |
+| 124 | 2026-12-21 | See Prompt 124 below (Overleaf PDF) | Saved the PDF Overleaf compiled from report/static (18 pages, no errors; owner did not edit in Overleaf) as report/static_report.pdf, checked its checksum, and linked it in the README | report/static_report.pdf, README.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -602,4 +603,15 @@ Ask: Find every number in the report text. For each, give the sentence, the numb
 Constraints: Change nothing. Allow for rounding, and say where you did.
 
 Verify: End with two lists: numbers that do not match their source, and numbers with no source.
+```
+
+### Prompt 124
+
+```text
+Do this
+
+1. In Overleaf, open the New project menu and choose Existing project (.zip) (labeled Upload project on some accounts). Drop in the zip file.
+2. Press Recompile. If it fails, copy the first error from the log into Prompt 10.4.
+3. Fix problems in your project folder, make a new zip, and upload again. If you edit in Overleaf directly, download the source afterwards and put it back into `report/static`. Your repository must always hold the latest version.
+4. Download the PDF, save it in `report/`, then commit and push.     can you do this? it didnt give me an error
 ```

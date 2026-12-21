@@ -6,7 +6,7 @@ An analysis, written in R, of how long the City of San Diego takes to close poth
 
 | Report | Link |
 |---|---|
-| Static report (PDF) | _[link to come]_ |
+| Static report (PDF) | [report/static_report.pdf](report/static_report.pdf), compiled in Overleaf from `report/static/` |
 | Interactive report | _[link to come]_ |
 | Presentation document | _[link to come]_ |
 
@@ -71,6 +71,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `output/tables/` | Result tables, and the status, step times and file list of the last run |
 | `output/figures/` | Figures for the reports |
 | `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log. `figure_review_images/` holds the old and new figures compared in the figure review, made once and not rebuilt by any script |
+| `report/static_report.pdf` | The static report as compiled in Overleaf from `report/static/` |
 | `report/static/` | The static report's LaTeX project for Overleaf: `main.tex`, one file per section in `sections/`, and `numbers.tex`, `tables/`, `figures/` and `references.bib`, which `16_report_inputs.R` writes from the results |
 | `docs/` | The interactive report (`index.html`, still a placeholder) and its colors |
 | `presentation/` | The presentation document (still empty) |
