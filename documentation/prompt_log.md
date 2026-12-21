@@ -135,6 +135,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 129 | 2026-12-21 | See Prompt 129 below (Figure 1 in the page) | Drew Figure 1 in docs/index.html as SVG from the page's data block (same boxes, log scale, labels, title, colors and source note as the prototype), with hover and keyboard text in codebook labels and a button that splits graffiti into its three services; made a side-by-side image with the prototype and checked three values against the processed data; then wrapped the labels above each box within their own column, as in the prototype, so they no longer run together | docs/index.html, documentation/figure_review_images/fig01_page_vs_prototype.png, documentation/prompt_log.md |
 | 130 | 2026-12-21 | Repeat the prompt for all the other figures | Drew Figures 2 to 9 in docs/index.html with the page's own JavaScript from the data block, in the same form, titles and colors as the prototypes: hover and keyboard text in codebook labels on every figure, a median/share ranking switch (Figure 2), a share/requests switch (Figures 3 and 4) and a button that hides pairs linked by definition (Figure 6); extended scripts/17_page_data.R with display names, the counts for the captions and the model figure summaries (5-day grids of counts for Figures 7 and 8, 0.025-wide bar counts for Figure 9, nothing sampled) and logged them; made a side-by-side image for each figure, checked three values per figure against the processed data and the refitted models, and ran 00_run_all.R (RUN COMPLETE) | scripts/17_page_data.R, docs/data/page_data.json, docs/index.html, documentation/wrangling_log.md, documentation/figure_review_images/fig02_page_vs_prototype.png to fig09_page_vs_prototype.png, output/tables/run_log.csv, output/tables/run_status.txt, documentation/prompt_log.md |
 | 131 | 2026-12-21 | See Prompt 131 below (the explorer) | Built the explorer in docs/index.html with the page's own JavaScript: radio buttons for the request type, three "include" checkboxes (all ticked to start, so it opens on 66,558 requests, median 3 days, 27.0%), the planned two-panel chart (selection next to all requests of the type) and a table that update together, a one-sentence instruction, a message for a selection with no rows, and the crew-logged box grayed out for potholes and streetlights; checked four combinations against the processed data and made a screenshot image | docs/index.html, documentation/figure_review_images/explorer_page.png, documentation/prompt_log.md |
+| 132 | 2026-12-21 | See Prompt 132 below (check of the finished page) | Report only, nothing fixed: checked that each of the 9 report figures is drawn by the page (no image elements or data URIs; Tables 1-4 and the two equations are still placeholders), every number in the page's text against output/tables and the wrangling log (all match; one 'under 0.5' bound) and against the static report's text, that the page loads nothing from elsewhere, that a lone copy works offline with no console errors, and every figure and control at 360 and 390 px (Figure 2's size legend runs past the right edge) | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -679,4 +680,16 @@ Ask: Build the explorer in its placeholder: those two controls, one chart that r
 Constraints: The page's own JavaScript only. Sensible starting values for every control. If a selection leaves no rows, show a message, not an error or an empty chart. The controls must work by touch and by keyboard.
 
 Verify: Give me three combinations of settings and the summary I should see for each, computed by a script from the processed data and not by the page.
+```
+
+### Prompt 132
+
+```text
+Context: docs/index.html is complete. Every number in it should match the static report and the files in output/tables.
+
+Ask: Check five things and report on each: that every figure in the static report has a counterpart in the page, drawn by the page and not an image file; every number in the page's text against its source; that the page is one file with nothing loaded from elsewhere; that it still works when copied alone to an empty folder; and that every figure and control works at phone width.
+
+Constraints: Report only; fix nothing until I have seen the list.
+
+Verify: Give me the file size, the list of mismatched numbers, and the list of anything the page loads from outside itself. Both lists should be empty.
 ```
