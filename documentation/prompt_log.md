@@ -134,6 +134,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 128 | 2026-12-21 | See Prompt 128 below (interactive page) | Wrote docs/index.html by hand: the report's sections in its own words, a table of contents, labeled placeholders for Figures 1-9, Tables 1-4, the two equations and the explorer, the project colors and a phone-width layout; script 17 now writes the page data and every number in the text into the page; checked that the page loads nothing from the internet | docs/index.html, scripts/17_page_data.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 | 129 | 2026-12-21 | See Prompt 129 below (Figure 1 in the page) | Drew Figure 1 in docs/index.html as SVG from the page's data block (same boxes, log scale, labels, title, colors and source note as the prototype), with hover and keyboard text in codebook labels and a button that splits graffiti into its three services; made a side-by-side image with the prototype and checked three values against the processed data; then wrapped the labels above each box within their own column, as in the prototype, so they no longer run together | docs/index.html, documentation/figure_review_images/fig01_page_vs_prototype.png, documentation/prompt_log.md |
 | 130 | 2026-12-21 | Repeat the prompt for all the other figures | Drew Figures 2 to 9 in docs/index.html with the page's own JavaScript from the data block, in the same form, titles and colors as the prototypes: hover and keyboard text in codebook labels on every figure, a median/share ranking switch (Figure 2), a share/requests switch (Figures 3 and 4) and a button that hides pairs linked by definition (Figure 6); extended scripts/17_page_data.R with display names, the counts for the captions and the model figure summaries (5-day grids of counts for Figures 7 and 8, 0.025-wide bar counts for Figure 9, nothing sampled) and logged them; made a side-by-side image for each figure, checked three values per figure against the processed data and the refitted models, and ran 00_run_all.R (RUN COMPLETE) | scripts/17_page_data.R, docs/data/page_data.json, docs/index.html, documentation/wrangling_log.md, documentation/figure_review_images/fig02_page_vs_prototype.png to fig09_page_vs_prototype.png, output/tables/run_log.csv, output/tables/run_status.txt, documentation/prompt_log.md |
+| 131 | 2026-12-21 | See Prompt 131 below (the explorer) | Built the explorer in docs/index.html with the page's own JavaScript: radio buttons for the request type, three "include" checkboxes (all ticked to start, so it opens on 66,558 requests, median 3 days, 27.0%), the planned two-panel chart (selection next to all requests of the type) and a table that update together, a one-sentence instruction, a message for a selection with no rows, and the crew-logged box grayed out for potholes and streetlights; checked four combinations against the processed data and made a screenshot image | docs/index.html, documentation/figure_review_images/explorer_page.png, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -666,4 +667,16 @@ Ask: Rebuild this figure in its placeholder using the page's own CSS and JavaScr
 Constraints: No charting library and no image file. Any text shown on hover uses the codebook labels and units with sensibly rounded numbers, never raw variable names. Same colors as the prototype. Change nothing else on the page.
 
 Verify: Show the prototype and the page version side by side. Tell me three values to read off the page version and what each should be, taken from the processed data and not from the page.
+```
+
+### Prompt 131
+
+```text
+Context: My decision-maker is the City of San Diego's Chief Operating Officer (COO). With the explorer they should be able to answer how slow is each request type, and how much does the answer depend on which records are counted by choosing a request type (all, potholes, graffiti or streetlights) and which records to include (checkboxes for duplicates, referred requests and crew-logged requests).
+
+Ask: Build the explorer in its placeholder: those two controls, one chart that responds to them, and a small table with the number of requests, the median days to close and the share open more than 30 days that updates with it. Add a one-sentence instruction above it.
+
+Constraints: The page's own JavaScript only. Sensible starting values for every control. If a selection leaves no rows, show a message, not an error or an empty chart. The controls must work by touch and by keyboard.
+
+Verify: Give me three combinations of settings and the summary I should see for each, computed by a script from the processed data and not by the page.
 ```

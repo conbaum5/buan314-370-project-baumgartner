@@ -122,6 +122,25 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
 .chart-area .mark:hover .hit, .chart-area .mark:focus .hit { fill: rgba(0, 0, 0, 0.05); }
 .chart-area .mark:focus rect:not(.hit), .chart-area .mark:focus circle:not(.hit) { stroke: var(--base-text); stroke-width: 2; }
 .chart-area canvas:focus { outline: 2px solid var(--correlation-negative); outline-offset: 2px; }
+/* The explorer */
+.explorer-instruction { margin: 0 0 0.6rem; }
+.explorer-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; margin-bottom: 0.8rem; }
+.explorer-controls fieldset { border: 1px solid var(--base-gridline); border-radius: 4px; margin: 0; padding: 0.4rem 0.7rem 0.6rem; }
+.explorer-controls legend { font-weight: 700; font-size: 0.9rem; padding: 0 0.3rem; }
+.explorer-controls label { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.3rem; cursor: pointer; border-radius: 4px; }
+.explorer-types { display: flex; flex-wrap: wrap; gap: 0 0.6rem; }
+.explorer-types legend { width: 100%; }
+.explorer-controls input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; accent-color: var(--base-neutral-bar); }
+.explorer-controls input:focus-visible { outline: 3px solid var(--correlation-negative); outline-offset: 2px; }
+.explorer-controls label:has(input:disabled) { color: var(--base-text-secondary); cursor: not-allowed; }
+.explorer-controls small { color: var(--base-text-secondary); font-size: 0.78rem; }
+.explorer-include label { flex-wrap: wrap; row-gap: 0; }
+.explorer-empty { padding: 1rem; border: 1px dashed var(--base-neutral-bar-light); border-radius: 4px; color: var(--base-text-secondary); }
+.explorer-table { width: 100%; border-collapse: collapse; margin: 0.6rem 0; font-size: 0.9rem; }
+.explorer-table caption { text-align: left; font-size: 0.82rem; color: var(--base-text-secondary); padding-bottom: 0.3rem; }
+.explorer-table th, .explorer-table td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--base-gridline); vertical-align: top; }
+.explorer-table td:not(:first-child), .explorer-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.explorer-table td:first-child { color: var(--base-text-secondary); }
 </style>
 </head>
 <body>
@@ -405,7 +424,36 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
 <section id="explorer">
 <h2>Explorer</h2>
 <figure id="explorer-view" data-view="explorer" data-records="explorer">
-  <div class="placeholder tall"><p class="label">Explorer: headline numbers by request type and which requests are included</p><p class="note">Interactive explorer goes here: a request type menu, three “leave out” boxes (referred, duplicates, crew-logged), two panels and a summary line.</p><p class="note data-status"></p></div>
+  <p class="explorer-instruction">Choose a request type and tick or untick the boxes to see how long requests take to close and how much the answer depends on which records are counted.</p>
+  <div class="chart explorer" id="explorer-chart">
+    <div class="explorer-controls">
+      <fieldset class="explorer-types">
+        <legend>Request type</legend>
+        <label><input type="radio" name="explorer-type" value="All types" checked> All types</label>
+        <label><input type="radio" name="explorer-type" value="Pothole"> Potholes</label>
+        <label><input type="radio" name="explorer-type" value="Graffiti"> Graffiti</label>
+        <label><input type="radio" name="explorer-type" value="Streetlight"> Streetlights</label>
+      </fieldset>
+      <fieldset class="explorer-include">
+        <legend>Include these requests</legend>
+        <label><input type="checkbox" name="include-duplicates" checked> <span>Duplicate reports</span> <small data-label="is_duplicate_report"></small></label>
+        <label><input type="checkbox" name="include-referred" checked> <span>Referred requests</span> <small data-label="was_referred"></small></label>
+        <label><input type="checkbox" name="include-crew" checked> <span>Crew-logged requests</span> <small data-label="is_crew_reported"></small></label>
+      </fieldset>
+    </div>
+    <h4 class="chart-title" aria-live="polite"></h4>
+    <div class="chart-legend"></div>
+    <div class="chart-area"></div>
+    <div class="chart-tip" hidden></div>
+    <p class="explorer-empty" hidden role="status"></p>
+    <table class="explorer-table">
+      <caption>Summary for the selection, next to all requests of the same type</caption>
+      <thead><tr><th scope="col">Measure</th><th scope="col">Your selection</th><th scope="col" class="all-head">All requests of this type</th></tr></thead>
+      <tbody aria-live="polite"></tbody>
+    </table>
+    <p class="chart-source"></p>
+    <noscript><p class="note">The explorer needs JavaScript.</p></noscript>
+  </div>
 </figure>
 </section>
 
@@ -1284,6 +1332,98 @@ drawCountGrid("fig-8-chart", {
     P.text(svg, 0, 0, "% of requests in the panel", { transform: "translate(" + (fs + 1) + "," + (y0 / 2) + ") rotate(-90)", "text-anchor": "middle", "font-size": fs + 1 });
     c.resize(svg, W, y0 + 2 * fs + 14);
   }
+  c.run(draw);
+})();
+// ---- The explorer: headline numbers by request type and which requests are included -------------
+// Every number comes from the "explorer" part of the data block: one row for each request type and
+// each combination of the three boxes, written by scripts/17_page_data.R from the processed data.
+(function () {
+  var P = PageFig; if (!P) return;
+  var c = P.chart("explorer-chart"); if (!c) return;
+  var rows = P.data.explorer, L = P.labels, root = c.root;
+  var empty = root.querySelector(".explorer-empty"), table = root.querySelector(".explorer-table"), body = table.querySelector("tbody");
+  Array.prototype.forEach.call(root.querySelectorAll("small[data-label]"), function (s) {
+    s.textContent = P.plain(L[s.getAttribute("data-label")]);  // the codebook definition
+  });
+  var typeInputs = root.querySelectorAll("input[name=explorer-type]");
+  var dup = root.querySelector("input[name=include-duplicates]"), ref = root.querySelector("input[name=include-referred]"), crew = root.querySelector("input[name=include-crew]");
+  var crewTotal = rows.filter(function (r) { return r.request_type === "All types" && !r.leave_out_referred && !r.leave_out_duplicates; })
+                     .reduce(function (a, r) { return r.leave_out_crew_logged ? a - r.n : a + r.n; }, 0);  // crew-logged requests of all types
+  function find(type, outRef, outDup, outCrew) {
+    return rows.filter(function (r) { return r.request_type === type && r.leave_out_referred === outRef && r.leave_out_duplicates === outDup && r.leave_out_crew_logged === outCrew; })[0];
+  }
+  function state() {
+    var type = "All types";
+    Array.prototype.forEach.call(typeInputs, function (i) { if (i.checked) type = i.value; });
+    return { type: type, outRef: !ref.checked, outDup: !dup.checked, outCrew: !crew.checked };
+  }
+  function hasCrew(type) { var a = find(type, false, false, false), b = find(type, false, false, true); return a && b && a.n !== b.n; }
+  function color(type) { return type === "All types" ? "var(--base-neutral-bar)" : "var(--type-" + type.toLowerCase() + ")"; }
+  function share(r) { return (100 * r.over_30_count / r.n).toFixed(1) + "%"; }
+  function med(x) { return x === Math.round(x) ? P.days(x) : x.toFixed(1) + " days"; }  // a median can fall halfway between two days
+  function describe(s) {
+    var gone = [];
+    if (s.outDup) gone.push("duplicate reports"); if (s.outRef) gone.push("referred requests"); if (s.outCrew && hasCrew(s.type)) gone.push("crew-logged requests");
+    var what = s.type === "All types" ? "All request types" : s.type + " requests";
+    if (!gone.length) return what + ", every request counted";
+    return what + " without " + (gone.length === 1 ? gone[0] : gone.slice(0, -1).join(", ") + " and " + gone[gone.length - 1]);
+  }
+  function draw() {
+    var s = state(), crewOk = hasCrew(s.type);
+    crew.disabled = !crewOk;
+    crew.closest("label").title = crewOk ? "" : "All " + P.num(crewTotal) + " crew-logged requests are graffiti, so this box changes nothing for this type";
+    var sel = find(s.type, s.outRef, s.outDup, crewOk ? s.outCrew : false), all = find(s.type, false, false, false);
+    c.title(describe(s));
+    c.hide();
+    if (!sel || !sel.n) {
+      c.area.innerHTML = ""; table.hidden = true; root.querySelector(".chart-legend").innerHTML = "";
+      empty.hidden = false; empty.textContent = "No requests match this selection. Tick at least one box or choose another request type.";
+      c.source("");
+      return;
+    }
+    empty.hidden = true; table.hidden = false;
+    c.legend('<span><span class="swatch" style="background:' + color(s.type) + '"></span>Your selection</span>' +
+             '<span><span class="swatch" style="background:var(--base-neutral-bar-light)"></span>All requests of this type</span>');
+    // Table
+    var cells = [["Number of requests", P.num(sel.n) + " of " + P.num(all.n), P.num(all.n)],
+                 ["Median days from submission to closing", med(sel.median_days), med(all.median_days)],
+                 [P.plain(L.open_over_30), share(sel) + " (" + P.num(sel.over_30_count) + ")", share(all) + " (" + P.num(all.over_30_count) + ")"]];
+    body.innerHTML = cells.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+    // Chart: two panels, each with the selection and all requests of the type
+    var W = c.width(), narrow = W < 560, fs = narrow ? 11 : 12, stacked = narrow;
+    var labelW = narrow ? 92 : 118, gap = 28, panelW = stacked ? W - labelW - 10 : (W - labelW - gap - 10) / 2, barH = narrow ? 24 : 28, rowH = barH + 14;
+    var svg = c.svg(W, 100, fs), y = 4, bottom = 0;
+    var panels = [{ name: ["Median days from", "submission to closing"], v: function (r) { return r.median_days; }, t: function (r) { return med(r.median_days); }, unit: "days" },
+                  { name: [P.plain(L.open_over_30), "(% of requests)"], v: function (r) { return 100 * r.over_30_count / r.n; }, t: share, unit: "%" }];
+    var bars = [{ r: sel, name: ["Your", "selection"], fill: color(s.type) }, { r: all, name: ["All requests", "of this type"], fill: "var(--base-neutral-bar-light)" }];
+    panels.forEach(function (p, k) {
+      var px = labelW + (stacked ? 0 : k * (panelW + gap)), py = stacked ? y : 4;
+      P.text(svg, px, py + fs + 2, p.name, { "font-weight": 700, "font-size": fs + 1 });
+      py += 2 * (fs + 1) * 1.15 + 12;
+      var M = Math.max(p.v(sel), p.v(all)), hi = p.unit === "%" ? Math.min(100, Math.max(10, M * 1.35)) : Math.max(4, M * 1.35);
+      var x = P.scale(0, hi, px, px + panelW), tk = P.ticks(0, hi, narrow ? 3 : 4);
+      tk.forEach(function (t) {
+        P.el("line", { x1: x(t), x2: x(t), y1: py - 4, y2: py + 2 * rowH, stroke: "var(--base-gridline)" }, svg);
+        P.text(svg, x(t), py + 2 * rowH + fs + 4, P.num(t) + (p.unit === "%" ? "%" : ""), { "text-anchor": "middle", "font-size": fs - 1 });
+      });
+      bars.forEach(function (b, i) {
+        var by = py + i * rowH + 7, g = P.el("g", {}, svg);
+        if (k === 0 || stacked) P.text(svg, labelW - 8, by + barH / 2 - fs * 0.25, b.name, { "text-anchor": "end" });
+        P.el("rect", { x: 0, y: by - 6, width: W, height: rowH, fill: "transparent", "class": "hit" }, g);
+        P.el("rect", { x: px, y: by, width: Math.max(1, x(p.v(b.r)) - px), height: barH, style: "fill:" + b.fill }, g);
+        P.text(g, x(p.v(b.r)) + 6, by + barH / 2 + fs * 0.35, p.t(b.r), { "font-weight": 700 });
+        c.hover(g, "<b>" + b.name.join(" ") + "</b><span class=\"sub\">" + describe(i === 0 ? s : { type: s.type }) + "</span>" +
+          "Number of requests: " + P.num(b.r.n) + "<br>Median days from submission to closing: " + med(b.r.median_days) + "<br>" +
+          P.plain(L.open_over_30) + ": " + share(b.r) + " (" + P.num(b.r.over_30_count) + ")");
+      });
+      bottom = Math.max(bottom, py + 2 * rowH + fs + 10);
+      if (stacked) y = bottom + 14;
+    });
+    c.resize(svg, W, bottom + 4);
+    c.source(P.source(all.n, "Your selection counts " + P.num(sel.n) + " of these " + P.num(all.n) + (s.type === "All types" ? "" : " " + s.type.toLowerCase()) +
+      " requests. Days for requests still open are counted to Dec 18, 2026. All " + P.num(crewTotal) + " crew-logged requests are graffiti, so that box is grayed out for potholes and streetlights."));
+  }
+  Array.prototype.forEach.call(root.querySelectorAll(".explorer-controls input"), function (i) { i.addEventListener("change", draw); });
   c.run(draw);
 })();
 </script>
