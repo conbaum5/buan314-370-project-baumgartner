@@ -141,6 +141,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 135 | 2026-12-21 | See Prompt 135 below (check of the published page) | Report only, nothing changed: the published page is byte-for-byte docs/index.html (282,725 bytes, last changed in a750036, no uncommitted changes); all 53 links on it work (5 to GitHub, 48 to places in the page) | documentation/prompt_log.md |
 | 136 | 2026-12-21 | [sent the recompiled Overleaf PDF] | Replaced report/static_report.pdf with the PDF recompiled in Overleaf (6,214,674 bytes, MD5 bb3759c4918c91b63692b33a1a03749d, 18 pages); compared its text and links with the previous PDF: the only change is the title page, where [link to come] is now the clickable interactive report address | report/static_report.pdf, documentation/prompt_log.md |
 | 137 | 2026-12-21 | We are skipping the entirety of the presentation part. The professor said that we don't have to do that part. | Removed the presentation from the project's descriptions: the README's Presentation document row and presentation/ folder row, the slides and presentation/ mentions in CLAUDE.md, two slide mentions in documentation/figure_review.md and two in comments in scripts/figure_style.R; the report and the interactive page never mentioned a presentation, so they are unchanged | CLAUDE.md, README.md, documentation/figure_review.md, scripts/figure_style.R, documentation/prompt_log.md |
+| 138 | 2026-12-21 | See Prompt 138 below (postmortem evidence) | Counted, from the prompt log, wrangling log and commit history only, the prompts, repeats and corrections, failed checkpoints, errors the owner caught and returns to earlier parts for each of the 15 tasks, with the date, row and commit behind each count; no ratings or explanations | documentation/postmortem_evidence.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -709,4 +710,16 @@ Ask: Fetch the published page and check that it is the same version as docs/inde
 Constraints: Report only.
 
 Verify: List each link with working or broken beside it.
+```
+
+### Prompt 138
+
+```text
+Context: The project is finished. I am writing a postmortem on how well you worked as a partner on each of these tasks: brainstorming research questions · refining the problem statements · searching for data · checking data viability · collecting data and recording provenance · cleaning and preprocessing · building the codebook · exploratory analysis · prototyping the visualizations · the interactive HTML report · regression models · version control and GitHub · the replication package · the static report in LaTeX · preparing the presentation. The record is in documentation/prompt_log.md, the wrangling log and the commit history.
+
+Ask: For each task, count from the record: the prompts I gave; the times I had to ask again or correct you; the checkpoints that failed on the first try; the errors of yours that I caught, each with its log entry quoted; and the times the task sent me back to an earlier part. Save the result as a table in documentation/postmortem_evidence.md.
+
+Constraints: Report from the record only. Where the record is silent, write "no record." Do not rate yourself, do not explain anything away, and do not draft any part of my postmortem.
+
+Verify: Give the date of every log entry behind each count, so I can check three of them myself.
 ```
