@@ -7,7 +7,7 @@ An analysis, written in R, of how long the City of San Diego takes to close poth
 | Report | Link |
 |---|---|
 | Static report (PDF) | [report/static_report.pdf](report/static_report.pdf), compiled in Overleaf from `report/static/` |
-| Interactive report | _[link to come]_ |
+| Interactive report | [https://conbaum5.github.io/buan314-370-project-baumgartner/](https://conbaum5.github.io/buan314-370-project-baumgartner/) (GitHub Pages, from `docs/index.html`) |
 | Presentation document | _[link to come]_ |
 
 ## Problem statements
@@ -73,7 +73,7 @@ The last six are the packages the scripts load. The master script checks that th
 | `documentation/` | Proposal, data provenance, audit, codebook, cleaning log, model pages and prompt log. `figure_review_images/` holds the old and new figures compared in the figure review, made once and not rebuilt by any script |
 | `report/static_report.pdf` | The static report as compiled in Overleaf from `report/static/` |
 | `report/static/` | The static report's LaTeX project for Overleaf: `main.tex`, one file per section in `sections/`, and `numbers.tex`, `tables/`, `figures/` and `references.bib`, which `16_report_inputs.R` writes from the results |
-| `docs/` | The interactive report (`index.html`: hand-written, with its styling, script and data inside it; the figures are still placeholders), its colors and its data (`data/page_data.json`, written by `17_page_data.R`, which also writes the same data and the text's numbers into `index.html`) |
+| `docs/` | The interactive report (`index.html`: hand-written, with its styling, script and data inside it; published at https://conbaum5.github.io/buan314-370-project-baumgartner/), its colors and its data (`data/page_data.json`, written by `17_page_data.R`, which also writes the same data and the text's numbers into `index.html`) |
 | `presentation/` | The presentation document (still empty) |
 | `renv.lock` | The exact R and package versions |
 | `CLAUDE.md` | The project rules that Claude Code follows |
