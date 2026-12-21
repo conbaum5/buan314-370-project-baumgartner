@@ -4,7 +4,7 @@ This is a course project in exploratory data analysis. I am the analyst and deci
 
 ## Tools
 - Language: R for all data work, analysis, models and figures. Do not switch languages.
-- Visualizations are prototyped with any plotting library in that language. The finished versions are saved by the numbered scripts, and those files are the ones used in the LaTeX report and in the slides. Quick trials go in the scratch folder.
+- Visualizations are prototyped with any plotting library in that language. The finished versions are saved by the numbered scripts, and those files are the ones used in the LaTeX report. Quick trials go in the scratch folder.
 - The HTML report shows the same visualizations, rebuilt in its own CSS and JavaScript. Do not paste image files into it.
 - The static report is LaTeX, compiled in Overleaf.
 - The interactive report is one hand-written HTML file with its CSS and JavaScript inside it. No page generators, no notebooks exported to HTML, no libraries loaded from the web.
@@ -36,7 +36,7 @@ This is a course project in exploratory data analysis. I am the analyst and deci
 ## Project facts
 - Project: "San Diego City Efficiency", BUAN 314-370, by Conrad Baumgartner. Data: City of San Diego "Get It Done" service requests (data.sandiego.gov). See documentation/proposal.md for the problem statements and scorecard.
 - GitHub: https://github.com/conbaum5/buan314-370-project-baumgartner (public, branch main, pushed over SSH).
-- Folders: data/raw (as downloaded), data/processed (written by scripts), documentation/, scripts/ (numbered 01_, 02_, ... and run in order by scripts/00_run_all.R), output/tables, output/figures, report/static (LaTeX source and PDF), presentation/, docs/index.html (the interactive report; GitHub Pages serves docs/).
+- Folders: data/raw (as downloaded), data/processed (written by scripts), documentation/, scripts/ (numbered 01_, 02_, ... and run in order by scripts/00_run_all.R), output/tables, output/figures, report/static (LaTeX source and PDF), docs/index.html (the interactive report; GitHub Pages serves docs/).
 - scratch/ is for quick trials. Git ignores it, and nothing there may be relied on.
 - Never commit a file over 50 MB. Git cannot ignore by size: .githooks/pre-commit blocks such commits, and any large file is added to .gitignore by path, with download steps in documentation/data_provenance.md. The raw Get It Done CSVs for 2025 and 2026 are over 100 MB each.
 - Personal information includes the public_description and street_address columns: keep them out of charts, the web page and any shared file.

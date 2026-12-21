@@ -44,7 +44,7 @@ scale_fill_correlation <- function(...) {
 }
 
 # ---- Theme ----------------------------------------------------------------
-# White background, light gridlines, and text that can be read on a slide
+# White background, light gridlines, and text large enough to read easily
 theme_project <- function(base_size = 16) {
   white <- element_rect(fill = col_base[["background"]], color = NA)
   theme_minimal(base_size = base_size) +
@@ -65,7 +65,7 @@ caption_project <- function(n, note = NULL) {
 }
 
 # ---- Saving ---------------------------------------------------------------
-# Saves a PNG (for slides) and a PDF (for LaTeX) in output/figures. Sizes are in
+# Saves a PNG and a PDF (for LaTeX) in output/figures. Sizes are in
 # inches. The PDF's time stamp is fixed, so an unchanged figure gives an
 # unchanged file.
 save_figure <- function(plot, name, width = 10, height = 6) {

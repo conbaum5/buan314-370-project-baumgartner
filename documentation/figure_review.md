@@ -15,7 +15,7 @@ Problems are listed most serious first. n is the number of requests. Numbers com
 | Caption with source and number of rows | Yes | Yes | Yes | Yes | Yes | Yes |
 | Text readable at 6.5 inches | **No** (4 to 6 point) | Yes | Mostly | Yes | Yes | Yes |
 
-The captions of the five numbered figures are about 8 point: readable in the report, too small to rely on in a slide.
+The captions of the five numbered figures are about 8 point: readable in the report.
 
 ## Correlation heat map (`eda_correlation_heatmap`)
 
@@ -64,7 +64,7 @@ The captions of the five numbered figures are about 8 point: readable in the rep
 | 8.2 | The median hides the long waits | Takes San Ysidro as the worst for potholes; its median is higher than La Jolla's (13 and 11 days), but 14.9% of its requests (25 of 168) were open over 30 days against 36.1% in La Jolla (433 of 1,201) | Write the share over 30 days beside each dot |
 | 8.3 | Some ranks rest on few requests: Sabre Springs 30, Carmel Mountain Ranch 35, Barrio Logan 36 | Trusts every rank equally | Write n beside each name, or raise the minimum |
 | 8.4 | Ties look like ranks: six communities share a graffiti median of 3 days, and the order among them is by share over 30 days, which is not stated | Thinks Carmel Valley is slower than Encanto Neighborhoods | State the tie rule in the caption |
-| 8.5 | It is 8.6 inches tall and has 31 rows | Cannot read it on a slide | Show the top five per type on the slide |
+| 8.5 | It is 8.6 inches tall and has 31 rows | Hard to take in at a glance | Show the top five per type |
 
 **Different chart form?** No. A dot plot with panels suits this comparison. Five communities per type instead of ten would make the title's point faster.
 
