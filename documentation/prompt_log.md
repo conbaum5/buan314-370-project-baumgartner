@@ -132,6 +132,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 126 | 2026-12-21 | [sent the recompiled Overleaf PDF] | Replaced report/static_report.pdf with the new Overleaf compile (18 pages, with the sourced band numbers) after checking its checksum and text | report/static_report.pdf, documentation/prompt_log.md |
 | 127 | 2026-12-21 | See Prompt 127 below (page data) | Wrote scripts/17_page_data.R, which builds one summary per view in the interactive plan into docs/data/page_data.json (58 KB, no row per request, codebook labels); added it to the master script, recorded each summary in the wrangling log, and checked a number per view against output/tables | scripts/17_page_data.R, docs/data/page_data.json, documentation/wrangling_log.md, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
 | 128 | 2026-12-21 | See Prompt 128 below (interactive page) | Wrote docs/index.html by hand: the report's sections in its own words, a table of contents, labeled placeholders for Figures 1-9, Tables 1-4, the two equations and the explorer, the project colors and a phone-width layout; script 17 now writes the page data and every number in the text into the page; checked that the page loads nothing from the internet | docs/index.html, scripts/17_page_data.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
+| 129 | 2026-12-21 | See Prompt 129 below (Figure 1 in the page) | Drew Figure 1 in docs/index.html as SVG from the page's data block (same boxes, log scale, labels, title, colors and source note as the prototype), with hover and keyboard text in codebook labels and a button that splits graffiti into its three services; made a side-by-side image with the prototype and checked three values against the processed data | docs/index.html, documentation/figure_review_images/fig01_page_vs_prototype.png, documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -652,4 +653,16 @@ Ask: Write docs/index.html by hand. Put in the sections, my wording, a table of 
 Constraints: One file. No page generator, no template, no library, font or image loaded from the web. Use my wording from the static report, shortened only where I mark it. Use the project's colors. It must read well at phone width.
 
 Verify: Open the file in my browser. List every address the page tries to load from the internet; the list should be empty.
+```
+
+### Prompt 129
+
+```text
+Context: Figure 1 of my report shows days to close for each request type (potholes, graffiti, streetlights); the prototype is in output/figures. In the page it will be INTERACTIVE: the reader can hover over a box to see its median, quartiles and number of requests. … Give it a title that states my finding: Streetlight requests take far longer to close than potholes or graffiti. Its data are already in the page's data block.
+
+Ask: Rebuild this figure in its placeholder using the page's own CSS and JavaScript, so that it shows the same data in the same form as the prototype, and add the interaction if one is planned. Give it the same title that is already assigned in the static report, with labeled axes, units, a legend and a caption with the source and the number of rows.
+
+Constraints: No charting library and no image file. Any text shown on hover uses the codebook labels and units with sensibly rounded numbers, never raw variable names. Same colors as the prototype. Change nothing else on the page.
+
+Verify: Show the prototype and the page version side by side. Tell me three values to read off the page version and what each should be, taken from the processed data and not from the page.
 ```

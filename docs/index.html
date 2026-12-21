@@ -95,6 +95,22 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
   .placeholder { min-height: 11rem; }
   .placeholder.tall { min-height: 16rem; }
 }
+/* Figure 1: days to close by request type (drawn by the script at the end of the page) */
+.chart { position: relative; }
+.chart-title { font-size: 1.05rem; line-height: 1.35; margin: 0 0 0.6rem; }
+.chart-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.4rem; font-size: 0.85rem; }
+.chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; color: var(--base-text); }
+.chart-legend .swatch { display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.3rem; vertical-align: -0.1rem; border: 1px solid var(--base-text); border-radius: 2px; }
+.chart-controls button { font: inherit; padding: 0.35rem 0.7rem; border: 1px solid var(--base-neutral-bar); border-radius: 4px; background: var(--base-background); color: var(--base-text); cursor: pointer; }
+.chart-controls button[aria-pressed="true"] { background: var(--base-neutral-bar); color: var(--base-background); }
+.chart-area svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-area .column:focus { outline: none; }
+.chart-area .column:focus .hit, .chart-area .column:hover .hit { fill: rgba(0, 0, 0, 0.04); }
+.chart-tip { position: absolute; z-index: 2; max-width: 16rem; padding: 0.5rem 0.65rem; background: var(--base-background); border: 1px solid var(--base-neutral-bar-light); border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); font-size: 0.82rem; line-height: 1.4; pointer-events: none; }
+.chart-tip b { display: block; font-size: 0.9rem; }
+.chart-tip .sub { color: var(--base-text-secondary); display: block; margin-bottom: 0.25rem; }
+.chart-notes { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; }
+.chart-source { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--base-text-secondary); }
 </style>
 </head>
 <body>
@@ -196,7 +212,18 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
 <h3 id="types">4.2 Which request types wait longest?</h3>
 <p><a href="#fig-1">Figure 1</a> shows that request type is the biggest divider. Streetlights had a median of <span class="v" data-v="sl-median">370</span> days and <span class="v" data-v="sl-pct">86.1</span>% over 30 days (<span class="v" data-v="sl-over">7,312</span> of <span class="v" data-v="sl-n">8,493</span>); potholes <span class="v" data-v="ph-median">5</span> days and <span class="v" data-v="ph-pct">15.9</span>% (<span class="v" data-v="ph-over">2,901</span> of <span class="v" data-v="ph-n">18,302</span>). Graffiti as a whole had a median of <span class="v" data-v="gr-median">1</span> day and <span class="v" data-v="gr-pct">19.5</span>% over 30 days (<span class="v" data-v="gr-over">7,737</span> of <span class="v" data-v="gr-n">39,763</span>), but its services differ: Code Enforcement graffiti <span class="v" data-v="ce-median">46</span> days and <span class="v" data-v="ce-pct">56.5</span>% (<i>n</i> = <span class="v" data-v="ce-n">9,493</span>), private-property graffiti <span class="v" data-v="pr-median">21</span> days and <span class="v" data-v="pr-pct">39.0</span>% (<i>n</i> = <span class="v" data-v="pr-n">4,782</span>), public graffiti <span class="v" data-v="pu-median">0</span> days and <span class="v" data-v="pu-pct">2.0</span>% (<i>n</i> = <span class="v" data-v="pu-n">25,488</span>). Streetlights supply <span class="v" data-v="sl-over">7,312</span> of the <span class="v" data-v="over30-n">17,950</span> requests over 30 days (<span class="v" data-v="sl-share-of-late">41</span>%).</p>
 <figure id="fig-1" data-view="fig03" data-records="fig03_boxes fig03_outliers">
-  <div class="placeholder tall"><p class="label">Figure 1: Days to close by request type</p><p class="note">Interactive figure goes here.</p><p class="note data-status"></p></div>
+  <div class="chart" id="fig-1-chart">
+    <h4 class="chart-title" id="fig-1-title"></h4>
+    <div class="chart-controls">
+      <div class="chart-legend" aria-label="Colors"></div>
+      <button type="button" aria-pressed="false">Split graffiti into its three services</button>
+    </div>
+    <div class="chart-area"></div>
+    <div class="chart-tip" hidden></div>
+    <ul class="chart-notes" hidden></ul>
+    <p class="chart-source"></p>
+    <noscript><p class="note">This figure needs JavaScript to draw.</p></noscript>
+  </div>
   <figcaption><b>Figure 1.</b> Days to close by request type (log scale), with the share open more than 30 days (<span class="v" data-v="n-all">66,558</span> requests).</figcaption>
 </figure>
 
@@ -372,6 +399,186 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
     var status = fig.querySelector(".data-status");
     if (status) status.textContent = "Data in the page: " + total.toLocaleString("en-US") + " records.";
   });
+})();
+// Figure 1: days to close by request type, drawn as SVG from the data block (fig03).
+// Same form as output/figures/fig03_days_to_close_by_type: boxes on a log(days + 1) axis,
+// whiskers and outlying requests as worked out by scripts/17_page_data.R. Hover or focus
+// a column for its numbers; the button splits graffiti into its three services.
+(function () {
+  var block = document.getElementById("page-data");
+  var root = document.getElementById("fig-1-chart");
+  if (!block || !root) return;
+  var data = JSON.parse(block.textContent);
+  var boxes = data.fig03.boxes, outliers = data.fig03.outliers, labels = data.meta.labels;
+  var area = root.querySelector(".chart-area"), tip = root.querySelector(".chart-tip");
+  var notes = root.querySelector(".chart-notes"), button = root.querySelector("button");
+  var SVG = "http://www.w3.org/2000/svg";  // the SVG namespace name; nothing is loaded from it
+  var split = false;
+
+  function find(name) { return boxes.filter(function (b) { return b.group === name; })[0]; }
+  function num(x) { return x.toLocaleString("en-US"); }
+  function plain(label) { return label.replace(/ \(1 = yes\)$/, ""); }
+  function days(x) {
+    var v = (x < 10 && x !== Math.round(x)) ? Math.round(x * 10) / 10 : Math.round(x);
+    return v + (v === 1 ? " day" : " days");
+  }
+  function pctFromCounts(k, n, smallDecimals) {
+    var p = 100 * k / n;
+    return (smallDecimals && p < 10) ? p.toFixed(1) : p.toFixed(0);
+  }
+  var types = ["Streetlight", "Pothole", "Graffiti"];
+  // Slowest first, as in the prototype: order the three types by median days.
+  types.sort(function (a, b) { return find(b).median_days - find(a).median_days; });
+  var services = boxes.filter(function (b) { return b.level === "graffiti service"; });
+  function color(b) { return "var(--type-" + (b.level === "type" ? b.group : "Graffiti").toLowerCase() + ")"; }
+  function groups() {
+    var out = [];
+    types.forEach(function (t) { if (split && t === "Graffiti") out = out.concat(services); else out.push(find(t)); });
+    return out;
+  }
+
+  // Title, legend and source note, with every number taken from the data
+  var sl = find("Streetlight"), ph = find("Pothole"), gr = find("Graffiti");
+  function share(b) { return pctFromCounts(b.over_30_count, b.n, false) + "%"; }
+  document.getElementById("fig-1-title").textContent =
+    "Streetlight requests took a median of " + days(sl.median_days) + " to close and " + share(sl) +
+    " were open more than 30 days, compared with " + days(ph.median_days) + " and " + share(ph) +
+    " for potholes and " + days(gr.median_days) + " and " + share(gr) + " for graffiti.";
+  var legend = root.querySelector(".chart-legend");
+  legend.innerHTML = "<span>" + labels.repair_group.split(":")[0] + ":</span>" + types.map(function (t) {
+    return '<span><span class="swatch" style="background:' + color(find(t)) + '"></span>' + t + "</span>";
+  }).join("");
+  var stillOpen = boxes.filter(function (b) { return b.level === "type"; }).reduce(function (s, b) { return s + b.still_open_count; }, 0);
+  root.querySelector(".chart-source").textContent =
+    "Source: City of San Diego, Get It Done (data.sandiego.gov), 2025 requests. n = " + num(data.meta.requests) + " requests. " +
+    "The vertical axis is the log of days + 1, so requests closed in 0 days can be shown. " +
+    "Boxes show the middle half of requests and the line is the median; whiskers reach up to 1.5 box lengths on this scale, and points are requests beyond them. " +
+    "Still open means open on Dec 18, 2026; days for those " + num(stillOpen) + " requests are counted to that date.";
+
+  function name(b) { return b.level === "type" ? b.group : b.group.replace(/^Graffiti - /, ""); }
+  function tipHTML(b) {
+    var head = b.level === "type" ? b.group : b.group.replace(" - ", ": ");
+    var sub = b.level === "type" ? labels.repair_group.split(":")[0] : labels.request_type;
+    return "<b>" + head + "</b><span class=\"sub\">" + sub + "</span>" +
+      "Number of requests: " + num(b.n) + "<br>" +
+      "Median days from submission to closing: " + days(b.median_days) + "<br>" +
+      "Middle half (25th to 75th percentile): " + days(b.q1_days).replace(/ days?$/, "") + " to " + days(b.q3_days) + "<br>" +
+      plain(labels.open_over_30) + ": " + b.over_30_percent.toFixed(1) + "% (" + num(b.over_30_count) + ")<br>" +
+      plain(labels.is_open) + ": " + b.still_open_percent.toFixed(1) + "% (" + num(b.still_open_count) + ")";
+  }
+  function dotHTML(b, o) {
+    return "<b>" + days(o.days) + "</b><span class=\"sub\">" + (b.level === "type" ? b.group : b.group.replace(" - ", ": ")) + "</span>" +
+      num(o.requests) + (o.requests === 1 ? " request" : " requests") + " beyond the whiskers";
+  }
+  function showTip(html, x, y) {
+    tip.innerHTML = html; tip.hidden = false;
+    var w = root.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = Math.min(Math.max(0, x + 12), w - tw), top = y - th - 12;
+    if (top < 0) top = y + 16;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+  function pointer(e) { var r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(SVG, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function text(parent, x, y, lines, attrs) {
+    var t = el("text", Object.assign({ x: x, y: y }, attrs || {}), parent);
+    lines.forEach(function (line, i) { var s = el("tspan", { x: x, dy: i ? "1.15em" : 0 }, t); s.textContent = line; });
+    return t;
+  }
+  function wrapWords(str, maxChars) {
+    var words = str.split(" "), lines = [], line = "";
+    words.forEach(function (w) {
+      if (line && (line + " " + w).length > maxChars) { lines.push(line); line = w; } else line = line ? line + " " + w : w;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  var ticks = [0, 1, 7, 30, 90, 365, 700], top = Math.log1p(760);
+  function draw() {
+    var gs = groups(), W = Math.max(300, area.clientWidth), narrow = W < 560;
+    var fs = narrow ? 11 : 13, colGuess = (W - (narrow ? 60 : 88)) / gs.length, maxChars = Math.max(8, Math.floor(colGuess / (fs * 0.6)));
+    // Labels above each column (wide screens), worked out first so the top margin fits them
+    var heads = gs.map(function (b) {
+      return {
+        share: wrapWords(share(b) + " open more than 30 days (" + num(b.over_30_count) + " of " + num(b.n) + ")", maxChars),
+        open: wrapWords(pctFromCounts(b.still_open_count, b.n, true) + "% still open (" + num(b.still_open_count) + ")", Math.floor(maxChars * 1.1))
+      };
+    });
+    var headLines = narrow ? 0 : Math.max.apply(null, heads.map(function (h) { return h.share.length + h.open.length; }));
+    var xLabels = gs.map(function (b) { return wrapWords(name(b), maxChars); });
+    var xLines = Math.max.apply(null, xLabels.map(function (l) { return l.length; })) + (split ? 1 : 0);
+    var m = { left: narrow ? 58 : 82, right: narrow ? 6 : 56, top: narrow ? 12 : 22 + headLines * fs * 1.15 + 8, bottom: 30 + xLines * fs * 1.15 + 16 };
+    var plotH = narrow ? 300 : 380, H = m.top + plotH + m.bottom, plotW = W - m.left - m.right, colW = plotW / gs.length;
+    function y(v) { return m.top + plotH - (Math.log1p(v) / top) * plotH * 0.97 - plotH * 0.03; }
+
+    area.innerHTML = "";
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img",
+      "aria-label": document.getElementById("fig-1-title").textContent, "font-size": fs, fill: "var(--base-text)" }, area);
+    ticks.forEach(function (t) {
+      el("line", { x1: m.left, x2: W - m.right, y1: y(t), y2: y(t), stroke: "var(--base-gridline)", "stroke-width": 1 }, svg);
+      text(svg, m.left - 6, y(t) + fs * 0.35, [String(t)], { "text-anchor": "end", fill: "var(--base-text)" });
+    });
+    el("line", { x1: m.left, x2: W - m.right, y1: y(30), y2: y(30), stroke: "var(--base-text-secondary)", "stroke-width": 1, "stroke-dasharray": "5 4" }, svg);
+    text(svg, m.left + 4, y(30) - 5, ["30 days"], { fill: "var(--base-text-secondary)", "font-size": fs - 1 });
+    var yTitle = wrapWords(labels.days_to_close + ", in days, log scale", Math.floor(plotH / (fs * 0.55)));
+    text(svg, 0, 0, yTitle, { transform: "translate(" + (fs + 2) + "," + (m.top + plotH / 2) + ") rotate(-90)", "text-anchor": "middle", x: 0 })
+      .setAttribute("dy", -(yTitle.length - 1) * 0.5 + "em");
+
+    gs.forEach(function (b, i) {
+      var cx = m.left + colW * (i + 0.5), bw = Math.min(colW * 0.5, 130);
+      var g = el("g", { "class": "column", tabindex: 0, role: "img", "aria-label": tipHTML(b).replace(/<br>/g, ". ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() }, svg);
+      el("rect", { "class": "hit", x: cx - colW / 2, y: m.top, width: colW, height: plotH, fill: "transparent" }, g);
+      el("line", { x1: cx, x2: cx, y1: y(b.whisker_low), y2: y(b.box_low), stroke: "var(--base-text)", "stroke-width": 1.5 }, g);
+      el("line", { x1: cx, x2: cx, y1: y(b.box_high), y2: y(b.whisker_high), stroke: "var(--base-text)", "stroke-width": 1.5 }, g);
+      el("rect", { x: cx - bw / 2, y: y(b.box_high), width: bw, height: Math.max(1, y(b.box_low) - y(b.box_high)), style: "fill:" + color(b), stroke: "var(--base-text)", "stroke-width": 1.5 }, g);
+      el("line", { x1: cx - bw / 2, x2: cx + bw / 2, y1: y(b.box_mid), y2: y(b.box_mid), stroke: "var(--base-text)", "stroke-width": 3.5 }, g);
+      outliers.filter(function (o) { return o.group === b.group; }).forEach(function (o) {
+        var dot = el("circle", { cx: cx, cy: y(o.days), r: narrow ? 2.2 : 2.8, fill: "var(--base-text)", "fill-opacity": 1 - Math.pow(0.75, o.requests) }, g);
+        dot.addEventListener("mousemove", function (e) { e.stopPropagation(); var p = pointer(e); showTip(dotHTML(b, o), p[0], p[1]); });
+      });
+      if (!narrow) {
+        var rightSide = cx + bw / 2 + 6 + fs * 4.5 <= W;  // the last column's label goes on the left if it would run off the edge
+        text(g, rightSide ? cx + bw / 2 + 6 : cx - bw / 2 - 6, y(b.box_mid) - fs * 0.3, ["Median", days(b.median_days)], { "font-size": fs, "text-anchor": rightSide ? "start" : "end" });
+        var hy = 18;
+        text(svg, cx, hy, heads[i].share, { "text-anchor": "middle", "font-weight": 700 });
+        text(svg, cx, hy + heads[i].share.length * fs * 1.15 + 4, heads[i].open, { "text-anchor": "middle" });
+      }
+      text(svg, cx, m.top + plotH + fs + 8, xLabels[i], { "text-anchor": "middle", "font-weight": 700 });
+      g.addEventListener("mousemove", function (e) { var p = pointer(e); showTip(tipHTML(b), p[0], p[1]); });
+      g.addEventListener("mouseleave", hideTip);
+      g.addEventListener("focus", function () { var r = area.getBoundingClientRect(), q = root.getBoundingClientRect(); showTip(tipHTML(b), (r.left - q.left) + cx * area.clientWidth / W - 60, (r.top - q.top) + y(b.box_high) * area.clientWidth / W); });
+      g.addEventListener("blur", hideTip);
+    });
+    if (split) {  // a bracket naming the three graffiti services
+      var first = types.indexOf("Graffiti"), x1 = m.left + colW * first + 8, x2 = m.left + colW * (first + 3) - 8, by = m.top + plotH + fs + 8 + (xLines - 1) * fs * 1.15 + 2;
+      el("path", { d: "M" + x1 + "," + (by - 4) + "V" + by + "H" + x2 + "V" + (by - 4), fill: "none", stroke: "var(--base-text-secondary)" }, svg);
+      text(svg, (x1 + x2) / 2, by + fs + 2, ["Graffiti"], { "text-anchor": "middle", fill: "var(--base-text-secondary)" });
+    }
+    text(svg, m.left + plotW / 2, H - 8, [labels.repair_group.split(":")[0]], { "text-anchor": "middle", "font-size": fs + 1 });
+
+    // On a narrow screen the labels above each column move to a list below the chart
+    notes.hidden = !narrow;
+    notes.innerHTML = narrow ? gs.map(function (b) {
+      return "<li><b>" + (b.level === "type" ? b.group : b.group.replace(" - ", ": ")) + "</b>: median " + days(b.median_days) + "; " +
+        share(b) + " open more than 30 days (" + num(b.over_30_count) + " of " + num(b.n) + "); " +
+        pctFromCounts(b.still_open_count, b.n, true) + "% still open (" + num(b.still_open_count) + ")</li>";
+    }).join("") : "";
+  }
+
+  button.addEventListener("click", function () {
+    split = !split; button.setAttribute("aria-pressed", String(split));
+    button.textContent = split ? "Show graffiti as one type" : "Split graffiti into its three services";
+    hideTip(); draw();
+  });
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(draw, 150); });
+  draw();
 })();
 </script>
 </body>
