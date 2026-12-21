@@ -5,7 +5,8 @@
 # Where each part comes from:
 # - Type, observed values and missing shares are computed from the clean file.
 # - Definitions are copied word for word from the publisher's data dictionary.
-#   Variables the dictionary does not cover are marked UNDOCUMENTED.
+#   Variables this project created are marked "Not in the City's dictionary; defined by this project".
+#   Anything else the dictionary does not cover is marked UNDOCUMENTED.
 # - Labels are read from documentation/codebook_labels.csv. Change a label
 #   there, not in codebook.md, because this script rewrites codebook.md.
 # - Units, stated ranges, transformations and notes are in the table below.
@@ -170,7 +171,7 @@ observed <- function(v) {
 label <- labels$label[match(names(d), labels$variable)]
 label[is.na(label)] <- "UNDOCUMENTED"
 definition <- vapply(items, function(i) {
-  if (is.na(i$dict)) return("UNDOCUMENTED (not in the dictionary)")
+  if (is.na(i$dict)) return("Not in the City's dictionary; defined by this project")
   text <- dic$description[match(i$dict, dic$field)]
   if (is.na(text)) stop("No dictionary description for ", i$dict)
   paste0("\"", trimws(gsub("[\r\n]+", " ", text)), "\" (dictionary, field `", i$dict, "`)")
@@ -204,7 +205,7 @@ writeLines(enc2utf8(c(
   "_Written by `scripts/06_codebook.R`. To change a label, edit `documentation/codebook_labels.csv` and run the script again._", "",
   paste0("- **File described:** `data/processed/get_it_done_clean.rds`, ", num(n), " rows (one per request) and ", ncol(d), " columns."),
   "- **Computed from that file:** type, observed values and missing shares.",
-  "- **Definitions:** quoted from the publisher's data dictionary, `data/raw/get_it_done_requests_dictionary_datasd.csv`. UNDOCUMENTED means the dictionary does not cover it.",
+  "- **Definitions:** quoted from the publisher's data dictionary, `data/raw/get_it_done_requests_dictionary_datasd.csv`. Variables this project created say \"Not in the City's dictionary; defined by this project\"; their meaning is in the label and how-made columns. UNDOCUMENTED marks something about the City's own data that the dictionary does not cover.",
   "- **Stated ranges:** the dictionary lists no allowed values for any column, so each range names its source.",
   "- **Steps:** step numbers refer to `documentation/cleaning_plan.md`, carried out by `scripts/05_clean.R`.", "",
   "## Variables", "", md(book), "",

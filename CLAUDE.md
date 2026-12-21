@@ -19,7 +19,7 @@ This is a course project in exploratory data analysis. I am the analyst and deci
 - After any step that changes rows or columns, add a row to documentation/wrangling_log.md: step number, what changed, why, rows before, rows after, script name.
 - Whenever a variable is created, renamed or recoded, update documentation/codebook.md.
 - After each prompt, add an entry to documentation/prompt_log.md: date, my prompt as I wrote it, a one-line summary of what you did, the files you changed.
-- Take variable definitions from the source's data dictionary. If something is undocumented, write UNDOCUMENTED. Do not guess.
+- Take variable definitions from the source's data dictionary. If something is undocumented, write UNDOCUMENTED. Do not guess. Variables the project creates are marked "Not in the City's dictionary; defined by this project".
 
 ## Models
 - Models are ordinary linear regressions only, fitted on all rows of the processed data. That includes the classification problem, which uses a linear probability model. Do not use any other kind of model. Do not split the data or choose variables automatically.
