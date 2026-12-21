@@ -126,6 +126,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 120 | 2026-12-20 | Chose "Yes, commit it to GitHub" on the card "Can the report's LaTeX source go on your public GitHub?" (the card said: "report/main.tex and its figures are committed and pushed, including the model interpretation sentences.") | Committed and pushed the report source and figures (in report/static/, the project's folder for the static report) | report/static/main.tex, report/static/figures/, documentation/prompt_log.md |
 | 121 | 2026-12-20 | Just put in appendix C: artificial intelligence was used to assist with the project. | Put the sentence in Appendix C of the static report and in the README's AI-use statement, replacing the placeholders | report/static/main.tex, README.md, documentation/prompt_log.md |
 | 122 | 2026-12-21 | See Prompt 122 below (LaTeX project) | Split the static report into a main file and one file per section, with every result number, table, equation, appendix table and the bibliography written by the new script 16_report_inputs.R from output/tables; sentences unchanged, unclear points marked with % CR: comments | report/static/main.tex, report/static/sections/, report/static/numbers.tex, report/static/tables/, report/static/references.bib, report/static/figures/, scripts/16_report_inputs.R, scripts/00_run_all.R, README.md, output/tables/run_*.{csv,txt}, documentation/prompt_log.md |
+| 123 | 2026-12-21 | See Prompt 123 below (number audit) | Checked every number in the report text, tables and equations against output/tables and the wrangling log with a throwaway script outside the project; changed nothing in the report | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -589,4 +590,16 @@ Ask: Build a LaTeX project in report/static: a main file, one file per section, 
 Constraints: Use my sentences as written. Mark anything you think is unclear with a comment for me; do not rewrite it. Type no number by hand. Use only packages available on Overleaf. No code listings anywhere in the report.
 
 Verify: List every figure and table with the place in the text that refers to it, and anything in my draft you could not place.
+```
+
+### Prompt 123
+
+```text
+Context: The report text is in report/static. Every number in it should come from a file in output/tables or from the wrangling log.
+
+Ask: Find every number in the report text. For each, give the sentence, the number, and the file and cell it comes from.
+
+Constraints: Change nothing. Allow for rounding, and say where you did.
+
+Verify: End with two lists: numbers that do not match their source, and numbers with no source.
 ```
