@@ -8,6 +8,7 @@ An analysis, written in R, of how long the City of San Diego takes to close poth
 |---|---|
 | Static report (PDF) | [report/static_report.pdf](report/static_report.pdf), compiled in Overleaf from `report/static/` |
 | Interactive report | [https://conbaum5.github.io/buan314-370-project-baumgartner/](https://conbaum5.github.io/buan314-370-project-baumgartner/) (GitHub Pages, from `docs/index.html`) |
+| Postmortem | [documentation/postmortem.md](documentation/postmortem.md) |
 
 ## Problem statements
 
