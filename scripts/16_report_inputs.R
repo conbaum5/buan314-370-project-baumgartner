@@ -6,6 +6,8 @@
 #   report/static/figures/*.pdf    copies of the figures the report uses
 #   report/static/references.bib   the bibliography; R and package versions come from
 #                                  documentation/software_versions.txt
+#   output/tables/report_tables.json  the same tables and equations as plain text, cell by
+#                                  cell, for the interactive page (read by 17_page_data.R)
 # Reads output/tables, output/figures, and documentation/wrangling_log.md, codebook.md and
 # software_versions.txt, all written by earlier scripts. Changes no data.
 # Stops if a result the text states in words (which slopes are not clearly
@@ -302,7 +304,12 @@ writeLines(c("% Written by scripts/16_report_inputs.R from output/tables and the
            file.path(out, "numbers.tex"))
 
 # ---- Tables -------------------------------------------------------------------------------
+# Each table is also kept as plain text, cell by cell, so the interactive page shows exactly the same table.
+page_tables <- list()
+plain <- function(s) trimws(gsub("\\%", "%", gsub("--", "\u2013", s, fixed = TRUE), fixed = TRUE))
 write_table <- function(name, caption, label, spec, header, rows, mid = integer()) {
+  page_tables[[name]] <<- list(caption = plain(caption), header = plain(strsplit(header, " & ", fixed = TRUE)[[1]]),
+                               rows = lapply(rows, function(r) plain(strsplit(r, " & ", fixed = TRUE)[[1]])), rule_before = as.list(mid))
   body <- character()
   for (i in seq_along(rows)) { if (i %in% mid) body <- c(body, "\\midrule"); body <- c(body, paste(rows[[i]], "\\\\")) }
   writeLines(c("% Written by scripts/16_report_inputs.R. Do not edit by hand.",
@@ -353,6 +360,7 @@ write_table("cases", paste("Predictions for", word(nrow(cs)), "example requests"
     ", ", submit_month, ", backlog of ", cnt(backlog_same_type_at_submission), " & ", dec(predicted_days, 1), " & ", dec(100 * predicted_probability_over_30, 1), "\\%"))))
 
 # ---- Fitted equations ------------------------------------------------------------------------------
+page_equations <- list()
 equation <- function(e, lhs, digits, backlog_coef) {
   label <- function(t) {
     if (startsWith(t, "request_type")) c("Graffiti - Code Enforcement" = "Graffiti -- Code Enforcement", "Graffiti - Private" = "Graffiti -- Private",
@@ -362,6 +370,11 @@ equation <- function(e, lhs, digits, backlog_coef) {
     else if (startsWith(t, "submit_month")) substr(sub("submit_month", "", t), 1, 3)
     else stop("No label for ", t)
   }
+  page_equations[[lhs]] <<- list(left = lhs, intercept = dec(e$estimate[1], digits), terms = lapply(seq_len(nrow(e))[-1], function(i) {
+    b <- e$estimate[i]
+    list(sign = if (b < 0) "\u2212" else "+", coefficient = if (e$term[i] == bk) backlog_coef(abs(b)) else dec(abs(b), digits),
+         label = if (e$term[i] == bk) "Backlog" else plain(label(e$term[i])), times = e$term[i] == bk)
+  }))
   terms <- vapply(seq_len(nrow(e))[-1], function(i) {
     b <- e$estimate[i]; s <- if (b < 0) "-" else "+"
     if (e$term[i] == bk) paste0(s, " ", backlog_coef(abs(b)), " \\times \\text{Backlog}")
@@ -379,6 +392,8 @@ writeLines(c("% Written by scripts/16_report_inputs.R from output/tables/model_d
              equation(e1, "Predicted days", 2, function(b) dec(b, 4))), file.path(out, "tables", "equation_days.tex"))
 writeLines(c("% Written by scripts/16_report_inputs.R from output/tables/model_over30_estimates.csv. Do not edit by hand.",
              equation(e2, "Predicted probability", 4, function(b) format(signif(b, 3), scientific = FALSE))), file.path(out, "tables", "equation_over30.tex"))
+jsonlite::write_json(list(tables = page_tables, equations = unname(page_equations)), file.path("output", "tables", "report_tables.json"),
+                     auto_unbox = TRUE, pretty = TRUE)
 
 # ---- Appendix A (codebook) and B (wrangling log) ---------------------------------------------------------
 breakable <- function(s) gsub("\\_", "\\_\\allowbreak{}", s, fixed = TRUE)                 # long names may wrap at underscores

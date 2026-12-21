@@ -1,0 +1,406 @@
+{
+  "tables": {
+    "key_variables": {
+      "caption": "Key variables (66,558 requests)",
+      "header": ["Variable", "Kind", "Values in the data"],
+      "rows": [
+        ["Days to close", "Number", "0 to 716 days; median 3, mean 71.1. Open requests counted to Dec 18, 2026"],
+        ["Open more than 30 days", "Yes or no", "Yes for 17,950 requests (27.0%)"],
+        ["Still open", "Yes or no", "Yes for 4,807 requests (7.2%)"],
+        ["Request type", "Category", "Pothole 18,302; Graffiti – Public 25,488; Graffiti – Code Enforcement 9,493; Graffiti – Private 4,782; Streetlight 8,493"],
+        ["Council district", "Category", "Districts 1 to 9"],
+        ["Community planning area", "Category", "The City's planning areas (e.g. Downtown, 6,703 requests)"],
+        ["Report channel", "Category", "Mobile app 43,542; crew-logged 12,076; web 9,505; phone 1,416; other 4; missing 15"],
+        ["Month submitted", "Category", "January to December 2025; 4,126 to 8,382 requests a month"],
+        ["Same-type backlog", "Number", "Requests of the same type already open in the same community on arrival; 0 to 2,541"]
+      ],
+      "rule_before": []
+    },
+    "cleaning_rows": {
+      "caption": "Cleaning steps that changed the row count",
+      "header": ["Decision", "Reason", "Rows after"],
+      "rows": [
+        ["Stack the three City files", "One table for analysis", "865,037"],
+        ["Keep requests submitted in 2025", "The study period", "389,972"],
+        ["Keep the five pothole, graffiti and streetlight types", "The problems in the problem statements", "66,562"],
+        ["For 4 requests listed in two files, keep the newer row", "One row per request, in its latest state", "66,558"],
+        ["Leave out 54 requests missing a predictor (models only)", "A regression cannot use a missing value", "66,504"]
+      ],
+      "rule_before": [
+        5
+      ]
+    },
+    "confusion": {
+      "caption": "Predicted against actual, with a cutoff of 0.5 (66,504 requests)",
+      "header": ["", "Actually over 30 days", "Actually not", "Total"],
+      "rows": [
+        ["Predicted yes", "12,401", "4,955", "17,356"],
+        ["Predicted no", "5,537", "43,611", "49,148"],
+        ["Total", "17,938", "48,566", "66,504"]
+      ],
+      "rule_before": [
+        3
+      ]
+    },
+    "cases": {
+      "caption": "Predictions for three example requests",
+      "header": ["Case", "Predicted days", "Chance over 30 days"],
+      "rows": [
+        ["1. Pothole, mobile app, District 4, March, backlog of 100", "2.4", "19.3%"],
+        ["2. Streetlight, web, District 5, July, backlog of 50", "371.5", "82.8%"],
+        ["3. Code Enforcement graffiti, phone, District 8, October, backlog of 75", "95.5", "45.1%"]
+      ],
+      "rule_before": []
+    }
+  },
+  "equations": [
+    {
+      "left": "Predicted days",
+      "intercept": "27.37",
+      "terms": [
+        {
+          "sign": "+",
+          "coefficient": "127.58",
+          "label": "Graffiti – Code Enforcement",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "61.88",
+          "label": "Graffiti – Private",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "8.20",
+          "label": "Graffiti – Public",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "335.08",
+          "label": "Streetlight",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "3.67",
+          "label": "D1",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "2.41",
+          "label": "D2",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "27.79",
+          "label": "D4",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "17.55",
+          "label": "D5",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "7.21",
+          "label": "D6",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "24.62",
+          "label": "D7",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "25.35",
+          "label": "D8",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "19.31",
+          "label": "D9",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "4.44",
+          "label": "Web",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "18.60",
+          "label": "Phone",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "9.38",
+          "label": "Crew-logged",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "61.15",
+          "label": "Other",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0236",
+          "label": "Backlog",
+          "times": true
+        },
+        {
+          "sign": "+",
+          "coefficient": "13.31",
+          "label": "Feb",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "5.15",
+          "label": "Mar",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "1.74",
+          "label": "Apr",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "2.95",
+          "label": "May",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "5.42",
+          "label": "Jun",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "11.75",
+          "label": "Jul",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "14.42",
+          "label": "Aug",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "17.02",
+          "label": "Sep",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "13.77",
+          "label": "Oct",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "14.14",
+          "label": "Nov",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "18.78",
+          "label": "Dec",
+          "times": false
+        }
+      ]
+    },
+    {
+      "left": "Predicted probability",
+      "intercept": "0.0961",
+      "terms": [
+        {
+          "sign": "+",
+          "coefficient": "0.4343",
+          "label": "Graffiti – Code Enforcement",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.2851",
+          "label": "Graffiti – Private",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0926",
+          "label": "Graffiti – Public",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.7104",
+          "label": "Streetlight",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0544",
+          "label": "D1",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0154",
+          "label": "D2",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0667",
+          "label": "D4",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0076",
+          "label": "D5",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0490",
+          "label": "D6",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0628",
+          "label": "D7",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0639",
+          "label": "D8",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0445",
+          "label": "D9",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0040",
+          "label": "Web",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0544",
+          "label": "Phone",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0293",
+          "label": "Crew-logged",
+          "times": false
+        },
+        {
+          "sign": "−",
+          "coefficient": "0.0550",
+          "label": "Other",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0000222",
+          "label": "Backlog",
+          "times": true
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.1201",
+          "label": "Feb",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.1612",
+          "label": "Mar",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0316",
+          "label": "Apr",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0341",
+          "label": "May",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0422",
+          "label": "Jun",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0245",
+          "label": "Jul",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0321",
+          "label": "Aug",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0376",
+          "label": "Sep",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0369",
+          "label": "Oct",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0213",
+          "label": "Nov",
+          "times": false
+        },
+        {
+          "sign": "+",
+          "coefficient": "0.0740",
+          "label": "Dec",
+          "times": false
+        }
+      ]
+    }
+  ]
+}

@@ -67,6 +67,7 @@
 "output/tables/model_over30_fit.csv","14_model_over30.R","same as before"
 "documentation/model_cases.md","15_model_cases.R","same as before"
 "output/tables/model_cases.csv","15_model_cases.R","same as before"
+"output/tables/report_tables.json","16_report_inputs.R","same as before"
 "report/static/figures/eda_correlation_heatmap.pdf","16_report_inputs.R","same as before"
 "report/static/figures/fig_model_days_pred_vs_actual.pdf","16_report_inputs.R","same as before"
 "report/static/figures/fig_model_days_residuals.pdf","16_report_inputs.R","same as before"

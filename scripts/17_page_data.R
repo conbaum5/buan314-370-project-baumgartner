@@ -180,12 +180,19 @@ fig_model_over30 <- list(n = nrow(used), cutoff = 0.5, bar_width = width, n_yes 
                                            no = as.integer(table(factor(round(start[!yes], 3), levels = bars)))))
 stopifnot(sum(fig_model_over30$bars$yes) == sum(yes), sum(fig_model_over30$bars$no) == sum(!yes))
 
+# ---- Tables 1 to 4 and the two fitted equations ------------------------------------------------
+# Taken as they are from output/tables/report_tables.json, which 16_report_inputs.R writes from the
+# same cells as the PDF's tables, so the page and the PDF show the same rows, rounding and captions.
+report_tables <- jsonlite::fromJSON(file.path("output", "tables", "report_tables.json"), simplifyVector = FALSE)
+stopifnot(setequal(names(report_tables$tables), c("key_variables", "cleaning_rows", "confusion", "cases")), length(report_tables$equations) == 2)
+
 # ---- Save -------------------------------------------------------------------------------
 records <- c(heatmap = nrow(pairs), fig03_boxes = nrow(fig03$boxes), fig03_outliers = nrow(fig03$outliers),
              fig08_communities = nrow(fig08$communities), fig08_citywide = nrow(fig08$citywide), fig09 = nrow(fig09), fig11 = nrow(fig11),
              explorer = nrow(explorer), fig12_communities = nrow(fig12$communities), fig12_type_mix = nrow(fig12$type_mix),
              model_pred_vs_actual = length(fig_model_days$pred_vs_actual$requests), model_residuals = length(fig_model_days$residuals$requests),
-             model_over30_bars = nrow(fig_model_over30$bars))
+             model_over30_bars = nrow(fig_model_over30$bars),
+             tables = sum(vapply(report_tables$tables, function(t) length(t$rows), 0)), equation_terms = sum(vapply(report_tables$equations, function(e) length(e$terms), 0)))
 used_vars <- c("days_to_close", "open_over_30", "is_open", "repair_group", "request_type", "community", "submit_month",
                "was_referred", "is_duplicate_report", "is_crew_reported")
 page <- list(
@@ -194,7 +201,8 @@ page <- list(
               requests = nrow(d), records = as.list(records),
               labels = setNames(as.list(lab(used_vars)), used_vars)),
   heatmap = heatmap, fig03 = fig03, fig08 = fig08, fig09 = fig09, fig11 = fig11, explorer = explorer, fig12 = fig12,
-  fig_model_days = fig_model_days, fig_model_over30 = fig_model_over30)
+  fig_model_days = fig_model_days, fig_model_over30 = fig_model_over30,
+  tables = report_tables$tables, equations = report_tables$equations)
 dir.create(file.path("docs", "data"), recursive = TRUE, showWarnings = FALSE)
 out <- file.path("docs", "data", "page_data.json")
 json <- as.character(toJSON(page, dataframe = "rows", na = "null", auto_unbox = TRUE, digits = NA))
