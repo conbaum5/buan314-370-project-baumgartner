@@ -104,4 +104,4 @@ Counted where work on a later task changed a decision, statement, data step or r
 | The static report in LaTeX | 125 | 2026-12-21 | Provenance, codebook and model scripts | Row 125: "Gave the three unsourced report numbers a source table written by a numbered script (dashboard_comparison.csv from 03, processed_data_shape.csv from 06, model_days_bands.csv and model_days_misses.csv from 13); the band edges are now computed, which changed five printed values". | ccd78ec |
 | The interactive HTML report | 134, 136 | 2026-12-21 | Static report | Row 134: "put that address in the README's link table … and on the static report's title page in place of [link to come]". Row 136: "Replaced report/static_report.pdf with the PDF recompiled in Overleaf". | 3143004, a57df47 |
 
-The wrangling log records the same change as row 50: step 23 (`05_clean.R`, 2026-12-20), the same-type backlog column.
+The wrangling log records the same change as row 50 in its row 24 (2026-12-20, `05_clean.R`): "Plan step 23: Added the number of requests of the same type already open in the same community".
