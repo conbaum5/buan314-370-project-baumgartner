@@ -103,7 +103,7 @@ Three other files have no number because they are not steps. `figure_style.R` se
 
 ## AI-use statement
 
-_[AI-use statement: to be written by Conrad Baumgartner]_
+Artificial intelligence was used to assist with the project.
 
 Every prompt given to Claude Code, and the files it changed, is recorded in [documentation/prompt_log.md](documentation/prompt_log.md).
 

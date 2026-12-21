@@ -124,6 +124,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 118 | 2026-12-20 | 1. yes.  2. no | Deleted the two temporary test folders; no final fresh-copy test | documentation/prompt_log.md |
 | 119 | 2026-12-20 | See Prompt 119 below (static report) | Wrote the static report as LaTeX source in report/static/main.tex, with its nine figures copied from output/figures into report/static/figures; no TeX engine on this Mac, so it was not compiled | report/static/main.tex, report/static/figures/ (9 PDFs), documentation/prompt_log.md |
 | 120 | 2026-12-20 | Chose "Yes, commit it to GitHub" on the card "Can the report's LaTeX source go on your public GitHub?" (the card said: "report/main.tex and its figures are committed and pushed, including the model interpretation sentences.") | Committed and pushed the report source and figures (in report/static/, the project's folder for the static report) | report/static/main.tex, report/static/figures/, documentation/prompt_log.md |
+| 121 | 2026-12-20 | Just put in appendix C: artificial intelligence was used to assist with the project. | Put the sentence in Appendix C of the static report and in the README's AI-use statement, replacing the placeholders | report/static/main.tex, README.md, documentation/prompt_log.md |
 
 ## Prompts as written
 
