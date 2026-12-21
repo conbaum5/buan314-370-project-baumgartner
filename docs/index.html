@@ -502,12 +502,13 @@ footer.page { margin-top: 3rem; padding-top: 1rem; padding-bottom: 2rem; border-
   var ticks = [0, 1, 7, 30, 90, 365, 700], top = Math.log1p(760);
   function draw() {
     var gs = groups(), W = Math.max(300, area.clientWidth), narrow = W < 560;
-    var fs = narrow ? 11 : 13, colGuess = (W - (narrow ? 60 : 88)) / gs.length, maxChars = Math.max(8, Math.floor(colGuess / (fs * 0.6)));
+    var fs = narrow ? 11 : 13, colGuess = (W - (narrow ? 64 : 138)) / gs.length, maxChars = Math.max(8, Math.floor(0.85 * colGuess / (fs * 0.62)));
     // Labels above each column (wide screens), worked out first so the top margin fits them
     var heads = gs.map(function (b) {
       return {
-        share: wrapWords(share(b) + " open more than 30 days (" + num(b.over_30_count) + " of " + num(b.n) + ")", maxChars),
-        open: wrapWords(pctFromCounts(b.still_open_count, b.n, true) + "% still open (" + num(b.still_open_count) + ")", Math.floor(maxChars * 1.1))
+        // Wrapped within its own column as in the prototype: "86% open more / than 30 days / (7,312 of 8,493)"
+        share: wrapWords(share(b) + " open more than 30 days", Math.min(maxChars, 13)).concat(wrapWords("(" + num(b.over_30_count) + " of " + num(b.n) + ")", maxChars)),
+        open: wrapWords(pctFromCounts(b.still_open_count, b.n, true) + "% still open (" + num(b.still_open_count) + ")", maxChars)
       };
     });
     var headLines = narrow ? 0 : Math.max.apply(null, heads.map(function (h) { return h.share.length + h.open.length; }));
