@@ -1,0 +1,4 @@
+band,request_types,n,predicted_min,predicted_p01,predicted_median,predicted_p99,predicted_max,shown_low,shown_high
+1,Pothole; Graffiti - Public; Graffiti - Private,48538,-54,-23.1,11.1,79.6,119.9,-20,80
+2,Graffiti - Code Enforcement,9478,69.2,101.7,128.6,166.4,190.2,100,170
+3,Street Light Maintenance,8488,270.7,288.9,334.6,389.8,397,290,390

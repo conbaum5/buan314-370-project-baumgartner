@@ -221,7 +221,8 @@ writeLines(enc2utf8(c(
   "`scripts/02_combine_files.R` adds two columns to `data/processed/get_it_done_combined.rds`. `source_file` is the raw file name, and became `raw_file` above. `id_in_multiple_files` is TRUE when a request ID is in more than one raw file, and was removed in step 17.")),
   out_path, useBytes = TRUE)
 
-message("Codebook rows: ", nrow(book), "; columns in the clean file: ", ncol(d))
+readr::write_csv(data.frame(measure = c("Rows", "Columns"), value = c(nrow(d), ncol(d))), file.path("output", "tables", "processed_data_shape.csv"))
+message("Codebook rows: ", nrow(book), "; columns in the clean file: ", ncol(d), ". Saved output/tables/processed_data_shape.csv")
 message("UNDOCUMENTED labels (", sum(label == "UNDOCUMENTED"), "): ", paste(names(d)[label == "UNDOCUMENTED"], collapse = ", "))
 message("Outside the stated range: ", if (nrow(out_of_range)) paste0(out_of_range$variable, " ", num(out_of_range$n), " (", out_of_range$examples, ")", collapse = "; ") else "none")
 message("Saved ", out_path, ". No data was changed.")

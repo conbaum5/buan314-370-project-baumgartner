@@ -2,7 +2,8 @@
 # Measures facts about the raw Get It Done files that the publisher's pages do
 # not state, to support documentation/data_provenance.md.
 # Writes output/tables/provenance_checks.csv (counts and dates only: no
-# addresses, descriptions or other personal information).
+# addresses, descriptions or other personal information), and
+# output/tables/dashboard_comparison.csv (the City dashboard's 2025 count against the files).
 #
 # Rules followed:
 # - The raw files are only read, never changed. Nothing is dropped or recoded.
@@ -100,3 +101,19 @@ write_csv(checks, out_path)
 
 print(checks, row.names = FALSE, right = FALSE)
 message("Saved ", out_path)
+
+# ---- Comparison with the City's dashboard ------------------------------------
+# The dashboard count was read from the City's chart on December 19, 2026 and is
+# recorded in documentation/data_provenance.md; the file count is measured above.
+prov   <- paste(readLines(file.path("documentation", "data_provenance.md"), warn = FALSE), collapse = " ")
+dash   <- regmatches(prov, regexpr("Dashboard counts [0-9,]+ reports requested in 2025", prov))
+if (length(dash) != 1) stop("The dashboard count is missing from documentation/data_provenance.md.")
+dash_n <- as.numeric(gsub("[^0-9]", "", sub(" reports.*", "", dash)))
+file_n <- sum(as.numeric(checks$result[checks$measure == "rows_by_year_requested" & checks$value == "2025"]))
+dashboard <- data.frame(
+  measure = c("Requests submitted in 2025, City dashboard", "Rows submitted in 2025, the three files", "Dashboard minus files", "Difference as % of the files"),
+  value   = c(dash_n, file_n, dash_n - file_n, round(100 * (dash_n - file_n) / file_n, 2)),
+  source  = c("City of San Diego Get It Done dashboard, read on 2026-12-19 (recorded in documentation/data_provenance.md)",
+              "Measured in this script: rows_by_year_requested = 2025, summed over the three files", "Calculated", "Calculated"))
+write_csv(dashboard, file.path("output", "tables", "dashboard_comparison.csv"))
+message("Saved output/tables/dashboard_comparison.csv")

@@ -8,6 +8,8 @@
 #         output/tables/model_days_fit.csv        fit, rows used and rows left out
 #         output/figures/fig_model_days_pred_vs_actual (.png, .pdf)
 #         output/figures/fig_model_days_residuals (.png, .pdf)
+#         output/tables/model_days_bands.csv (the three bands of predictions)
+#         output/tables/model_days_misses.csv (misses of 250 days or more, by predicted days)
 #         documentation/model_days.md             equation, fit and worked examples
 #
 # Run from the project folder (the one that holds CLAUDE.md).
@@ -68,6 +70,30 @@ fit <- data.frame(measure = c("Rows in the processed data", "Rows used", "Rows l
                   value = c(nrow(d), nrow(used), left_out, missing_in(number), missing_in("council_district"), sum(gone[, number] & gone[, "council_district"]), missing_in("channel_group"),
                             round(r2, 4), round(summary(model)$adj.r.squared, 4), round(rmse, 2), sum(predicted < 0)))
 write_csv(fit, file.path("output", "tables", "model_days_fit.csv"))
+
+# ---- Bands of predictions and size of errors ----------------------------------
+# The predicted-against-actual figure shows the predictions in three bands, which
+# are request types. Each band's range is given by its 1st and 99th percentiles,
+# where 98% of its predictions fall, and rounded to the nearest 10 days for the text.
+band_of <- c("Pothole" = "1", "Graffiti - Public" = "1", "Graffiti - Private" = "1", "Graffiti - Code Enforcement" = "2", "Street Light Maintenance" = "3")
+band    <- band_of[as.character(used$request_type)]
+stopifnot(!anyNA(band))
+bands <- do.call(rbind, lapply(sort(unique(band)), function(k) {
+  p <- predicted[band == k]; q <- unname(quantile(p, c(0.01, 0.99)))
+  data.frame(band = k, request_types = paste(names(band_of)[band_of == k], collapse = "; "), n = length(p),
+             predicted_min = round(min(p), 1), predicted_p01 = round(q[1], 1), predicted_median = round(median(p), 1),
+             predicted_p99 = round(q[2], 1), predicted_max = round(max(p), 1), shown_low = round(q[1], -1), shown_high = round(q[2], -1))
+}))
+write_csv(bands, file.path("output", "tables", "model_days_bands.csv"))
+split_at <- bands$shown_high[bands$band == "1"]   # the top of the lowest band
+big_miss <- 250                                    # a miss of 250 days or more, either way
+misses <- do.call(rbind, lapply(c(FALSE, TRUE), function(above) {
+  k <- if (above) predicted > split_at else predicted <= split_at
+  data.frame(predicted_days = if (above) paste("above", split_at) else paste(split_at, "or below"), split_at_days = split_at, n = sum(k),
+             error_sd_days = round(sd(error[k]), 1), miss_threshold_days = big_miss, misses_at_or_over_threshold = sum(abs(error[k]) >= big_miss),
+             misses_percent = round(100 * mean(abs(error[k]) >= big_miss), 1))
+}))
+write_csv(misses, file.path("output", "tables", "model_days_misses.csv"))
 
 # ---- Figures ----------------------------------------------------------------
 points <- data.frame(actual = used[[target]], predicted = predicted, error = error)

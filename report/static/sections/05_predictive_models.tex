@@ -35,9 +35,9 @@ With each bracket equal to 1 if the request is in that group and 0 if not:
 \end{minipage}
 \end{figure}
 
-% CR: no source file for these numbers: the band edges (about 100, 100 to 190, 270 to 400 days), "above 100" and "250 days or more" were read off Figures 7 and 8, not from a table in output/tables.
+% CR: the band edges are each band's 1st to 99th percentile of predicted days, rounded to 10 (output/tables/model_days_bands.csv); the misses are in output/tables/model_days_misses.csv.
 % CR: unclear? "the straight lower edge of each band is requests that closed at once" may need a plainer wording.
-Figure~\ref{fig:pred} shows predictions bunched in three bands: below about 100 days, about 100 to 190 days, and about 270 to 400 days (streetlights), with actual waits spread widely within each. The model separates types well but says little about which request within a type will be slow. Figure~\ref{fig:resid} shows the errors widest above 100 predicted days, where misses of 250 days or more either way are common; the straight lower edge of each band is requests that closed at once.
+Figure~\ref{fig:pred} shows predictions bunched in three bands: below about \val{band1-high} days, about \val{band2-low} to \val{band2-high} days, and about \val{band3-low} to \val{band3-high} days (streetlights), with actual waits spread widely within each. The model separates types well but says little about which request within a type will be slow. Figure~\ref{fig:resid} shows the errors widest above \val{miss-split} predicted days, where misses of \val{miss-threshold} days or more either way are common; the straight lower edge of each band is requests that closed at once.
 
 \subsection{Model 2: open more than 30 days}
 \label{sec:model2}

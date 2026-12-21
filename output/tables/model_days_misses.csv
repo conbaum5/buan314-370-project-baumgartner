@@ -1,0 +1,3 @@
+predicted_days,split_at_days,n,error_sd_days,miss_threshold_days,misses_at_or_over_threshold,misses_percent
+80 or below,80,48081,47.4,250,447,0.9
+above 80,80,18423,193.1,250,4105,22.3

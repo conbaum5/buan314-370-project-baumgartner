@@ -6,8 +6,8 @@
 #   report/static/figures/*.pdf    copies of the figures the report uses
 #   report/static/references.bib   the bibliography; R and package versions come from
 #                                  documentation/software_versions.txt
-# Reads output/tables, output/figures and four documentation files written by
-# earlier scripts or the provenance record. Changes no data.
+# Reads output/tables, output/figures, and documentation/wrangling_log.md, codebook.md and
+# software_versions.txt, all written by earlier scripts. Changes no data.
 # Stops if a result the text states in words (which slopes are not clearly
 # different from zero) no longer holds, so the text can be checked first.
 
@@ -275,15 +275,24 @@ val("duplicates-n",  v[["scope-nodup-removed"]])
 outside <- grab(wl_text, "Marked (\\d+) requests outside the city boundary")
 val("outside-n", cnt(outside)); val("outside-word-cap", word(outside, cap = TRUE))
 
-# ---- The City's dashboard count, from documentation/data_provenance.md ----------------------------------
-prov <- paste(readLines(file.path("documentation", "data_provenance.md"), warn = FALSE), collapse = " ")
-dash <- grab(prov, "Dashboard counts ([\\d,]+) reports requested in 2025")
-val("dashboard-2025", cnt(dash))
-val("dashboard-gap", cnt(dash - wl_after(2))); val("dashboard-gap-pct", dec(100 * (dash - wl_after(2)) / wl_after(2), 1))
+# ---- The City's dashboard count, from output/tables/dashboard_comparison.csv (03_provenance_checks.R) ----------
+dc <- tab("dashboard_comparison"); dv <- function(m) pick(dc, "value", measure = m)
+stopifnot(dv("Rows submitted in 2025, the three files") == wl_after(2))
+val("dashboard-2025", cnt(dv("Requests submitted in 2025, City dashboard")))
+val("dashboard-gap", cnt(dv("Dashboard minus files"))); val("dashboard-gap-pct", dec(dv("Difference as % of the files"), 1))
 
-# ---- Codebook size -------------------------------------------------------------------------
+# ---- Size of the processed data, from output/tables/processed_data_shape.csv (06_codebook.R) -----------------
+sh <- tab("processed_data_shape")
 cb <- md_rows(file.path("documentation", "codebook.md"), "^\\| `")
-val("codebook-cols", cnt(length(cb)))
+stopifnot(pick(sh, "value", measure = "Columns") == length(cb), pick(sh, "value", measure = "Rows") == n_all)
+val("codebook-cols", cnt(pick(sh, "value", measure = "Columns")))
+
+# ---- Bands of predictions and large misses, from 13_model_days.R ------------------------------------------
+bd <- tab("model_days_bands"); ms <- tab("model_days_misses")
+val("band1-high", cnt(pick(bd, "shown_high", band = 1)))
+val("band2-low",  cnt(pick(bd, "shown_low", band = 2))); val("band2-high", cnt(pick(bd, "shown_high", band = 2)))
+val("band3-low",  cnt(pick(bd, "shown_low", band = 3))); val("band3-high", cnt(pick(bd, "shown_high", band = 3)))
+val("miss-split", cnt(unique(ms$split_at_days))); val("miss-threshold", cnt(unique(ms$miss_threshold_days)))
 
 # ---- numbers.tex -------------------------------------------------------------------------
 writeLines(c("% Written by scripts/16_report_inputs.R from output/tables and the documentation. Do not edit by hand.",

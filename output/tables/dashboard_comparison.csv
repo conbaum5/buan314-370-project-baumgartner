@@ -1,0 +1,5 @@
+measure,value,source
+"Requests submitted in 2025, City dashboard",391906,"City of San Diego Get It Done dashboard, read on 2026-12-19 (recorded in documentation/data_provenance.md)"
+"Rows submitted in 2025, the three files",389972,"Measured in this script: rows_by_year_requested = 2025, summed over the three files"
+Dashboard minus files,1934,Calculated
+Difference as % of the files,0.5,Calculated
