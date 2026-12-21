@@ -47,7 +47,13 @@ why <- function(a, b) { k <- Filter(function(x) setequal(x[1:2], c(a, b)), linke
 pairs <- do.call(rbind, lapply(2:12, function(i) do.call(rbind, lapply(1:(i - 1), function(j)
   data.frame(a = vars[i], b = vars[j], r = round(r[i, j], 4), n = n[i, j], linked = why(vars[i], vars[j]))))))
 stopifnot(nrow(pairs) == 66, sum(!is.na(pairs$linked)) == 8)
-heatmap <- list(variables = data.frame(variable = vars, label = lab(vars)), pairs = pairs)
+# The heat map's short names and order, as in 08_explore.R (Figure 6 in the page)
+short <- c(days_to_close = "Days to close", days_to_close_published = "Days to close, as published", open_over_30 = "Open over 30 days",
+           is_open = "Still open", is_duplicate_report = "Duplicate report", backlog_same_type_at_submission = "Backlog, same type",
+           backlog_at_submission = "Backlog, all types", is_crew_reported = "Crew-logged", was_referred = "Referred",
+           latitude = "Latitude", longitude = "Longitude", outside_city = "Outside the city")
+stopifnot(setequal(names(short), vars))
+heatmap <- list(variables = data.frame(variable = vars, label = lab(vars), short = unname(short[vars]), order = match(vars, names(short))), pairs = pairs)
 
 # ---- Figure 3: boxes and outlying days, by type and graffiti service -----------------
 # As in 11_figures.R, the box is worked out on the log of days + 1: hinges at the
@@ -80,8 +86,17 @@ fig08_rows <- do.call(rbind, lapply(types, function(t) {
   g <- cm[cm$repair_group == t, ]
   do.call(rbind, lapply(sort(unique(as.character(g$community))), function(c) cbind(repair_group = t, community = c, summ(g[g$community == c, ]))))
 }))
+# Community names as the figures print them (the same rule as 11_figures.R)
+community_name <- function(x) {
+  x <- gsub("\\b([a-z])", "\\U\\1", tolower(x), perl = TRUE)
+  x <- sub(":", ": ", x, fixed = TRUE)
+  sub("Reserve Area-Not A Community Plan", "Reserve area (no community plan)", x, fixed = TRUE)
+}
+fig08_rows$community_label <- community_name(fig08_rows$community)
 fig08 <- list(communities = fig08_rows[fig08_rows$n >= 30, ],
-              citywide = do.call(rbind, lapply(types, function(t) cbind(repair_group = t, summ(d[d$repair_group == t, ])))))
+              citywide = do.call(rbind, lapply(types, function(t) cbind(repair_group = t, summ(d[d$repair_group == t, ])))),
+              left_out = list(small_groups = sum(fig08_rows$n < 30), small_group_requests = sum(fig08_rows$n[fig08_rows$n < 30]),
+                              no_community = sum(is.na(d$community))))
 rownames(fig08$communities) <- NULL
 
 # ---- Figure 9: type by month --------------------------------------------------------
@@ -116,16 +131,61 @@ fig12 <- list(
   communities = do.call(rbind, lapply(nine, function(c) { g <- late[late$community == c, ]
     data.frame(community = c, n = by_c$n[by_c$community == c], over_30_count = nrow(g), over_30_percent = by_c$over_30_percent[by_c$community == c],
                still_open_count = sum(g$is_open), closed_late_count = sum(g$is_open == 0),
-               still_open_percent = pct(sum(g$is_open), nrow(g)), closed_late_percent = pct(sum(g$is_open == 0), nrow(g))) })),
+               still_open_percent = pct(sum(g$is_open), nrow(g)), closed_late_percent = pct(sum(g$is_open == 0), nrow(g)),
+               referred_count = sum(g$was_referred), community_label = community_name(c)) })),
   type_mix = do.call(rbind, lapply(nine, function(c) do.call(rbind, lapply(c("Still open", "Closed or referred late"), function(s)
     do.call(rbind, lapply(types, function(t) data.frame(community = c, state = s, repair_group = t,
                                                         requests = sum(late$community == c & late$state == s & late$repair_group == t)))))))))
 stopifnot(length(nine) == 9, nrow(fig12$type_mix) == 54)
+fig12$communities <- fig12$communities[order(-fig12$communities$still_open_count / fig12$communities$over_30_count), ]  # as the figure orders them
+rownames(fig12$communities) <- NULL
+
+# ---- Figures 7 to 9 in the page: the two models ----------------------------------------------
+# The same rows, baselines and predictors as 13_model_days.R and 14_model_over30.R, refitted here so
+# the page has the predictions; the script stops if the fit differs from the saved fit tables.
+baseline   <- c(request_type = "Pothole", council_district = "3", channel_group = "Mobile", submit_month = "January")
+predictors <- c("request_type", "council_district", "channel_group", "backlog_same_type_at_submission", "submit_month")
+used <- d[rowSums(is.na(d[predictors])) == 0, ]
+stopifnot(nrow(used) == 66504)
+for (v in names(baseline)) used[[v]] <- relevel(factor(as.character(used[[v]]), levels = levels(factor(d[[v]]))), ref = baseline[[v]])
+fit_value <- function(file, measure) { t <- read.csv(file.path("output", "tables", file), stringsAsFactors = FALSE); as.numeric(t$value[t$measure == measure]) }
+m_days <- lm(reformulate(predictors, "days_to_close"), data = used)
+m_late <- lm(reformulate(predictors, "open_over_30"), data = used)
+pred_days <- fitted(m_days); err_days <- used$days_to_close - pred_days; pred_late <- fitted(m_late)
+r2_days <- summary(m_days)$r.squared; rmse_days <- sqrt(mean(err_days^2))
+stopifnot(round(r2_days, 4) == fit_value("model_days_fit.csv", "R-squared"), round(rmse_days, 2) == fit_value("model_days_fit.csv", "Root mean squared error (days)"),
+          round(summary(m_late)$r.squared, 6) == fit_value("model_over30_fit.csv", "R-squared"))
+# Figures 7 and 8 have one point per request (66,504), too many for the page, so each is sent as a
+# grid of counts: requests are grouped into squares 5 days wide on each axis, and the page draws one
+# square per group, darker for more requests. Nothing is sampled.
+bin <- 5
+grid_counts <- function(x, y) {
+  t <- as.data.frame(table(x = floor(x / bin) * bin, y = floor(y / bin) * bin), stringsAsFactors = FALSE)
+  t <- t[t$Freq > 0, ]
+  list(x = as.numeric(t$x), y = as.numeric(t$y), requests = as.integer(t$Freq))
+}
+fig_model_days <- list(n = nrow(used), r2 = round(r2_days, 4), rmse = round(rmse_days, 2), bin_days = bin,
+                       actual_range = range(used$days_to_close), predicted_range = round(range(pred_days), 2),
+                       pred_vs_actual = grid_counts(used$days_to_close, pred_days),
+                       residuals = grid_counts(pred_days, err_days), error_range = round(range(err_days), 2))
+stopifnot(sum(fig_model_days$pred_vs_actual$requests) == nrow(used), sum(fig_model_days$residuals$requests) == nrow(used))
+# Figure 9: the prototype's histogram, bars 0.025 wide starting at 0 (closed on the left), counted for each actual outcome
+width <- 0.025
+start <- floor(pred_late / width + 1e-9) * width
+bars  <- sort(unique(round(start, 3)))
+yes   <- used$open_over_30 == 1
+fig_model_over30 <- list(n = nrow(used), cutoff = 0.5, bar_width = width, n_yes = sum(yes), n_no = sum(!yes),
+                         r2 = round(summary(m_late)$r.squared, 4), predicted_range = round(range(pred_late), 3),
+                         bars = data.frame(start = bars, yes = as.integer(table(factor(round(start[yes], 3), levels = bars))),
+                                           no = as.integer(table(factor(round(start[!yes], 3), levels = bars)))))
+stopifnot(sum(fig_model_over30$bars$yes) == sum(yes), sum(fig_model_over30$bars$no) == sum(!yes))
 
 # ---- Save -------------------------------------------------------------------------------
 records <- c(heatmap = nrow(pairs), fig03_boxes = nrow(fig03$boxes), fig03_outliers = nrow(fig03$outliers),
              fig08_communities = nrow(fig08$communities), fig08_citywide = nrow(fig08$citywide), fig09 = nrow(fig09), fig11 = nrow(fig11),
-             explorer = nrow(explorer), fig12_communities = nrow(fig12$communities), fig12_type_mix = nrow(fig12$type_mix))
+             explorer = nrow(explorer), fig12_communities = nrow(fig12$communities), fig12_type_mix = nrow(fig12$type_mix),
+             model_pred_vs_actual = length(fig_model_days$pred_vs_actual$requests), model_residuals = length(fig_model_days$residuals$requests),
+             model_over30_bars = nrow(fig_model_over30$bars))
 used_vars <- c("days_to_close", "open_over_30", "is_open", "repair_group", "request_type", "community", "submit_month",
                "was_referred", "is_duplicate_report", "is_crew_reported")
 page <- list(
@@ -133,7 +193,8 @@ page <- list(
               counted_to = "2026-12-18", built_by = "scripts/17_page_data.R from data/processed/get_it_done_clean.rds",
               requests = nrow(d), records = as.list(records),
               labels = setNames(as.list(lab(used_vars)), used_vars)),
-  heatmap = heatmap, fig03 = fig03, fig08 = fig08, fig09 = fig09, fig11 = fig11, explorer = explorer, fig12 = fig12)
+  heatmap = heatmap, fig03 = fig03, fig08 = fig08, fig09 = fig09, fig11 = fig11, explorer = explorer, fig12 = fig12,
+  fig_model_days = fig_model_days, fig_model_over30 = fig_model_over30)
 dir.create(file.path("docs", "data"), recursive = TRUE, showWarnings = FALSE)
 out <- file.path("docs", "data", "page_data.json")
 json <- as.character(toJSON(page, dataframe = "rows", na = "null", auto_unbox = TRUE, digits = NA))
