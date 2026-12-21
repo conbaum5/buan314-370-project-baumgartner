@@ -138,6 +138,7 @@ Times are Pacific (the Mac's local time). Short prompts are quoted in the table.
 | 132 | 2026-12-21 | See Prompt 132 below (check of the finished page) | Report only, nothing fixed: checked that each of the 9 report figures is drawn by the page (no image elements or data URIs; Tables 1-4 and the two equations are still placeholders), every number in the page's text against output/tables and the wrangling log (all match; one 'under 0.5' bound) and against the static report's text, that the page loads nothing from elsewhere, that a lone copy works offline with no console errors, and every figure and control at 360 and 390 px (Figure 2's size legend runs past the right edge) | documentation/prompt_log.md |
 | 133 | 2026-12-21 | 1 and 2 | Fixed problems 1 and 2 from the page check: Figure 2's size legend now goes on its own line on small screens so it fits at 360 px; Tables 1-4 and both model equations are now drawn by the page from cells that 16_report_inputs.R saves alongside the PDF's tables (output/tables/report_tables.json) and 17_page_data.R copies into the page data; all 90 numbers checked against the processed data, output/tables and the PDF's tables | scripts/16_report_inputs.R, scripts/17_page_data.R, output/tables/report_tables.json, docs/data/page_data.json, docs/index.html, documentation/wrangling_log.md, documentation/figure_review_images/tables_page.png, documentation/prompt_log.md, output/tables/run_files.csv, output/tables/run_log.csv, output/tables/run_status.txt |
 | 134 | 2026-12-21 | should be live now | Confirmed the interactive report is live on GitHub Pages at https://conbaum5.github.io/buan314-370-project-baumgartner/ (same bytes as docs/index.html); put that address in the README's link table (and in the docs/ folder description, which still said the figures were placeholders) and on the static report's title page in place of [link to come]; then checked the published page and every link on it | README.md, report/static/main.tex, documentation/prompt_log.md |
+| 135 | 2026-12-21 | See Prompt 135 below (check of the published page) | Report only, nothing changed: the published page is byte-for-byte docs/index.html (282,725 bytes, last changed in a750036, no uncommitted changes); all 53 links on it work (5 to GitHub, 48 to places in the page) | documentation/prompt_log.md |
 
 ## Prompts as written
 
@@ -694,4 +695,16 @@ Ask: Check five things and report on each: that every figure in the static repor
 Constraints: Report only; fix nothing until I have seen the list.
 
 Verify: Give me the file size, the list of mismatched numbers, and the list of anything the page loads from outside itself. Both lists should be empty.
+```
+
+### Prompt 135
+
+```text
+Context: My interactive report is published at https://conbaum5.github.io/buan314-370-project-baumgartner/
+
+Ask: Fetch the published page and check that it is the same version as docs/index.html in my project, and that every link on it works.
+
+Constraints: Report only.
+
+Verify: List each link with working or broken beside it.
 ```
